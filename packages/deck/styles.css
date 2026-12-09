@@ -1,10 +1,10 @@
+@import "./themes.css";
+
 @font-face { font-family: "Crafter Sans"; src: url(./fonts/CrafterSansPreview-Medium.woff2) format("woff2"); font-weight: 500; font-display: block; }
 @font-face { font-family: "Crafter Sans Text"; src: url(./fonts/CrafterSansTextPreview-Regular.woff2) format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Crafter Sans Text"; src: url(./fonts/CrafterSansTextPreview-Medium.woff2) format("woff2"); font-weight: 500; font-display: block; }
 
 :root {
-  --canvas: #f7f7f2; --surface: #efefe8; --ink: #20221d; --muted: #60635a; --line: #cfd1c8;
-  --accent: #ffc107; --backdrop: #e6e7de;
   --display: "Crafter Sans", ui-sans-serif, system-ui, sans-serif;
   --text: "Crafter Sans Text", ui-sans-serif, system-ui, sans-serif;
 }
@@ -27,7 +27,7 @@ h1 { font-size: 104px; line-height: 1.02; }
 h2 { font-size: 80px; line-height: 1.04; }
 
 .progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--accent); z-index: 3; }
-.hud { position: fixed; right: 16px; bottom: 12px; font: 400 13px/1 var(--text); color: #60635a; display: flex; gap: 14px; }
+.hud { position: fixed; right: 16px; bottom: 12px; font: 400 13px/1 var(--text); color: var(--muted); display: flex; gap: 14px; }
 .hud button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .hud .speaker b { color: var(--accent); font-weight: 500; }
 .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 32vh; overflow: auto; background: #191b17; color: #f3f3e9; padding: 18px 28px 22px; font: 400 19px/1.55 var(--text); z-index: 10; border-top: 3px solid var(--accent); }

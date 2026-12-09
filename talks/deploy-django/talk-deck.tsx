@@ -7,9 +7,5 @@ import Talk from "./slides.mdx";
 const slides = mdxSlides(Talk);
 
 export function TalkDeck() {
-  return (
-    <div className="theme-deploy-django">
-      <Deck slides={slides} />
-    </div>
-  );
+  return <Deck slides={slides} theme="indigo" />;
 }

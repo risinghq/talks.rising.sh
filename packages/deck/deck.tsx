@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { EASE } from "./motion";
+import { type Theme, themeClass } from "./themes";
 import type { Slide } from "./ui";
 
 const slideClass = (s: Slide) => ["slide", s.dark && "dark", s.className].filter(Boolean).join(" ");
@@ -22,7 +23,9 @@ function PrintPages({ slides }: { slides: Slide[] }) {
   );
 }
 
-export function Deck({ slides }: { slides: Slide[] }) {
+// Without a theme the deck takes the palette of its parent element, which a
+// talk with its own palette sets.
+export function Deck({ slides, theme }: { slides: Slide[]; theme?: Theme }) {
   const [[index, dir], setState] = useState<[number, number]>([0, 1]);
   const [notes, setNotes] = useState(false);
   const [scale, setScale] = useState(1);
@@ -75,7 +78,7 @@ export function Deck({ slides }: { slides: Slide[] }) {
   const handoff = slide.speaker && next && next !== slide.speaker ? next : undefined;
 
   return (
-    <>
+    <div className={theme && themeClass(theme)}>
       <div className="viewport" onClick={(e) => {
           if ((e.target as Element).closest("a")) return;
           go(e.clientX > innerWidth / 2 ? index + 1 : index - 1);
@@ -130,6 +133,6 @@ export function Deck({ slides }: { slides: Slide[] }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

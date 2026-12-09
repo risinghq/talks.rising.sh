@@ -1,0 +1,45 @@
+/* One rule per name in themes.ts. Papel is also the default for a deck with no
+   theme. --accent-inverse and --muted-inverse color a .dark element, which
+   swaps ink and canvas. */
+:root, .theme-papel {
+  --canvas: #f7f7f2; --surface: #efefe8; --ink: #20221d; --muted: #5a5d54; --line: #cfd1c8;
+  --accent: #8a6400; --backdrop: #e6e7de; --accent-inverse: #f4d56d; --muted-inverse: #b3b7a8;
+}
+.theme-rising {
+  --canvas: #ffffff; --surface: #f4f4f4; --ink: #000000; --muted: #676767; --line: #e8e8e8;
+  --accent: #000000; --backdrop: #ececec; --accent-inverse: #ffffff; --muted-inverse: #a8a8a8;
+}
+.theme-nube {
+  --canvas: #f5f7fa; --surface: #e9eef4; --ink: #16202b; --muted: #4f5b68; --line: #cbd4de;
+  --accent: #2f5f8f; --backdrop: #dde3ea; --accent-inverse: #8ab4e0; --muted-inverse: #a3afbd;
+}
+.theme-indigo {
+  --canvas: #f8f8fa; --surface: #eef0f4; --ink: #1b1c22; --muted: #5d616c; --line: #d9dce3;
+  --accent: #5e6ad2; --backdrop: #e3e5eb; --accent-inverse: #9aa3ff; --muted-inverse: #a9adba;
+}
+.theme-herbario {
+  --canvas: #f4f6ef; --surface: #e8eddf; --ink: #1c2a1f; --muted: #4d5c4f; --line: #c8d2bd;
+  --accent: #3f6b3a; --backdrop: #dfe5d6; --accent-inverse: #a9cf8f; --muted-inverse: #a6b3a4;
+}
+.theme-arcilla {
+  --canvas: #f8f4ee; --surface: #efe8de; --ink: #2a1f18; --muted: #62564b; --line: #d8ccbc;
+  --accent: #9a4a24; --backdrop: #e9e1d5; --accent-inverse: #e8a27a; --muted-inverse: #bfb2a5;
+}
+.theme-carbon {
+  --canvas: #191b17; --surface: #22251f; --ink: #f3f3e9; --muted: #b3b7a8; --line: #41443a;
+  --accent: #f4d56d; --backdrop: #0f100e; --accent-inverse: #8a6400; --muted-inverse: #5a5d54;
+}
+.theme-noche {
+  --canvas: #121821; --surface: #1b2330; --ink: #eef2f6; --muted: #a3afbd; --line: #2e3a4a;
+  --accent: #8ab4e0; --backdrop: #0b0f15; --accent-inverse: #2f5f8f; --muted-inverse: #4f5b68;
+}
+.theme-bosque {
+  --canvas: #141a15; --surface: #1d251e; --ink: #eef2ea; --muted: #a6b3a4; --line: #334034;
+  --accent: #a9cf8f; --backdrop: #0c100d; --accent-inverse: #3f6b3a; --muted-inverse: #4d5c4f;
+}
+
+.dark { --accent: var(--accent-inverse); --muted: var(--muted-inverse); }
+
+/* Shiki writes the dark colors as --shiki-dark variables (site/next.config.ts). */
+.scheme-dark .shiki { background-color: var(--shiki-dark-bg) !important; }
+.scheme-dark .shiki, .scheme-dark .shiki span { color: var(--shiki-dark) !important; }
