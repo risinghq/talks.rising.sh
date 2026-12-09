@@ -1,7 +1,7 @@
 "use client";
 
-import type { MDXContent } from "mdx/types";
-import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import type { MDXComponents, MDXContent } from "mdx/types";
+import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 import { R } from "./motion";
 import { Eyebrow, Foot, type Slide } from "./ui";
 
@@ -105,6 +105,65 @@ export function Figure({ src, alt = "", width }: { src: { src: string }; alt?: s
       <img src={src.src} alt={alt} style={{ width }} />
     </figure>
   );
+}
+
+// `---` in a Markdown deck. It separates slides and never renders.
+function Break() {
+  return null;
+}
+
+// Speaker notes in a Markdown deck. The notes overlay and the presenter window
+// show them; the slide does not.
+export function Notes(_: { children: ReactNode }) {
+  return null;
+}
+
+// A deck written as Markdown, with `---` between slides. A slide that opens
+// with a `#` heading is a cover and its heading names the deck; a slide that
+// holds only <Section> is a dark section title. Every other slide shows the
+// deck's name and its number in the footer. `components` adds the talk's own
+// components to the ones above.
+export function markdownSlides(content: MDXContent, components: MDXComponents = {}): Slide[] {
+  const root = content({ components: { hr: Break, Notes, Section, Columns, Col, Callout, ...components } }) as ReactElement<{
+    children?: ReactNode;
+  }>;
+  const groups: ReactElement[][] = [[]];
+  for (const el of Children.toArray(root.props.children)) {
+    if (!isValidElement(el)) continue;
+    if (el.type === Break) groups.push([]);
+    else groups[groups.length - 1].push(el);
+  }
+  const slides = groups.filter((g) => g.length > 0);
+  const childrenOf = (el: ReactElement) => (el.props as { children?: ReactNode }).children;
+  const cover = slides.find((g) => g[0].type === "h1")?.[0];
+  const title = cover ? childrenOf(cover) : "";
+
+  return slides.map((g, k) => {
+    const body = g.filter((el) => el.type !== Notes);
+    const notes = g.filter((el) => el.type === Notes).map(childrenOf);
+    const reveal = body.map((el, i) => (
+      <R key={i} i={i}>
+        {el}
+      </R>
+    ));
+    const kind = body[0]?.type === "h1" ? "cover" : body[0]?.type === Section ? "section" : "content";
+    return {
+      id: String(k),
+      dark: kind === "section",
+      notes: notes.length > 0 ? notes.map((c, i) => <Fragment key={i}>{c}</Fragment>) : "",
+      render: (n: string) =>
+        kind === "section" ? (
+          body
+        ) : kind === "cover" ? (
+          <div className="m-title m-cover">{reveal}</div>
+        ) : (
+          <>
+            <div className="m-body m-md">{reveal}</div>
+            <Foot left={title} right={n} />
+          </>
+        ),
+    };
+  });
 }
 
 const darkSlides = new Set<unknown>([Focus]);

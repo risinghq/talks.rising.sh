@@ -1,6 +1,4 @@
 /* The slide components in mdx.tsx. A talk sets its palette on top. */
-:root { --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace; }
-
 .slide.dark { background: var(--ink); color: var(--canvas); }
 .slide.dark .grain { opacity: .15; }
 
@@ -50,3 +48,12 @@
 .m-agenda li::before { content: counter(item, decimal-leading-zero); font: 500 20px/1 var(--mono); color: var(--accent); }
 .m-agenda a { color: inherit; text-decoration: none; }
 .m-agenda a:hover { color: var(--accent); }
+
+/* Slides written as Markdown between `---` lines (markdownSlides). */
+.m-cover p { margin: 0; font: 400 36px/1.35 var(--text); color: var(--muted); max-width: 1200px; text-wrap: balance; }
+.m-body.m-md { margin-top: 0; gap: 26px; font-size: 30px; }
+.m-md h2 { font-size: 64px; line-height: 1.08; letter-spacing: -.03em; }
+.m-md h3 { margin: 0; font: 500 34px/1.2 var(--display); }
+.m-md pre { font-size: 22px; }
+.m-md table { font-size: 26px; }
+.m-md em { font-style: normal; color: var(--accent); }

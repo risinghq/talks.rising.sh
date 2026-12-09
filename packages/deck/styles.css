@@ -7,13 +7,17 @@
 :root {
   --display: "Crafter Sans", ui-sans-serif, system-ui, sans-serif;
   --text: "Crafter Sans Text", ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--text); color: var(--ink); -webkit-font-smoothing: antialiased; }
 body { background: var(--backdrop); }
 
 .viewport { position: fixed; inset: 0; overflow: hidden; background: var(--backdrop); }
-.stage { width: 1600px; height: 900px; position: absolute; left: 50%; top: 50%; flex: none; overflow: hidden; border-radius: 6px; box-shadow: 0 30px 80px -30px #20221d40; }
+.frame { position: relative; overflow: hidden; }
+.screen { position: absolute; inset: 1vh 1vw; }
+.stage { width: 1600px; height: 900px; position: absolute; left: 50%; top: 50%; flex: none; overflow: hidden; border-radius: 6px; box-shadow: 0 30px 80px -30px #20221d40; background: var(--canvas); }
+.layer { position: absolute; inset: 0; }
 
 .slide { position: absolute; inset: 0; padding: 72px 96px 56px; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); }
 .grain { position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: .5; background-image: radial-gradient(#20221d0d 1px, transparent 1px); background-size: 6px 6px; }
@@ -31,7 +35,21 @@ h2 { font-size: 80px; line-height: 1.04; }
 .hud button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .hud .speaker b { color: var(--accent); font-weight: 500; }
 .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 32vh; overflow: auto; background: #191b17; color: #f3f3e9; padding: 18px 28px 22px; font: 400 19px/1.55 var(--text); z-index: 10; border-top: 3px solid var(--accent); }
+.notes p { margin: 0 0 .6em; }
 .notes small { display: block; font: 500 12px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: #b3b7a8; margin-bottom: 8px; }
+
+/* The presenter window. */
+.presenter { position: fixed; inset: 0; display: grid; grid-template: auto 1fr / 3fr 2fr; gap: 16px; padding: 16px; background: #17181b; color: #ecebe6; }
+.presenter header { grid-column: 1 / -1; display: flex; gap: 32px; align-items: baseline; font: 500 22px/1 var(--text); font-variant-numeric: tabular-nums; }
+.presenter header button { all: unset; cursor: pointer; color: var(--accent-inverse); font-size: 30px; }
+.presenter .current { min-height: 0; }
+.presenter .side { min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+.presenter .next { aspect-ratio: 16 / 9; }
+.presenter .end { display: grid; place-items: center; height: 100%; font: 500 48px/1 var(--display); color: var(--muted); }
+.speaker-notes { overflow: auto; font: 400 22px/1.5 var(--text); }
+.speaker-notes p { margin: 0 0 .7em; }
+.speaker-notes code { font-family: var(--mono); font-size: .9em; }
+.speaker-notes .none { color: #8d8f94; }
 
 /* The browser prints one 1600x900 page per slide. Animations sit below
    !important declarations in the cascade, so every element prints in its final
