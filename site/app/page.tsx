@@ -1,28 +1,26 @@
-const talks = [
-  { href: "/diversidad-vegetal/", tag: "UNMSM", name: "Diversidad Vegetal", summary: "Cuadros comparativos de hongos y líquenes, briofitos y helechos." },
-  { href: "/deploy-django/", tag: "Workshop", name: "Deploy en la nube", summary: "Django en AWS con Docker, Terraform y nginx." },
-  { href: "https://totallynotdavid.github.io/git-bootcamp/", tag: "Curso", name: "Git bootcamp", summary: "Git para investigadores, del uso diario al código fuente de git. En inglés." },
-];
+import { themeClass } from "@slides/deck/themes";
+import { Card, Header } from "./cards";
+import { talks } from "./talks";
 
 export default function Home() {
   return (
-    <main className="index">
-      <p className="eyebrow">
-        <i />
-        Slides
-      </p>
-      <h1>Presentaciones</h1>
-      <ul>
-        {talks.map((t) => (
-          <li key={t.href}>
-            <a href={t.href}>
-              <small>{t.tag}</small>
-              <b>{t.name}</b>
-              <span>{t.summary}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <main className="index theme-rising">
+      <div className="index-wrap">
+        <Header />
+        <section className="index-intro">
+          <h1>Charlas y talleres</h1>
+          <p>Presentaciones que se abren en el navegador, con notas para quien expone y descarga en PDF.</p>
+        </section>
+        <ul className="cards">
+          {talks.map((t) => (
+            <Card key={t.href} {...t} palette={themeClass(t.theme)} />
+          ))}
+        </ul>
+        <footer className="index-foot">
+          <span>Con flechas o clic se avanza. N muestra las notas y F pone pantalla completa.</span>
+          <a href="https://github.com/Railly/talks">Motor basado en Railly/talks</a>
+        </footer>
+      </div>
     </main>
   );
 }
