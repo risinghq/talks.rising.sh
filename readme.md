@@ -12,15 +12,17 @@ mise run dev
 
 This serves the site at http://localhost:3000 with hot reload.
 
-- Slides written in MDX, or built from data, as the comparison tables in
+- Slides written in MDX components, in Markdown split by `---`, or built from
+  data, as the comparison tables in
   [`talks/diversidad-vegetal/`](talks/diversidad-vegetal) are.
 - Nine color themes, picked with one prop: `<Deck theme="nube" />`. The site's
   `/temas/` page shows them all.
-- The arrow keys or a click on either side of the slide move between slides.
-  `N` shows the speaker notes, `F` goes full screen, and `#2` in the URL opens
-  the second slide.
+- A presenter window with the next slide, the notes and a timer, kept in step
+  with the projected window. [Presenting](docs/presenting.md) lists the keys.
 - The `PDF` button prints one slide per page.
-- Code blocks are highlighted when the site builds.
+- Code blocks are highlighted when the site builds. In
+  [`talks/git-bootcamp/`](talks/git-bootcamp), shell commands run at build time
+  and the slides show their real output.
 
 The manual is in [`docs/`](docs/readme.md).
 
