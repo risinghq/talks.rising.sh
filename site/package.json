@@ -14,6 +14,7 @@
     "@slides/deck": "workspace:*",
     "@slides/deploy-django": "workspace:*",
     "@slides/diversidad-vegetal": "workspace:*",
+    "@slides/git-bootcamp": "workspace:*",
     "next": "16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

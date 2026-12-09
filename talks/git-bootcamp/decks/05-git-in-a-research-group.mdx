@@ -1,0 +1,197 @@
+# Git in a research group
+
+Module 5 of git-bootcamp. Large data, notebooks, and the exact version of the
+code that produced a figure.
+
+<Notes>
+
+Ask who has a repository over 1 GB, and who has a figure in a paper they could
+not regenerate today. Both problems have the same root: the repository does
+not say what it holds or which version made what.
+
+</Notes>
+
+---
+
+## Git keeps every version
+
+A 2 GB file that changes ten times costs up to 20 GB in every clone. Deleting
+it in a new commit does not help. The old commits still point to it.
+
+| What | Where |
+| --- | --- |
+| code, configuration, analysis scripts | git |
+| small test data, a few MB | git |
+| raw data from an experiment | group storage, Zenodo, a bucket |
+| results the code regenerates | nowhere, or a published artefact |
+| `a.out`, `*.o`, `*.so` | nowhere, they get compiled |
+
+---
+
+## A repository with a heavy file
+
+```sh run
+git init -q spectra
+cd spectra
+printf 'import numpy\n' > fit.py
+head -c 300000 /dev/zero > raw.dat
+git add fit.py raw.dat
+git commit -q -m "Add the fit and the raw data"
+git rm -q raw.dat
+git commit -q -m "Remove the raw data"
+ls
+git count-objects -v | head -2
+```
+
+`raw.dat` is gone from the tree. The blob is still in `.git/objects`.
+
+---
+
+## Find what weighs the most
+
+```sh run
+git rev-list --objects --all \
+  | git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' \
+  | sort -k2 -n | tail -3
+```
+
+The first commit still reaches the blob, so every clone downloads it. Only a
+history rewrite removes it, and then every collaborator clones again.
+
+<Notes>
+
+Challenge 07 is the rewrite. Do not show `filter-branch` or `filter-repo`
+here. Point out that the size column is the uncompressed size. Zeros compress
+well, so the loose object is small on disk.
+
+</Notes>
+
+---
+
+## Data next to the code
+
+<Columns>
+<Col>
+
+**Git LFS** keeps a pointer in git and the file on another server. For
+medium files that change rarely. GitHub bills storage above the free quota.
+
+**DVC** keeps a `.dvc` file with the data's hash in git, and the data in a
+remote you pick. It also records the pipeline.
+
+</Col>
+<Col>
+
+**Zenodo** gives a published dataset a DOI. Cite it in the `readme.md`.
+
+**`.gitignore`** keeps the rest out from the first commit.
+
+</Col>
+</Columns>
+
+---
+
+## Notebooks
+
+An `.ipynb` file is JSON with the code, the outputs and the images in base64.
+Its diff is unreadable, and two people who run the same cell conflict.
+
+- `nbstripout --install` removes the outputs before each commit. It installs
+  a git filter in `.git/config`.
+- `jupytext` keeps a `.py` or `.md` copy with readable diffs. Review that
+  copy in the pull request.
+
+Move code that more than one notebook uses into a Python module.
+
+---
+
+## Tag the version of a paper
+
+```sh run
+git tag -a paper-prd-2026 -m "Version used in the paper submitted to PRD"
+git cat-file -p paper-prd-2026
+```
+
+An annotated tag is an object with an author, a date and a message.
+`git push origin paper-prd-2026` publishes it.
+
+---
+
+## Write the version into every result
+
+```sh run
+git describe --tags --dirty --always
+printf 'bins = 80\n' >> fit.py
+git describe --tags --dirty --always
+git commit -q -am "Use 80 bins"
+git describe --tags --dirty --always
+```
+
+Three parts: the tag, the commits since it, and the commit. `-dirty` on a
+final figure means nobody can reproduce it.
+
+<Notes>
+
+The module has the Python snippet that calls `git describe` and stores the
+result in the output file's metadata. Ask the room where they would put it:
+a FITS header, an HDF5 attribute, a line in the figure's caption.
+
+</Notes>
+
+---
+
+## Code shared between groups
+
+- A library that several projects use gets its own repository, with tags.
+  Projects install it with their package manager.
+- Copied directories drift apart within weeks.
+- Submodules work, but every collaborator must remember
+  `git submodule update --init`. Use them only without a package manager.
+
+---
+
+## Branches in a group
+
+`main` always works. Each change lives in a short branch for days. Published
+results carry a tag. Analysis code rarely needs git-flow.
+
+Push your branch early, even unfinished. Open the pull request as a draft to
+ask for feedback before you finish.
+
+---
+
+## Code review
+
+<Columns>
+<Col>
+
+**As the author**
+
+- Write the context, the goal and how you checked it.
+- Read your own diff on GitHub first.
+- Send small pull requests.
+- Defend the intent when a comment does not convince you.
+
+</Col>
+<Col>
+
+**As the reviewer**
+
+- Check the units and the signs.
+- Look for paths that only exist on one laptop.
+- Ask instead of ordering: "why divide by `N-1` here?"
+
+</Col>
+</Columns>
+
+---
+
+<Section>Practice</Section>
+
+<Notes>
+
+Challenge 07 (`bootcamp start 07`): 3 MB of data and a binary in the history.
+When someone deletes the files in a new commit, ask why `git count-objects -vH`
+shows the same size.
+
+</Notes>

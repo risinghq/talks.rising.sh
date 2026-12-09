@@ -1,0 +1,257 @@
+# Inside git
+
+Module 2 of git-bootcamp. Open `.git` and read what is there, byte by byte.
+
+<Notes>
+
+Open with the forum fix. Someone pastes an error into a search engine and
+runs the first command. Sometimes it deletes work. The goal of the hour: know
+what git stores, so you can judge a fix before you run it.
+
+</Notes>
+
+---
+
+## Git is a database of objects
+
+Four object types, each named by the hash of its bytes.
+
+| Type | Holds |
+| --- | --- |
+| blob | the content of one file |
+| tree | names that point to blobs and trees |
+| commit | a tree, its parents, the author, the date, the message |
+| tag | a name and a signature for a commit |
+
+Branches and `HEAD` are small text files that hold a hash.
+
+---
+
+## Open the .git directory
+
+```sh run
+git init -q demo
+cd demo
+ls .git
+```
+
+The names that matter are `HEAD`, `objects/`, `refs/` and `index`.
+
+<Notes>
+
+`index` appears only after the first `git add`. Ask the room to predict what
+`git add` writes before we run it.
+
+</Notes>
+
+---
+
+## git add writes a blob
+
+```sh run
+printf 'hello world\n' > hello.txt
+git add hello.txt
+find .git/objects -type f
+git cat-file -t 3b18e512
+git cat-file -s 3b18e512
+git cat-file -p 3b18e512
+```
+
+There is no commit yet, but the object exists.
+
+---
+
+## The bytes of a blob
+
+```sh bytes
+:hello.txt
+```
+
+The type, a space, the size in decimal, a NUL byte, then the content. The
+file name `hello.txt` is not there. A blob stores only content.
+
+<Notes>
+
+This is the uncompressed object. On disk it is zlib-compressed. Point at the
+NUL byte: challenge 02 fails most often because people forget it or write the
+size as binary.
+
+</Notes>
+
+---
+
+## The same, without git
+
+```sh run
+python3 -c 'import zlib; \
+  raw = open(".git/objects/3b/18e512dba79e4c8300dd08aeb37f8e728b8dad", "rb").read(); \
+  print(zlib.decompress(raw))'
+python3 -c 'import hashlib; \
+  print(hashlib.sha1(b"blob 12\0hello world\n").hexdigest())'
+```
+
+The file name is the SHA-1 of the uncompressed bytes.
+
+<Notes>
+
+Type this live in a Python prompt if the room is engaged. Two lines of
+standard library open any loose object.
+
+</Notes>
+
+---
+
+## A commit and its tree
+
+```sh run
+git commit -q -m "First commit"
+git cat-file -p HEAD
+git cat-file -p 'HEAD^{tree}'
+```
+
+A commit points to one tree. A tree maps names to blobs and to other trees.
+
+---
+
+## A commit is a full snapshot
+
+```sh run
+mkdir data
+printf 'goodbye\n' > data/goodbye.txt
+git add data
+git commit -q -m "Add data"
+git ls-tree HEAD~1
+git ls-tree HEAD
+```
+
+Both trees point to the same blob for `hello.txt`. The same content has the
+same name, so git stores it once.
+
+<Notes>
+
+No diff is stored anywhere. `git diff` compares two trees every time you run
+it. That is also why switching branches is fast.
+
+</Notes>
+
+---
+
+## Every object, counted
+
+```sh run
+git rev-list --objects --all
+```
+
+Two commits, three trees and two blobs.
+
+---
+
+## Branches and HEAD
+
+```sh run
+cat .git/HEAD
+cat .git/refs/heads/main
+git rev-parse HEAD
+```
+
+A branch is a file with a hash. Creating one writes 41 bytes.
+
+<Callout title="Detached HEAD">
+
+When `.git/HEAD` holds a hash instead of `ref: ...`, no branch reaches the
+commits you make there.
+
+</Callout>
+
+---
+
+## What git commit does
+
+1. `git write-tree` turns the index into trees.
+2. `git commit-tree TREE -p PARENT` creates the commit object.
+3. `git update-ref refs/heads/main COMMIT` moves the branch.
+
+Challenge 01 asks you to make a commit this way, without `git add` or
+`git commit`.
+
+<Notes>
+
+Do not demo these three on the projector. Running them is challenge 01.
+
+</Notes>
+
+---
+
+## The header in the source
+
+`object-file.c:108` in git v2.53.0:
+
+```c
+int format_object_header(char *str, size_t size, enum object_type type,
+			 size_t objsize)
+{
+	const char *name = type_name(type);
+	...
+	return xsnprintf(str, size, "%s %"PRIuMAX, name, (uintmax_t)objsize) + 1;
+}
+```
+
+The `+ 1` counts the NUL that `xsnprintf` leaves at the end.
+
+---
+
+## Parent order matters
+
+`commit.c:1670`, `write_commit_tree`:
+
+```c
+	strbuf_addf(buffer, "tree %s\n", oid_to_hex(tree));
+
+	/*
+	 * NOTE! This ordering means that the same exact tree merged with a
+	 * different order of parents will be a _different_ changeset even
+	 * if everything else stays the same.
+	 */
+	for (i = 0; i < parents_len; i++)
+		strbuf_addf(buffer, "parent %s\n", oid_to_hex(&parents[i]));
+```
+
+<Notes>
+
+Linus Torvalds wrote that comment. Ask: does the order of a merge's parents
+matter? The source answers before anyone guesses.
+
+</Notes>
+
+---
+
+## Consequences
+
+- Two identical files are one blob, in any directory or commit.
+- Changing an old commit changes its hash, and the hash of every commit after
+  it. That is why rewriting public history hurts everyone else.
+- If one bit flips on disk, the hash no longer matches. `git fsck` finds it.
+
+---
+
+## Packfiles
+
+```sh run
+git gc -q
+ls .git/objects/pack
+git count-objects -v | head -3
+```
+
+A pack stores differences between similar objects to save disk. Git rebuilds
+each object whole when it reads it, so the model is still full snapshots.
+
+---
+
+<Section>Practice</Section>
+
+<Notes>
+
+Challenge 01 in pairs (`bootcamp start 01`), then challenge 02 alone. Both
+take about 30 minutes. Send a stuck pair to `bootcamp hint` first.
+
+</Notes>

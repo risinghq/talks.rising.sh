@@ -32,6 +32,7 @@
         "@slides/deck": "workspace:*",
         "@slides/deploy-django": "workspace:*",
         "@slides/diversidad-vegetal": "workspace:*",
+        "@slides/git-bootcamp": "workspace:*",
         "next": "16.5.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -52,6 +53,19 @@
       "dependencies": {
         "@slides/deck": "workspace:*",
         "motion": "15.0.2",
+      },
+      "peerDependencies": {
+        "react": "^19.3.1",
+      },
+    },
+    "talks/git-bootcamp": {
+      "name": "@slides/git-bootcamp",
+      "dependencies": {
+        "@slides/deck": "workspace:*",
+        "unist-util-visit": "^5.2.0",
+      },
+      "devDependencies": {
+        "@types/mdast": "^4.0.4",
       },
       "peerDependencies": {
         "react": "^19.3.1",
@@ -303,6 +317,8 @@
     "@slides/deploy-django": ["@slides/deploy-django@workspace:talks/deploy-django"],
 
     "@slides/diversidad-vegetal": ["@slides/diversidad-vegetal@workspace:talks/diversidad-vegetal"],
+
+    "@slides/git-bootcamp": ["@slides/git-bootcamp@workspace:talks/git-bootcamp"],
 
     "@slides/site": ["@slides/site@workspace:site"],
 

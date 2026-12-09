@@ -1,0 +1,167 @@
+# Reading the git source
+
+Module 6 of git-bootcamp. When the documentation runs out, the code answers.
+
+<Notes>
+
+Have `~/git-source` open at v2.53.0 on the projector. Every slide here is a
+search you can repeat live in that clone.
+
+</Notes>
+
+---
+
+## You need one function
+
+Git is C with good names and long comments. You do not need to understand all
+of it. You need the function that answers your question.
+
+```sh
+cd ~/git-source
+git log -1 --format='%h %s'
+```
+
+```
+67ad421 Git 2.53
+```
+
+---
+
+## From a command to its function
+
+Each command is a `cmd_NAME` function in `builtin/`.
+
+```sh
+git grep -n '^int cmd_reset' builtin/
+```
+
+```
+builtin/reset.c:336:int cmd_reset(int argc,
+```
+
+The table that maps names to functions is at `git.c:529`:
+
+```c
+static struct cmd_struct commands[] = {
+	{ "hash-object", cmd_hash_object },
+	{ "reset", cmd_reset, RUN_SETUP },
+```
+
+<Notes>
+
+`RUN_SETUP` means the command needs a repository. Ask the room to predict:
+does `git hash-object` work outside a repository? Then try it.
+
+</Notes>
+
+---
+
+## Watch what git runs
+
+```sh
+GIT_TRACE=1 git version
+```
+
+```
+21:07:34.330052 git.c:502               trace: built-in: git version
+```
+
+The trace names the file and the line. Try `git pull`: it calls `git fetch`,
+then `git rebase` or `git merge`.
+
+| Variable | Shows |
+| --- | --- |
+| `GIT_TRACE=1` | commands and processes git starts |
+| `GIT_TRACE_PACKET=1` | what git says to the server |
+| `GIT_TRACE_PERFORMANCE=1` | how long each step takes |
+| `GIT_TRACE_SETUP=1` | how it found the repository |
+
+---
+
+## Start from a message
+
+`git grep` searches the tracked files, and it is fast.
+
+```sh
+git grep -n 'Unstaged changes after reset'
+```
+
+The message you saw in the terminal leads to a function. The function leads
+to the ones it calls.
+
+<Notes>
+
+Run it live. It lands in `builtin/reset.c`. Then follow one call down, for
+example `reset_refs`, which saves `ORIG_HEAD` from module 4.
+
+</Notes>
+
+---
+
+## When and why a line changed
+
+```sh
+git log -L '/^int format_object_header/,+12:object-file.c' --oneline
+git blame -L 52,56 builtin/reset.c
+```
+
+Both need the history. A `--depth 1` clone has one commit.
+`git fetch --unshallow` brings the rest in a few minutes.
+
+---
+
+## Map of the files
+
+| File | Holds |
+| --- | --- |
+| `git.c` | entry point and command table |
+| `builtin/*.c` | one file per command |
+| `object-file.c` | loose objects, read and write |
+| `commit.c` | creating and reading commits |
+| `refs/files-backend.c` | branches as files, and the reflog |
+| `commit-reach.c` | common ancestors and reachability |
+| `bisect.c` | the bisect midpoint |
+| `t/` | thousands of shell tests |
+
+---
+
+## Tests as documentation
+
+```sh
+ls t/ | grep reset
+git grep -n 'reset --soft' t/t7102-reset.sh | head
+```
+
+Each test creates a repository, runs commands and compares the result. It has
+the same shape as the challenges in this course.
+
+---
+
+## Build it to test a hypothesis
+
+```sh
+make -j"$(nproc)"
+./git version
+```
+
+Add an `fprintf(stderr, ...)` to a function, build, and run. You see the path
+the code really takes.
+
+<Notes>
+
+The packages are in the module text. Do not build it in class: it takes
+minutes and the course does not need it.
+
+</Notes>
+
+---
+
+<Section>Practice</Section>
+
+<Notes>
+
+Challenge 08 (`bootcamp start 08`): four questions answered from the v2.53.0
+source. Answer each question with "show me the line where that value is set".
+Never read an answer out loud. The checker stores them hashed for a reason.
+
+</Notes>

@@ -1,0 +1,245 @@
+# Branches and merge
+
+Module 3 of git-bootcamp. A branch is a file with a hash. Switch, merge,
+rebase and push follow from that.
+
+<Notes>
+
+Remind the room of module 2: `cat .git/refs/heads/main` printed a hash. Every
+command today either reads or rewrites that file.
+
+</Notes>
+
+---
+
+## A repository to work in
+
+```sh run
+git init -q orbit
+cd orbit
+printf 'dt = 1e-2\n' > params.py
+git add params.py
+git commit -q -m "Add the integrator step"
+printf 'steps = 1000\n' >> params.py
+git commit -q -am "Run for 1000 steps"
+git log --oneline
+```
+
+---
+
+## A branch is a pointer
+
+```sh run
+git switch -q -c tuning
+cat .git/refs/heads/tuning
+git commit -q --allow-empty -m "Try a smaller step"
+cat .git/refs/heads/tuning
+cat .git/refs/heads/main
+```
+
+`git commit` moves only the branch that `HEAD` points to.
+
+<Notes>
+
+If a ref is missing from `refs/heads/`, look in `.git/packed-refs`. Git
+gathers old refs there.
+
+</Notes>
+
+---
+
+## Fast-forward
+
+`main` has not moved since `tuning` started, so a merge only moves the
+pointer. It creates no commit.
+
+```sh run
+git switch -q main
+git merge --ff-only tuning
+git log --oneline -1 main
+```
+
+`--ff-only` refuses anything else. `--no-ff` makes a merge commit even here.
+
+---
+
+## When both sides move
+
+```sh run
+git switch -q -c rk4
+printf 'method = "rk4"\n' >> params.py
+git commit -q -am "Use RK4"
+git switch -q main
+printf 'output = "orbit.csv"\n' > io.py
+git add io.py
+git commit -q -m "Write the orbit to CSV"
+git merge-base main rk4
+```
+
+```sh graph
+```
+
+<Notes>
+
+Ask: which commit will git use as the base? The merge-base output answers it.
+The search lives in `commit-reach.c`, `paint_down_to_common`. It paints what
+each side reaches and stops where the colours meet.
+
+</Notes>
+
+---
+
+## A merge commit has two parents
+
+```sh run
+git merge -q --no-edit rk4
+git cat-file -p HEAD
+```
+
+```sh graph
+```
+
+---
+
+## Two edits to one line
+
+```sh run
+git switch -q -c adaptive-step
+printf 'dt = 5e-3\nsteps = 1000\nmethod = "rk4"\n' > params.py
+git commit -q -am "Halve the step"
+git switch -q main
+printf 'dt = 1e-3  # s, integrator step\nsteps = 1000\nmethod = "rk4"\n' > params.py
+git commit -q -am "Document the step in seconds"
+```
+
+Both branches changed the `dt` line. Git cannot pick one for you.
+
+---
+
+## A conflict, in three parts
+
+```sh run
+git config merge.conflictStyle zdiff3
+! git merge -q adaptive-step
+cat params.py
+```
+
+<Notes>
+
+The middle section is the common ancestor. It shows what each side changed,
+not only where each side ended up. Ask the room which value is right before
+anyone touches the file.
+
+</Notes>
+
+---
+
+## Resolve it
+
+1. Edit the file until it says the right thing. Delete the markers.
+2. Run the code or the tests.
+3. `git add` the file and `git commit`.
+
+```sh run
+printf 'dt = 5e-3  # s, integrator step\nsteps = 1000\nmethod = "rk4"\n' > params.py
+git add params.py
+git commit -q --no-edit
+git log --oneline -1
+```
+
+`git merge --abort` goes back to before the merge. `rerere.enabled` replays a
+resolution when the same conflict comes back.
+
+---
+
+## Rebase
+
+```sh run
+git switch -q -c plots HEAD~2
+printf 'import matplotlib\n' > plot.py
+git add plot.py
+git commit -q -m "Plot the orbit"
+printf 'plt = None\n' >> plot.py
+git commit -q -am "Draw the energy"
+```
+
+```sh graph
+```
+
+<Notes>
+
+`plots` started two commits back. `main` moved on since. Next slide: the same
+two commits, replayed on top of `main`.
+
+</Notes>
+
+---
+
+## The same commits, new hashes
+
+```sh run
+git log --oneline -2
+git rebase -q main
+git log --oneline -2
+```
+
+```sh graph
+```
+
+Each commit has a new parent, so it has a new hash. The old ones stay in
+`.git/objects` until garbage collection.
+
+---
+
+## Rewrite only what is yours
+
+<Columns>
+<Col>
+
+Rebase to tidy a branch before the pull request. `git rebase -i main`
+squashes, rewords and reorders.
+
+Do not rewrite commits that others already have.
+
+</Col>
+<Col>
+
+```sh
+git push --force-with-lease
+```
+
+It overwrites the remote branch only if it is still where your last fetch
+saw it. `push.useForceIfIncludes` also checks that your reflog once held it.
+
+</Col>
+</Columns>
+
+<Notes>
+
+Editors run `git fetch` in the background. That updates `origin/plots`
+without you seeing the new commit, and a bare lease passes.
+`--force-if-includes` closes that gap: `remote.c:2596`,
+`is_reachable_in_reflog`.
+
+</Notes>
+
+---
+
+## Merge or rebase
+
+This course sets `pull.rebase=true`. Your local commits go on top of what you
+pull, and the history stays linear. The pull request decides how a finished
+branch enters `main`.
+
+Pick one convention for the team and keep it.
+
+---
+
+<Section>Practice</Section>
+
+<Notes>
+
+Challenge 04 in class (`bootcamp start 04`). Challenges 05 and 09 are
+homework, and session 2 opens with their review.
+
+</Notes>

@@ -47,11 +47,20 @@ These go inside a `Content` slide:
 | `Callout` | A boxed note with an optional `title`. |
 | `Figure` | An image with an optional `width`, such as `"60%"`. |
 
-Every slide takes a `notes` prop, which `N` shows during the talk. Leave a
-blank line between a component's tags and the Markdown inside it, or MDX reads
-the Markdown as plain text.
+Every slide takes a `notes` prop, which `N` and the presenter window show.
+Leave a blank line between a component's tags and the Markdown inside it, or
+MDX reads the Markdown as plain text.
 
 Put images in `talks/<name>/img/` and import them at the top of the file.
+
+### Markdown slides
+
+A deck can also be plain Markdown, with `---` between slides and `<Notes>`
+for the speaker notes. Build it with `markdownSlides` instead of `mdxSlides`.
+[`talks/git-bootcamp/readme.md`](../talks/git-bootcamp/readme.md) describes
+the format.
+
+### Slides from data
 
 A talk built from data instead of prose makes its own `Slide` objects, as
 [`talks/diversidad-vegetal/table.tsx`](../talks/diversidad-vegetal/table.tsx)
@@ -75,7 +84,9 @@ export function TalkDeck() {
 }
 ```
 
-[Themes](themes.md) lists the theme names. Export `TalkDeck` from
+[Themes](themes.md) lists the theme names. `lang="en"` switches the deck's
+own labels, such as the `PDF` button and the presenter window, to English.
+Export `TalkDeck` from
 `talks/<name>/index.ts`, and name the package `@slides/<name>` in its
 `package.json`.
 

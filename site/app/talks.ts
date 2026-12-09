@@ -2,7 +2,7 @@ import type { Theme } from "@slides/deck/themes";
 
 // The home page lists these in order. The theme colors the card's preview; a
 // talk's deck sets its own theme.
-type Talk = { href: string; tag: string; name: string; summary: string; theme: Theme; external?: boolean };
+type Talk = { href: string; tag: string; name: string; summary: string; theme: Theme };
 
 export const talks: Talk[] = [
   {
@@ -20,11 +20,10 @@ export const talks: Talk[] = [
     theme: "herbario",
   },
   {
-    href: "https://totallynotdavid.github.io/git-bootcamp/",
+    href: "/git-bootcamp/",
     tag: "Curso",
     name: "Git bootcamp",
     summary: "Git para investigadores, del uso diario al código fuente de git. En inglés.",
-    theme: "carbon",
-    external: true,
+    theme: "arcilla",
   },
 ];

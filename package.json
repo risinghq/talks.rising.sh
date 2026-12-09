@@ -5,6 +5,7 @@
     "packages/deck",
     "talks/deploy-django",
     "talks/diversidad-vegetal",
+    "talks/git-bootcamp",
     "site",
     "worker"
   ],
