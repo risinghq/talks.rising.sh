@@ -1,6 +1,6 @@
 [tools]
-docker-cli = "29.9.2"
-terraform = "1.17.0"
+docker-cli = "29.10.1"
+terraform = "1.17.3"
 
 [tasks.format]
 description = "Format the Terraform files"
