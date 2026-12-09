@@ -8,8 +8,8 @@ export default function Home() {
       <div className="index-wrap">
         <Header />
         <section className="index-intro">
-          <h1>Charlas y talleres</h1>
-          <p>Presentaciones que se abren en el navegador, con notas para quien expone y descarga en PDF.</p>
+          <h1>Charlas</h1>
+          <p>Las diapositivas de mis charlas, talleres y cursos.</p>
         </section>
         <ul className="cards">
           {talks.map((t) => (

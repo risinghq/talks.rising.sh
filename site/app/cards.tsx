@@ -49,8 +49,11 @@ export function Card({ href, palette, tag, name, summary, external }: CardProps)
 export function Header({ section }: { section?: { href: string; name: string } }) {
   return (
     <header className="index-head">
-      <a href="https://rising.sh" className="lockup">
-        <img src="/brand/rising-sh-light.svg" alt="rising.sh" width={98} height={24} />
+      <a href="https://rising.sh" className="brand">
+        <svg viewBox="0 0 24 24" aria-hidden>
+          <path fillRule="evenodd" d="M12 22A7 7 0 0 1 5 15A8 8 0 0 1 8 8A6 6 0 0 0 10 1A15 15 0 0 1 19 15A7 7 0 0 1 12 22ZM9 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" />
+        </svg>
+        rising.sh
       </a>
       <span className="crumbs">
         <span>/</span>
