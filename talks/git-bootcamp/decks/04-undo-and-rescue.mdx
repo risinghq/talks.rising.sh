@@ -1,0 +1,206 @@
+# Undo and rescue
+
+Module 4 of git-bootcamp. A commit stays in `.git/objects` when no branch
+points to it, and the reflog remembers where each branch has been.
+
+<Notes>
+
+The promise of the hour: after it, nobody here should fear `git reset`. The one
+command that really destroys work is `reset --hard` over uncommitted changes.
+
+</Notes>
+
+---
+
+## What do you want to undo
+
+| Situation | Command |
+| --- | --- |
+| a change you have not added | `git restore file` |
+| a file you added by mistake | `git restore --staged file` |
+| the last commit, not pushed yet | `git commit --amend` |
+| move the branch to an earlier commit | `git reset` |
+| a commit you already pushed | `git revert COMMIT` |
+| half-done work, switch branches | `git stash` |
+| one commit from another branch | `git cherry-pick COMMIT` |
+
+---
+
+## A repository to break
+
+```sh run
+git init -q fit
+cd fit
+printf 'model = "gauss"\n' > fit.py
+git add fit.py
+git commit -q -m "Fit a Gaussian"
+printf 'bins = 50\n' >> fit.py
+git commit -q -am "Use 50 bins"
+printf 'bins = 80\n' >> fit.py
+git commit -q -am "Use 80 bins"
+git log --oneline
+```
+
+---
+
+## The reset modes
+
+`git reset COMMIT` moves the current branch. The mode decides what else
+changes.
+
+| Mode | Branch | Index | Working tree |
+| --- | --- | --- | --- |
+| `--soft` | moves | unchanged | unchanged |
+| `--mixed` | moves | matches `COMMIT` | unchanged |
+| `--hard` | moves | matches `COMMIT` | matches `COMMIT` |
+
+`--mixed` is the default. `--hard` is the only mode that deletes uncommitted
+work, and that work is in no object.
+
+<Notes>
+
+The table comes from `builtin/reset.c`. Line 52 is the enum, line 458 picks
+`MIXED` when no mode is given, line 485 skips the index rewrite for `SOFT`.
+Module 6 opens this file.
+
+</Notes>
+
+---
+
+## Squash with --soft
+
+```sh run
+git reset --soft HEAD~2
+git status --short
+git commit -q -m "Fit a Gaussian with 80 bins"
+git log --oneline
+```
+
+The branch steps back and the index keeps the final result. One commit
+replaces two.
+
+---
+
+## ORIG_HEAD
+
+Before a reset, a merge or a rebase, git saves the old tip.
+
+```sh run
+cat .git/ORIG_HEAD
+git log --oneline -1 ORIG_HEAD
+```
+
+If you do not like the result, `git reset --hard ORIG_HEAD` puts it back.
+
+---
+
+## The reflog
+
+Every move of `HEAD` or a branch writes one line under `.git/logs/`.
+
+```sh run
+git reflog
+```
+
+`HEAD@{2}` is where `HEAD` was two moves ago. `main@{1}` is the previous
+position of `main`. Any command that takes a commit takes these.
+
+<Notes>
+
+The writer is `files_log_ref_write` in `refs/files-backend.c:1940`. Show
+`cat .git/logs/HEAD` live if the room wants the raw format: old hash, new
+hash, who, when, why.
+
+</Notes>
+
+---
+
+## Back from a reset --hard
+
+```sh run
+git reset -q --hard HEAD~1
+git log --oneline
+git reset -q --hard HEAD@{1}
+git log --oneline
+```
+
+The commit never left `.git/objects`. Only the pointer moved.
+
+---
+
+## What the reflog does not keep
+
+- `git branch -D` deletes the branch and its reflog. The reflog of `HEAD`
+  still remembers every commit you had checked out.
+- `git gc` drops entries after 90 days, or 30 when no branch reaches the
+  commit.
+- A commit that never passed through `HEAD`, like a dropped stash, is in no
+  reflog. `git fsck --lost-found` lists the objects nothing points to.
+
+---
+
+## Revert instead of reset
+
+`reset` rewrites history. On a branch others already have, add a commit that
+undoes the old one.
+
+```sh run
+git revert --no-edit HEAD
+git log --oneline
+cat fit.py
+```
+
+The history keeps both the mistake and its fix.
+
+---
+
+## Stash
+
+```sh run
+printf 'bins = 120\n' >> fit.py
+git stash push -q -m "half done: more bins"
+git status --short
+git stash list
+git cat-file -p stash@{0}
+git stash pop -q
+git status --short
+```
+
+A stash is a commit with two or three parents, kept in `refs/stash`.
+
+---
+
+## Bisect
+
+A test passed 40 commits ago and fails now. A binary search needs about six
+tests.
+
+```sh
+git bisect start BAD GOOD
+git bisect run python simulate.py
+git bisect reset
+```
+
+`bisect run` reads the exit code. 0 is good, 125 skips the commit, 1 to 127
+is bad, and 128 or more stops the search.
+
+<Notes>
+
+The exit codes are in `builtin/bisect.c`, near line 1261. The midpoint is
+`do_find_bisection` in `bisect.c:281`. With merges in the history, halving a
+list is not enough: it counts what each candidate reaches and picks the one
+closest to half. Do not run bisect here. Challenge 06 is the hands-on part.
+
+</Notes>
+
+---
+
+<Section>Practice</Section>
+
+<Notes>
+
+Challenge 03 in class (`bootcamp start 03`): a deleted branch and a `main`
+moved back. Let them find the reflog of `HEAD` themselves. Challenge 06 is
+homework.
+
+</Notes>

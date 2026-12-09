@@ -1,0 +1,201 @@
+# Everyday git
+
+Module 1 of git-bootcamp. The commands you use every day, and what each one
+copies where.
+
+<Notes>
+
+Goal for the hour: by the end, everyone predicts what a command does before
+running it. Ask who has used `git add -p`. Few hands go up, and that is the
+command this module wants them to leave with.
+
+</Notes>
+
+---
+
+## Three places
+
+| Place | What it is | Where it lives |
+| --- | --- | --- |
+| working tree | the files you edit | your directory |
+| index | what goes into the next commit | `.git/index` |
+| repository | every commit | `.git/objects` |
+
+<Notes>
+
+Draw three boxes on the board and keep them there for the whole module. Every
+command later today is an arrow between two of them.
+
+</Notes>
+
+---
+
+## Commands copy between them
+
+| Command | From | To |
+| --- | --- | --- |
+| `git add file` | working tree | index |
+| `git commit` | index | repository |
+| `git restore file` | index | working tree |
+| `git restore --staged file` | repository | index |
+| `git switch branch` | repository | index and working tree |
+
+`git diff` compares the working tree with the index. `git diff --staged`
+compares the index with the last commit.
+
+<Notes>
+
+Ask: after `git add fit.py` and one more edit, what does `git diff` show? Only
+the edit after the add, because the index already holds the first version.
+
+</Notes>
+
+---
+
+## A first commit
+
+```sh run
+git init -q spectra
+cd spectra
+printf 'import numpy as np\n' > fit.py
+git add fit.py
+git status --short
+git commit -q -m "Add the fit script"
+git log --oneline
+```
+
+<Notes>
+
+The output on this slide is real. The deck ran these commands when it was
+built, with a fixed author and date, so the hash matches what you get with the
+course configuration from module 0.
+
+</Notes>
+
+---
+
+## Index and working tree differ
+
+```sh run
+printf 'def gauss(x, a, mu, s):\n    pass\n' >> fit.py
+git add fit.py
+printf '# TODO: units\n' >> fit.py
+git status --short
+git diff --stat
+git diff --staged --stat
+```
+
+`MM` means the file differs in both comparisons.
+
+---
+
+## Commit one idea at a time
+
+`git add -p` asks about each block of changes. A commit holds one idea, even
+when you touched three things in the same file.
+
+```sh
+git add -p fit.py        # y: stage this block, n: skip it, s: split it
+git diff --staged        # review what you are about to save
+git commit
+```
+
+<Callout title="Habit">
+
+Read `git diff --staged` before every commit.
+
+</Callout>
+
+---
+
+## Commit messages
+
+The first line says what the commit does, in the imperative and under 72
+characters. When it helps, leave a blank line and explain why.
+
+```text
+Fix the spectrum normalisation
+
+The area used the step of the old grid. With the new grid the
+spectrum came out 2% too high.
+```
+
+A year from now, `git log` and `git blame` are your lab notebook.
+
+---
+
+## A branch for each change
+
+```sh run
+git commit -q -am "Define the Gaussian"
+git switch -q -c gaussian-fit
+printf 'popt = None\n' >> fit.py
+git commit -q -am "Fit the peak with a Gaussian"
+git switch -q main
+printf '*.pyc\n' > .gitignore
+git add .gitignore
+git commit -q -m "Ignore bytecode"
+```
+
+```sh graph
+```
+
+<Notes>
+
+Point at the two lanes: `main` moved on while the branch kept its own commit.
+Module 3 merges them.
+
+</Notes>
+
+---
+
+## Working with others
+
+```sh
+git fetch    # bring new commits, leave your files alone
+git pull     # fetch, then rebase (pull.rebase=true)
+git push     # upload your branch
+```
+
+On GitHub: branch, commits, push, pull request, review, merge. The `main`
+branch always works.
+
+---
+
+## What stays out
+
+<Columns split="2fr 3fr">
+<Col>
+
+```text
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+a.out
+*.o
+data/
+results/
+```
+
+</Col>
+<Col>
+
+Write the `.gitignore` on the first day.
+
+Anything the code generates stays out. So does large data. Module 5 explains
+where it goes.
+
+</Col>
+</Columns>
+
+---
+
+<Section>Practice</Section>
+
+<Notes>
+
+The practice list in the module handout and challenge 10
+(`bootcamp start 10`) are homework. Go on to module 2, which ends in
+challenges 01 and 02.
+
+</Notes>

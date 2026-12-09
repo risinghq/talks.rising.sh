@@ -1,0 +1,26 @@
+/* The commit graph (graph.tsx) and the object hex dump (bytes.tsx). Lane 0,
+   the checked-out branch, takes the deck's accent. */
+.graph { --lane-1: #2f6fde; --lane-2: #1f9d6a; --lane-3: #9a4fd1; display: block; flex: 0 1 auto; min-height: 0; max-width: 100%; }
+/* The reveal wrapper around a graph shrinks with it when a slide is full. */
+.m-body > :has(> .graph) { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.graph .edge { fill: none; stroke: var(--muted); stroke-width: 4; }
+.graph .node { stroke: var(--canvas); stroke-width: 5; }
+.graph .lane-0 { fill: var(--accent); }
+.graph .lane-1 { fill: var(--lane-1); }
+.graph .lane-2 { fill: var(--lane-2); }
+.graph .lane-3 { fill: var(--lane-3); }
+.graph text { text-anchor: middle; font-family: var(--mono); }
+.graph .id { font-size: 22px; fill: var(--muted); }
+.graph .ref { font-size: 24px; font-weight: 600; fill: var(--ink); }
+.graph .ref.head { fill: var(--accent); }
+
+.bytes { margin: 0; }
+.bytes figcaption { font: 500 20px/1 var(--mono); color: var(--muted); margin-bottom: 12px; }
+.bytes pre { font-size: 21px; line-height: 1.6; background: var(--surface); }
+.bytes pre > div { display: flex; gap: 32px; }
+.bytes .off { color: var(--muted); }
+.bytes .hex { display: grid; grid-template-columns: repeat(16, 2ch); column-gap: .7ch; }
+.bytes .hex > :nth-child(8) { margin-right: .7ch; }
+.bytes .txt { white-space: pre; }
+.bytes .hdr { color: #2f6fde; font-weight: 600; }
+.bytes .nul { color: var(--canvas); background: var(--accent); border-radius: 3px; }

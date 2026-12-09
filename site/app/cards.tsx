@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 // A 16:9 cover drawn like a title slide. `palette` is a class that sets the deck
 // color variables: a theme from themes.ts or a talk's own palette.
@@ -18,30 +17,19 @@ export function Cover({ palette, tag, title, dark }: { palette: string; tag: str
   );
 }
 
-type CardProps = { href: string; palette: string; tag: string; name: string; summary: string; external?: boolean };
+type CardProps = { href: string; palette: string; tag: string; name: string; summary: string };
 
-export function Card({ href, palette, tag, name, summary, external }: CardProps) {
-  const body: ReactNode = (
-    <>
-      <Cover palette={palette} tag={tag} title={name} />
-      <span className="card-text">
-        <b>{name}</b>
-        <span>{summary}</span>
-      </span>
-      <small className="card-foot">{external ? "Sitio externo ↗" : "Abrir →"}</small>
-    </>
-  );
+export function Card({ href, palette, tag, name, summary }: CardProps) {
   return (
     <li>
-      {external ? (
-        <a className="card" href={href} target="_blank" rel="noreferrer">
-          {body}
-        </a>
-      ) : (
-        <Link className="card" href={href}>
-          {body}
-        </Link>
-      )}
+      <Link className="card" href={href}>
+        <Cover palette={palette} tag={tag} title={name} />
+        <span className="card-text">
+          <b>{name}</b>
+          <span>{summary}</span>
+        </span>
+        <small className="card-foot">Abrir →</small>
+      </Link>
     </li>
   );
 }

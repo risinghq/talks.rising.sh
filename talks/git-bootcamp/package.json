@@ -1,0 +1,20 @@
+{
+  "name": "@slides/git-bootcamp",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./git.css": "./git.css",
+    "./run": "./run.ts"
+  },
+  "dependencies": {
+    "@slides/deck": "workspace:*",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  }
+}
