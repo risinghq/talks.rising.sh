@@ -23,12 +23,16 @@ const gitconfig = `[user]
 [core]
 \tpager = cat
 [color]
-\tui = false
+\tui = always
 `;
 
 const DATE = "2026-03-02T10:00:00+0000";
 const START = "\x1e";
 const END = "\x1f";
+const SEP = "\x1d";
+
+// oxlint-disable-next-line no-control-regex -- \x1b starts an SGR sequence
+const plain = (text: string) => text.replace(/\x1b\[[\d;]*m/g, "");
 
 type Session = { home: string; cwd: string; env: Record<string, string | undefined> };
 
@@ -85,7 +89,7 @@ function runSteps(s: Session, steps: Step[], where: string): Line[] {
   const state = join(s.home, ".state", "cwd");
   const script = steps
     .filter((st) => !st.text.startsWith("#"))
-    .map((st) => `printf '${START}'\n{ ${st.text}\n} 2>&1\nprintf '${END}%d\\n' "$?"`)
+    .map((st) => `printf '${START}%s${SEP}' "$PWD"\n{ ${st.text}\n} 2>&1\nprintf '${END}%d\\n' "$?"`)
     .concat(`pwd > '${state}'`)
     .join("\n");
   const raw = bash(s, script).toString("utf8");
@@ -95,10 +99,10 @@ function runSteps(s: Session, steps: Step[], where: string): Line[] {
     .split(START)
     .slice(1)
     .map((chunk) => {
-      // oxlint-disable-next-line no-control-regex -- \x1f is the marker byte in END
-      const m = chunk.match(/^([\s\S]*)\x1f(\d+)\n$/);
+      // oxlint-disable-next-line no-control-regex -- the marker bytes SEP and END
+      const m = chunk.match(/^([^\x1d]*)\x1d([\s\S]*)\x1f(\d+)\n$/);
       if (!m) throw new Error(`${where}: could not read the command output`);
-      return { output: m[1], status: Number(m[2]) };
+      return { cwd: m[1], output: m[2], status: Number(m[3]) };
     });
 
   const lines: Line[] = [];
@@ -108,14 +112,17 @@ function runSteps(s: Session, steps: Step[], where: string): Line[] {
       lines.push({ text: st.text, kind: "note" });
       continue;
     }
-    const { output, status } = results[k++];
+    const { cwd, output, status } = results[k++];
     if (st.fails !== (status !== 0)) {
       const want = st.fails ? "fail" : "succeed";
       throw new Error(`${where}: expected "${st.text}" to ${want}, it exited ${status}:\n${output}`);
     }
-    // Bash's PS2 prompt marks a continued line.
+    // The first line follows bash's `user@host:dir` prompt, a continued one PS2.
+    const prompt = { host: "ada@lab", dir: cwd.replace(s.home, "~") };
     st.text.split("\n").forEach((l, n) => {
-      lines.push({ text: `${n === 0 ? "$" : ">"} ${l.trim()}`, kind: "cmd" });
+      lines.push(
+        n === 0 ? { text: `$ ${l.trim()}`, kind: "cmd", prompt } : { text: `> ${l.trim()}`, kind: "cmd" },
+      );
     });
     const shown = output.replaceAll(s.home, "~").replace(/\n$/, "");
     if (shown) for (const text of shown.split("\n")) lines.push({ text, kind: "out" });
@@ -132,17 +139,17 @@ const graphLog = (s: Session) =>
 function select(s: Session, lines: Line[], { omit, mark }: Options, where: string): Line[] {
   const kept: Line[] = [];
   for (const line of lines) {
-    if (!(line.kind === "out" && omit?.test(line.text))) kept.push(line);
+    if (!(line.kind === "out" && omit?.test(plain(line.text)))) kept.push(line);
     else if (kept.at(-1)?.kind !== "gap") kept.push({ text: "…", kind: "gap" });
   }
   if (omit && !kept.some((l) => l.kind === "gap"))
     throw new Error(`${where}: omit=${omit.source} matches no output`);
   if (!mark) return kept;
-  const marked = kept.filter((l) => l.kind !== "gap" && mark.test(l.text));
+  const marked = kept.filter((l) => l.kind !== "gap" && mark.test(plain(l.text)));
   if (marked.length === 0) throw new Error(`${where}: mark=${mark.source} matches no line`);
   const { lane } = place(graphLog(s));
   for (const line of marked) {
-    const hashes = line.text.match(/\b[0-9a-f]{7,40}\b/g) ?? [];
+    const hashes = plain(line.text).match(/\b[0-9a-f]{7,40}\b/g) ?? [];
     const named = [...lane.keys()].find((id) => hashes.some((h) => h.startsWith(id)));
     line.lane = named === undefined ? 0 : lane.get(named);
   }

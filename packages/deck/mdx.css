@@ -106,12 +106,10 @@
   border-radius: 6px;
   padding: 0.05em 0.3em;
 }
-/* A code box is as wide as its content, from a minimum that keeps short ones
-   from looking like labels. */
+/* A code box spans the text column, so its edges line up with the rest. */
 .m-body pre {
   flex-shrink: 0;
-  align-self: flex-start;
-  min-width: min(900px, 100%);
+  align-self: stretch;
   max-width: 100%;
   font: 400 19px/1.5 var(--mono);
   padding: 16px 22px;
@@ -124,26 +122,58 @@
 .m-body pre code {
   font: inherit;
 }
-/* A command and its output (terminal.tsx): white as the other code blocks, and
-   tighter, since a transcript has more lines. */
-.term {
-  background: #fff;
-  color: var(--ink);
-}
-.scheme-dark .term {
-  background: var(--surface);
-}
+/* A terminal session (terminal.tsx): dark on every theme, as a shell is, and
+   tighter than a code block, since a transcript has more lines. */
 .m-body pre.term {
+  background: #1c1c1f;
+  color: #c9c9d1;
+  border: 0;
+  border-radius: 8px;
   line-height: 1.4;
-  padding-block: 14px;
 }
-.term span {
+/* On a dark theme the box needs an edge to stand off the canvas. */
+.scheme-dark .m-body pre.term {
+  border: 1px solid var(--line);
+}
+.term code > span {
   display: block;
 }
-.term .out,
+.term .cmd {
+  color: #f4f4f6;
+}
 .term .note,
 .term .gap {
-  color: var(--muted);
+  color: #8f8f99;
+}
+.term em {
+  font-style: normal;
+}
+.term .b {
+  font-weight: 600;
+}
+.term .c30 {
+  color: #8f8f99;
+}
+.term .c31 {
+  color: #ff7b72;
+}
+.term .c32 {
+  color: #7ee787;
+}
+.term .c33 {
+  color: #e5c07b;
+}
+.term .c34 {
+  color: #79b8ff;
+}
+.term .c35 {
+  color: #d2a8ff;
+}
+.term .c36 {
+  color: #56d4e0;
+}
+.term .c37 {
+  color: #f4f4f6;
 }
 
 /* As wide as its content: stretched columns drift apart when the text is short. */
