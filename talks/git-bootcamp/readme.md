@@ -13,7 +13,8 @@ adds the blocks below.
 ## Commands that run at build time
 
 A code block whose info string is `sh run` runs when the site builds, and the
-slide shows each command with its real output:
+slide shows each command at the prompt it ran from, with its real output in
+git's own colors:
 
 ````md
 ```sh run
