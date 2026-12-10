@@ -29,7 +29,7 @@ git log --oneline
 
 ## A branch is a pointer
 
-```sh run
+```sh run mark="^[0-9a-f]{40}$"
 git switch -q -c tuning
 cat .git/refs/heads/tuning
 git commit -q --allow-empty -m "Try a smaller step"
@@ -53,7 +53,7 @@ gathers old refs there.
 `main` has not moved since `tuning` started, so a merge only moves the
 pointer. It creates no commit.
 
-```sh run
+```sh run mark="^Fast-forward"
 git switch -q main
 git merge --ff-only tuning
 git log --oneline -1 main
@@ -65,7 +65,7 @@ git log --oneline -1 main
 
 ## When both sides move
 
-```sh run
+```sh run mark="^[0-9a-f]{40}$"
 git switch -q -c rk4
 printf 'method = "rk4"\n' >> params.py
 git commit -q -am "Use RK4"
@@ -91,7 +91,7 @@ each side reaches and stops where the colours meet.
 
 ## A merge commit has two parents
 
-```sh run
+```sh run mark="^parent " omit="^(author|committer) "
 git merge -q --no-edit rk4
 git cat-file -p HEAD
 ```
@@ -118,7 +118,7 @@ Both branches changed the `dt` line. Git cannot pick one for you.
 
 ## A conflict, in three parts
 
-```sh run
+```sh run mark="^(<<<<<<<|\|\|\|\|\|\|\||=======|>>>>>>>)"
 git config merge.conflictStyle zdiff3
 ! git merge -q adaptive-step
 cat params.py
@@ -177,7 +177,7 @@ two commits, replayed on top of `main`.
 
 ## The same commits, new hashes
 
-```sh run
+```sh run mark="^[0-9a-f]{7} "
 git log --oneline -2
 git rebase -q main
 git log --oneline -2
@@ -186,8 +186,8 @@ git log --oneline -2
 ```sh graph
 ```
 
-Each commit has a new parent, so it has a new hash. The old ones stay in
-`.git/objects` until garbage collection.
+A new parent means a new hash. The old commits stay in `.git/objects` until
+garbage collection.
 
 ---
 

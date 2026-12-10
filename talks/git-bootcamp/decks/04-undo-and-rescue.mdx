@@ -69,7 +69,7 @@ Module 6 opens this file.
 
 ## Squash with --soft
 
-```sh run
+```sh run mark="^[0-9a-f]{7} Fit a Gaussian with 80"
 git reset --soft HEAD~2
 git status --short
 git commit -q -m "Fit a Gaussian with 80 bins"
@@ -85,7 +85,7 @@ replaces two.
 
 Before a reset, a merge or a rebase, git saves the old tip.
 
-```sh run
+```sh run mark="^[0-9a-f]{7}"
 cat .git/ORIG_HEAD
 git log --oneline -1 ORIG_HEAD
 ```
@@ -117,7 +117,7 @@ hash, who, when, why.
 
 ## Back from a reset --hard
 
-```sh run
+```sh run mark="^[0-9a-f]{7} .*with 80 bins"
 git reset -q --hard HEAD~1
 git log --oneline
 git reset -q --hard HEAD@{1}
@@ -144,7 +144,7 @@ The commit never left `.git/objects`. Only the pointer moved.
 `reset` rewrites history. On a branch others already have, add a commit that
 undoes the old one.
 
-```sh run
+```sh run mark="^[0-9a-f]{7} .*Revert "
 git revert --no-edit HEAD
 git log --oneline
 cat fit.py
@@ -156,7 +156,7 @@ The history keeps both the mistake and its fix.
 
 ## Stash
 
-```sh run
+```sh run mark="^parent "
 printf 'bins = 120\n' >> fit.py
 git stash push -q -m "half done: more bins"
 git status --short

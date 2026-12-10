@@ -54,7 +54,7 @@ the edit after the add, because the index already holds the first version.
 
 ## A first commit
 
-```sh run
+```sh run mark="^[0-9a-f]{7} "
 git init -q spectra
 cd spectra
 printf 'import numpy as np\n' > fit.py
@@ -76,7 +76,7 @@ course configuration from module 0.
 
 ## Index and working tree differ
 
-```sh run
+```sh run mark="^MM "
 printf 'def gauss(x, a, mu, s):\n    pass\n' >> fit.py
 git add fit.py
 printf '# TODO: units\n' >> fit.py

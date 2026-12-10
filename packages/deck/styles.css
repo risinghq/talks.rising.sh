@@ -94,6 +94,24 @@
 .layer.morph .slide .stack > svg[data-scene] {
   animation: none;
 }
+/* A focused diagram (focus.ts) fills the stage and the rest of its slide
+   fades away. */
+.slide > :not(.grain),
+.slide .stack > * {
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.5s var(--ease);
+}
+.slide.focused > :not(.grain, :has([data-focus])),
+.slide.focused .stack > :not([data-focus], :has([data-focus])) {
+  opacity: 0;
+}
+:is(.viewport, .presenter .current) [data-focus] {
+  cursor: zoom-in;
+}
+:is(.viewport, .presenter .current) :is(.focused, .focused [data-focus]) {
+  cursor: zoom-out;
+}
 * {
   box-sizing: border-box;
 }

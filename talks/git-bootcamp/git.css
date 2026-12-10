@@ -1,13 +1,56 @@
-/* The commit graph (graph.tsx) and the object hex dump (bytes.tsx). Lane 0,
-   the checked-out branch, takes the deck's accent. */
-.graph {
+/* The commit graph (graph.tsx), the terminal blocks (terminal.tsx) and the
+   object hex dump (bytes.tsx). Lane 0, the checked-out branch, takes the
+   deck's accent. */
+.graph,
+.term {
   --lane-1: #2f6fde;
   --lane-2: #1f9d6a;
   --lane-3: #9a4fd1;
+}
+/* White, as the other code blocks of these decks. */
+/* Tighter than other code: a transcript shares its slide with a graph. */
+.term {
+  background: #fff;
+  color: var(--ink);
+}
+.m-body:has(> .graph) {
+  gap: 16px;
+}
+.m-body pre.term {
+  line-height: 1.4;
+  padding-block: 14px;
+}
+.term span {
   display: block;
-  flex: 0 1 auto;
-  min-height: 0;
+}
+.term .out,
+.term .note,
+.term .gap {
+  color: var(--muted);
+}
+/* A marked line bleeds to the edges of the box, whose padding is 22px. */
+.term .mark {
+  --mark: var(--accent);
+  margin: 0 -22px;
+  padding: 0 22px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--mark) 12%, transparent);
+  box-shadow: inset 5px 0 var(--mark);
+}
+.term .mark.lane-1 {
+  --mark: var(--lane-1);
+}
+.term .mark.lane-2 {
+  --mark: var(--lane-2);
+}
+.term .mark.lane-3 {
+  --mark: var(--lane-3);
+}
+.graph {
+  display: block;
+  flex: none;
   max-width: 100%;
+  height: auto;
   /* A commit on its way from the previous slide starts outside the box. */
   overflow: visible;
 }

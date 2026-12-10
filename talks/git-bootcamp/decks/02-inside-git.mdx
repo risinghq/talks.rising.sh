@@ -48,7 +48,7 @@ The names that matter are `HEAD`, `objects/`, `refs/` and `index`.
 
 ## git add writes a blob
 
-```sh run
+```sh run mark="^\.git/objects/"
 printf 'hello world\n' > hello.txt
 git add hello.txt
 find .git/objects -type f
@@ -82,7 +82,7 @@ size as binary.
 
 ## The same, without git
 
-```sh run
+```sh run mark="^3b18e512"
 python3 -c 'import zlib; \
   raw = open(".git/objects/3b/18e512dba79e4c8300dd08aeb37f8e728b8dad", "rb").read(); \
   print(zlib.decompress(raw))'
@@ -103,7 +103,7 @@ standard library open any loose object.
 
 ## A commit and its tree
 
-```sh run
+```sh run mark="^tree " omit="^(author|committer) "
 git commit -q -m "First commit"
 git cat-file -p HEAD
 git cat-file -p 'HEAD^{tree}'
@@ -115,7 +115,7 @@ A commit points to one tree. A tree maps names to blobs and to other trees.
 
 ## A commit is a full snapshot
 
-```sh run
+```sh run mark="hello\.txt$"
 mkdir data
 printf 'goodbye\n' > data/goodbye.txt
 git add data
@@ -148,7 +148,7 @@ Two commits, three trees and two blobs.
 
 ## Branches and HEAD
 
-```sh run
+```sh run mark="^ref: "
 cat .git/HEAD
 cat .git/refs/heads/main
 git rev-parse HEAD
@@ -236,7 +236,7 @@ matter? The source answers before anyone guesses.
 
 ## Packfiles
 
-```sh run
+```sh run mark="\.pack$"
 git gc -q
 ls .git/objects/pack
 git count-objects -v | head -3
