@@ -4,7 +4,13 @@
   "workspaces": {
     "": {
       "name": "diversidad-vegetal",
+      "dependencies": {
+        "@slides/deck": "workspace:*",
+        "react": "^19.3.1",
+        "unist-util-visit": "^5.2.0",
+      },
       "devDependencies": {
+        "@types/mdast": "^4.0.4",
         "@types/mdx": "^2.0.14",
         "@types/node": "^26.6.11",
         "@types/react": "^19.3.3",
@@ -33,45 +39,10 @@
         "@next/mdx": "16.5.1",
         "@shikijs/rehype": "4.6.1",
         "@slides/deck": "workspace:*",
-        "@slides/deploy-django": "workspace:*",
-        "@slides/diversidad-vegetal": "workspace:*",
-        "@slides/git-bootcamp": "workspace:*",
         "next": "16.5.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "remark-gfm": "^4.0.1",
-      },
-    },
-    "talks/deploy-django": {
-      "name": "@slides/deploy-django",
-      "dependencies": {
-        "@slides/deck": "workspace:*",
-      },
-      "peerDependencies": {
-        "react": "^19.3.1",
-      },
-    },
-    "talks/diversidad-vegetal": {
-      "name": "@slides/diversidad-vegetal",
-      "dependencies": {
-        "@slides/deck": "workspace:*",
-        "motion": "15.0.2",
-      },
-      "peerDependencies": {
-        "react": "^19.3.1",
-      },
-    },
-    "talks/git-bootcamp": {
-      "name": "@slides/git-bootcamp",
-      "dependencies": {
-        "@slides/deck": "workspace:*",
-        "unist-util-visit": "^5.2.0",
-      },
-      "devDependencies": {
-        "@types/mdast": "^4.0.4",
-      },
-      "peerDependencies": {
-        "react": "^19.3.1",
       },
     },
     "worker": {
@@ -392,12 +363,6 @@
     "@sindresorhus/is": ["@sindresorhus/is@7.2.0", "", {}, "sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw=="],
 
     "@slides/deck": ["@slides/deck@workspace:packages/deck"],
-
-    "@slides/deploy-django": ["@slides/deploy-django@workspace:talks/deploy-django"],
-
-    "@slides/diversidad-vegetal": ["@slides/diversidad-vegetal@workspace:talks/diversidad-vegetal"],
-
-    "@slides/git-bootcamp": ["@slides/git-bootcamp@workspace:talks/git-bootcamp"],
 
     "@slides/site": ["@slides/site@workspace:site"],
 

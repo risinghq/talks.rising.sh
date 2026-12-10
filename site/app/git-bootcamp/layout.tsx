@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "@slides/deck/mdx.css";
-import "@slides/git-bootcamp/git.css";
+import "@talks/git-bootcamp/git.css";
 
 export const metadata: Metadata = {
   title: "Git bootcamp",

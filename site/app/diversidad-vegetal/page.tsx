@@ -1,4 +1,4 @@
-import { topics } from "@slides/diversidad-vegetal";
+import { topics } from "@talks/diversidad-vegetal";
 import { Card, Header } from "../cards";
 
 export default function Home() {

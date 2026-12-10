@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": ["worker/*.config.ts"],
+  "entry": ["worker/*.config.ts", "talks/git-bootcamp/run.ts"],
   "ignoreDependencies": ["@shikijs/rehype", "remark-gfm"],
   "ignorePatterns": ["**/node_modules/**", "**/.next/**", "**/out/**", "talks/deploy-django/proyecto1/**"],
   "rules": {

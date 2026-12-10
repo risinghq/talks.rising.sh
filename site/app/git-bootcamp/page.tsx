@@ -1,4 +1,4 @@
-import { decks } from "@slides/git-bootcamp";
+import { decks } from "@talks/git-bootcamp";
 import { Card, Header } from "../cards";
 
 export default function Home() {

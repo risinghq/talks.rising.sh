@@ -12,15 +12,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "allowJs": false,
-    "types": ["mdx"]
+    "types": ["mdx"],
+    "paths": { "@talks/*": ["./talks/*"] }
   },
-  "include": [
-    "packages/deck",
-    "talks/deploy-django",
-    "talks/diversidad-vegetal",
-    "talks/git-bootcamp",
-    "site",
-    "scripts"
-  ],
+  "include": ["packages/deck", "talks", "site", "scripts"],
   "exclude": ["**/node_modules", "site/.next", "site/out"]
 }

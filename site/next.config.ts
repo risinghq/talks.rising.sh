@@ -7,13 +7,8 @@ const config: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  // The workspace packages ship TypeScript and MDX source.
-  transpilePackages: [
-    "@slides/deck",
-    "@slides/deploy-django",
-    "@slides/diversidad-vegetal",
-    "@slides/git-bootcamp",
-  ],
+  // The deck package ships TypeScript source.
+  transpilePackages: ["@slides/deck"],
 };
 
 // Turbopack runs the MDX plugins in Rust, so they are named by string with
@@ -25,7 +20,7 @@ const config: NextConfig = {
 const plugin = createRequire(import.meta.url).resolve;
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [plugin("remark-gfm"), plugin("@slides/git-bootcamp/run")],
+    remarkPlugins: [plugin("remark-gfm"), plugin("../talks/git-bootcamp/run.ts")],
     rehypePlugins: [[plugin("@shikijs/rehype"), { themes: { light: "github-light", dark: "github-dark" } }]],
   },
 });

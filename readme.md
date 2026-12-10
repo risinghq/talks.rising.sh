@@ -12,9 +12,9 @@ mise run dev
 
 This serves the site at http://localhost:3000 with hot reload.
 
-- Slides written in MDX components, in Markdown split by `---`, or built from
-  data, as the comparison tables in
-  [`talks/diversidad-vegetal/`](talks/diversidad-vegetal) are.
+- Slides written in Markdown split by `---`, with MDX components where a slide
+  needs more, such as the comparison tables in
+  [`talks/diversidad-vegetal/`](talks/diversidad-vegetal).
 - Nine color themes, picked with one prop: `<Deck theme="nube" />`. The site's
   `/temas/` page shows them all.
 - A presenter window with the next slide, the notes and a timer, kept in step

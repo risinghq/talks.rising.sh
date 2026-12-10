@@ -3,9 +3,6 @@
   "private": true,
   "workspaces": [
     "packages/deck",
-    "talks/deploy-django",
-    "talks/diversidad-vegetal",
-    "talks/git-bootcamp",
     "site",
     "worker"
   ],
@@ -18,7 +15,13 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
+  "dependencies": {
+    "@slides/deck": "workspace:*",
+    "react": "^19.3.1",
+    "unist-util-visit": "^5.2.0"
+  },
   "devDependencies": {
+    "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
