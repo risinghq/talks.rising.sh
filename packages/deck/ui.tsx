@@ -3,7 +3,14 @@
 import type { ReactNode } from "react";
 import { R } from "./motion";
 
-export type Slide = { id: string; dark?: boolean; className?: string; notes: ReactNode; speaker?: string; render: (n: string) => ReactNode };
+export type Slide = {
+  id: string;
+  dark?: boolean;
+  className?: string;
+  notes: ReactNode;
+  speaker?: string;
+  render: (n: string) => ReactNode;
+};
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (

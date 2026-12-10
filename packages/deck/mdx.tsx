@@ -10,12 +10,24 @@ type Outline = { title: ReactNode; slide: number }[];
 type Injected = { n?: string; outline?: Outline };
 type SlideProps = Injected & { notes?: string; children?: ReactNode };
 
-export function Title({ title, subtitle, children }: SlideProps & { title: ReactNode; subtitle?: ReactNode }) {
+export function Title({
+  title,
+  subtitle,
+  children,
+}: SlideProps & { title: ReactNode; subtitle?: ReactNode }) {
   return (
     <div className="m-title">
       <R as="h1">{title}</R>
-      {subtitle && <R i={1} as="p" className="m-lead">{subtitle}</R>}
-      {children && <R i={2} className="m-meta">{children}</R>}
+      {subtitle && (
+        <R i={1} as="p" className="m-lead">
+          {subtitle}
+        </R>
+      )}
+      {children && (
+        <R i={2} className="m-meta">
+          {children}
+        </R>
+      )}
     </div>
   );
 }
@@ -24,7 +36,9 @@ export function Agenda({ title, outline = [] }: SlideProps & { title: ReactNode 
   return (
     <>
       <Eyebrow>Agenda</Eyebrow>
-      <R i={1} as="h2" className="m-head">{title}</R>
+      <R i={1} as="h2" className="m-head">
+        {title}
+      </R>
       <R i={2} as="div" className="m-agenda">
         <ol>
           {outline.map((s) => (
@@ -42,7 +56,9 @@ export function Section({ children }: SlideProps) {
   return (
     <div className="m-section">
       <R className="m-rule" />
-      <R i={1} as="h1">{children}</R>
+      <R i={1} as="h1">
+        {children}
+      </R>
     </div>
   );
 }
@@ -55,12 +71,23 @@ export function Focus({ children }: SlideProps) {
   );
 }
 
-export function Content({ title, subtitle, children, n }: SlideProps & { title: ReactNode; subtitle?: ReactNode }) {
+export function Content({
+  title,
+  subtitle,
+  children,
+  n,
+}: SlideProps & { title: ReactNode; subtitle?: ReactNode }) {
   return (
     <>
       <Eyebrow>{title}</Eyebrow>
-      {subtitle && <R i={1} as="h2" className="m-head">{subtitle}</R>}
-      <R i={2} className="m-body">{children}</R>
+      {subtitle && (
+        <R i={1} as="h2" className="m-head">
+          {subtitle}
+        </R>
+      )}
+      <R i={2} className="m-body">
+        {children}
+      </R>
       <Foot left={title} right={n} />
     </>
   );
@@ -114,9 +141,9 @@ function Break() {
 
 // Speaker notes in a Markdown deck. The notes overlay and the presenter window
 // show them; the slide does not.
-export function Notes(_: { children: ReactNode }) {
-  return null;
-}
+export const Notes: (props: { children: ReactNode }) => null = () => null;
+
+const childrenOf = (el: ReactElement) => (el.props as { children?: ReactNode }).children;
 
 // A deck written as Markdown, with `---` between slides. A slide that opens
 // with a `#` heading is a cover and its heading names the deck; a slide that
@@ -124,7 +151,9 @@ export function Notes(_: { children: ReactNode }) {
 // deck's name and its number in the footer. `components` adds the talk's own
 // components to the ones above.
 export function markdownSlides(content: MDXContent, components: MDXComponents = {}): Slide[] {
-  const root = content({ components: { hr: Break, Notes, Section, Columns, Col, Callout, ...components } }) as ReactElement<{
+  const root = content({
+    components: { hr: Break, Notes, Section, Columns, Col, Callout, ...components },
+  }) as ReactElement<{
     children?: ReactNode;
   }>;
   const groups: ReactElement[][] = [[]];
@@ -134,7 +163,6 @@ export function markdownSlides(content: MDXContent, components: MDXComponents = 
     else groups[groups.length - 1].push(el);
   }
   const slides = groups.filter((g) => g.length > 0);
-  const childrenOf = (el: ReactElement) => (el.props as { children?: ReactNode }).children;
   const cover = slides.find((g) => g[0].type === "h1")?.[0];
   const title = cover ? childrenOf(cover) : "";
 
@@ -174,7 +202,9 @@ const darkSlides = new Set<unknown>([Focus]);
 export function mdxSlides(content: MDXContent): Slide[] {
   const root = content({}) as ReactElement<{ children?: ReactNode }>;
   const elements = Children.toArray(root.props.children).filter(isValidElement<SlideProps>);
-  const outline: Outline = elements.flatMap((el, k) => (el.type === Section ? [{ title: el.props.children, slide: k + 1 }] : []));
+  const outline: Outline = elements.flatMap((el, k) =>
+    el.type === Section ? [{ title: el.props.children, slide: k + 1 }] : [],
+  );
   return elements.map((el, k) => ({
     id: String(k),
     dark: darkSlides.has(el.type),

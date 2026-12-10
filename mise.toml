@@ -17,9 +17,14 @@ depends = ["install"]
 run = "bun run --cwd site dev"
 
 [tasks.check]
-description = "Typecheck, find dead code and check formatting"
+description = "Typecheck, lint, find dead code and check formatting"
 depends = ["install", "//...:format-check"]
-run = ["bun run typecheck", "bun run lint:dead"]
+run = ["bun run typecheck", "bun run lint", "bun run lint:dead", "bun run format:check"]
+
+[tasks.format]
+description = "Format the code, CSS and Markdown"
+depends = ["install", "//...:format"]
+run = "bun run format"
 
 [tasks.build]
 description = "Build the static site into site/out"

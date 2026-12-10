@@ -10,7 +10,9 @@ export function Bytes({ hex, label }: { hex: string; label?: string }) {
   const bytes = (hex.match(/../g) ?? []).map((h) => Number.parseInt(h, 16));
   const header = bytes.indexOf(0);
   const cls = (k: number) => (k < header ? "hdr" : k === header ? "nul" : undefined);
-  const rows = Array.from({ length: Math.ceil(bytes.length / ROW) }, (_, r) => bytes.slice(r * ROW, r * ROW + ROW));
+  const rows = Array.from({ length: Math.ceil(bytes.length / ROW) }, (_, r) =>
+    bytes.slice(r * ROW, r * ROW + ROW),
+  );
 
   return (
     <figure className="bytes">

@@ -13,12 +13,12 @@ heading.
 
 The components need no import:
 
-| Component | Use |
-| --- | --- |
-| `<Notes>` | Speaker notes. `N` and the presenter window show them. |
-| `<Section>` | The title of a section divider. |
+| Component               | Use                                                        |
+| ----------------------- | ---------------------------------------------------------- |
+| `<Notes>`               | Speaker notes. `N` and the presenter window show them.     |
+| `<Section>`             | The title of a section divider.                            |
 | `<Columns>` and `<Col>` | Side-by-side columns. `split="2fr 3fr"` sets their widths. |
-| `<Callout title="...">` | A boxed remark. |
+| `<Callout title="...">` | A boxed remark.                                            |
 
 Leave a blank line after an opening tag and before a closing tag, so the
 Markdown inside is parsed.
@@ -56,6 +56,7 @@ repository at that point of the deck:
 
 ````md
 ```sh graph
+
 ```
 ````
 

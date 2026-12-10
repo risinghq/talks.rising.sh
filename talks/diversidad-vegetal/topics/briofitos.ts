@@ -20,7 +20,12 @@ const groups = (rep: boolean): Group[] => [
 const vegetativos: Row[] = [
   {
     label: "Fase dominante",
-    cells: [["**Gametofito** (n), de vida libre y fotosintético. El **esporofito** (2n) es de corta duración y **depende** nutricionalmente de él.", 3]],
+    cells: [
+      [
+        "**Gametofito** (n), de vida libre y fotosintético. El **esporofito** (2n) es de corta duración y **depende** nutricionalmente de él.",
+        3,
+      ],
+    ],
   },
   {
     label: "Protonema",
@@ -32,9 +37,18 @@ const vegetativos: Row[] = [
   {
     label: "Gametofito",
     cells: [
-      ["**Talo** aplanado, **dorsiventral**, de ramificación **dicotómica**. Complejo, con **cámaras aeríferas** y **poros**.", 1],
-      ["**Eje** con **filidios** en 2–3 hileras: 2 laterales y 1 ventral de **anfigastrios**. **Dorsiventral**.", 1],
-      ["**Caulidio** con **filidios** en **espiral**. Simetría **radial**. Acrocárpicos o pleurocárpicos.", 1],
+      [
+        "**Talo** aplanado, **dorsiventral**, de ramificación **dicotómica**. Complejo, con **cámaras aeríferas** y **poros**.",
+        1,
+      ],
+      [
+        "**Eje** con **filidios** en 2–3 hileras: 2 laterales y 1 ventral de **anfigastrios**. **Dorsiventral**.",
+        1,
+      ],
+      [
+        "**Caulidio** con **filidios** en **espiral**. Simetría **radial**. Acrocárpicos o pleurocárpicos.",
+        1,
+      ],
     ],
   },
   {
@@ -42,7 +56,10 @@ const vegetativos: Row[] = [
     cells: [
       ["**Ausentes**. Cara ventral con **escamas**.", 1],
       ["**Sin costa**, de una capa de células, a menudo **lobulados**.", 1],
-      ["Con **costa** (nervio). **Lamelas** en Polytrichum; **clorocistos** y **leucocistos** en Sphagnum.", 1],
+      [
+        "Con **costa** (nervio). **Lamelas** en Polytrichum; **clorocistos** y **leucocistos** en Sphagnum.",
+        1,
+      ],
     ],
   },
   {
@@ -94,7 +111,10 @@ const reproductivos: Row[] = [
     label: "Seta",
     cells: [
       ["**Hialina** y frágil. Se alarga **después** de madurar la cápsula. Muy corta en Marchantia.", 2],
-      ["**Rígida**, verde al inicio. Se alarga **antes** de madurar la cápsula. Sphagnum: **pseudopodio**.", 1],
+      [
+        "**Rígida**, verde al inicio. Se alarga **antes** de madurar la cápsula. Sphagnum: **pseudopodio**.",
+        1,
+      ],
     ],
   },
   {
@@ -140,7 +160,8 @@ export const briofitos: Topic = {
       bands,
       cols: groups(false),
       rows: vegetativos,
-      notes: "Gametofito: talo, eje foliado dorsiventral o caulidio radial. Rasgos clave: oleocuerpos y rizoides unicelulares en hepáticas; costa, rizoides pluricelulares e hidroides en musgos.",
+      notes:
+        "Gametofito: talo, eje foliado dorsiventral o caulidio radial. Rasgos clave: oleocuerpos y rizoides unicelulares en hepáticas; costa, rizoides pluricelulares e hidroides en musgos.",
     },
     {
       id: "reproductivos",
@@ -148,7 +169,8 @@ export const briofitos: Topic = {
       bands,
       cols: groups(true),
       rows: reproductivos,
-      notes: "Esporofito: en hepáticas la seta crece después de madurar la cápsula y hay eláteres; en musgos la seta crece antes, la cápsula tiene opérculo y peristoma.",
+      notes:
+        "Esporofito: en hepáticas la seta crece después de madurar la cápsula y hay eláteres; en musgos la seta crece antes, la cápsula tiene opérculo y peristoma.",
     },
   ],
 };

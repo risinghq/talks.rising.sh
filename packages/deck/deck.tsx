@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { EASE } from "./motion";
 import { useNav } from "./nav";
 import { Stage } from "./stage";
@@ -42,6 +42,9 @@ function SlideView({ slides, index }: { slides: Slide[]; index: number }) {
     </section>
   );
 }
+
+// The page URL does not change while a deck is open.
+const noChanges = () => () => {};
 
 function openPresenter() {
   open(`${location.pathname}?presenter${location.hash}`, "presenter", "popup,width=1400,height=860");
@@ -86,8 +89,18 @@ function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
               custom={dir}
               variants={{
                 enter: (d: number) => ({ opacity: 0, x: d * 60, filter: "blur(6px)" }),
-                center: (d: number) => ({ opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: d ? 0.55 : 0, ease: EASE } }),
-                exit: (d: number) => ({ opacity: 0, x: d * -60, filter: "blur(6px)", transition: { duration: d ? 0.55 : 0, ease: EASE } }),
+                center: (d: number) => ({
+                  opacity: 1,
+                  x: 0,
+                  filter: "blur(0px)",
+                  transition: { duration: d ? 0.55 : 0, ease: EASE },
+                }),
+                exit: (d: number) => ({
+                  opacity: 0,
+                  x: d * -60,
+                  filter: "blur(6px)",
+                  transition: { duration: d ? 0.55 : 0, ease: EASE },
+                }),
               }}
               initial="enter"
               animate="center"
@@ -201,8 +214,12 @@ function Presenter({ slides, t }: { slides: Slide[]; t: Strings }) {
 // the deck's own labels. The page opens as the presenter window when its URL
 // has `?presenter`.
 export function Deck({ slides, theme, lang = "es" }: { slides: Slide[]; theme?: Theme; lang?: Lang }) {
-  const [presenter, setPresenter] = useState(false);
-  useEffect(() => setPresenter(new URLSearchParams(location.search).has("presenter")), []);
+  // False on the server and during hydration, which have no URL to read.
+  const presenter = useSyncExternalStore(
+    noChanges,
+    () => new URLSearchParams(location.search).has("presenter"),
+    () => false,
+  );
   const View = presenter ? Presenter : Audience;
   return (
     <div className={theme && themeClass(theme)} lang={lang}>

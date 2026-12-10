@@ -14,11 +14,19 @@ function Grid({ table }: { table: Table }) {
     <div
       className="cmp"
       data-n={cols.length}
-      style={{ gridTemplateColumns: `var(--label-w) repeat(${cols.length}, minmax(0, 1fr))`, gridTemplateRows: `auto auto repeat(${rows.length}, 1fr)` }}
+      style={{
+        gridTemplateColumns: `var(--label-w) repeat(${cols.length}, minmax(0, 1fr))`,
+        gridTemplateRows: `auto auto repeat(${rows.length}, 1fr)`,
+      }}
     >
       <div className="cmp-corner" />
       {bands.map((b, k) => (
-        <R key={b.name} i={1 + k} className={`cmp-band band-${k % 2}`} style={{ gridColumn: `span ${b.span}` }}>
+        <R
+          key={b.name}
+          i={1 + k}
+          className={`cmp-band band-${k % 2}`}
+          style={{ gridColumn: `span ${b.span}` }}
+        >
           {b.name} {b.sub && <em>({b.sub})</em>}
         </R>
       ))}
@@ -42,7 +50,11 @@ function Grid({ table }: { table: Table }) {
         >
           <div className="cmp-label">{row.label}</div>
           {row.cells.map(([text, span], k) => (
-            <div key={k} className={span > 1 ? "cmp-cell shared" : "cmp-cell"} style={{ gridColumn: `span ${span}` }}>
+            <div
+              key={k}
+              className={span > 1 ? "cmp-cell shared" : "cmp-cell"}
+              style={{ gridColumn: `span ${span}` }}
+            >
               <span>
                 <Rich text={text} />
               </span>
@@ -63,10 +75,15 @@ export function topicSlides(topic: Topic): Slide[] {
       <>
         <div className="cmp-top">
           <Eyebrow>Cuadro comparativo · {topic.name}</Eyebrow>
-          <R i={1} as="h2" className="cmp-title">{table.title}</R>
+          <R i={1} as="h2" className="cmp-title">
+            {table.title}
+          </R>
         </div>
         <Grid table={table} />
-        <Foot left={table.foot ?? "Celdas unidas: rasgo compartido"} right={`Diversidad Vegetal · ${topic.clase}`} />
+        <Foot
+          left={table.foot ?? "Celdas unidas: rasgo compartido"}
+          right={`Diversidad Vegetal · ${topic.clase}`}
+        />
       </>
     ),
   }));

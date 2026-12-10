@@ -8,7 +8,12 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   // The workspace packages ship TypeScript and MDX source.
-  transpilePackages: ["@slides/deck", "@slides/deploy-django", "@slides/diversidad-vegetal", "@slides/git-bootcamp"],
+  transpilePackages: [
+    "@slides/deck",
+    "@slides/deploy-django",
+    "@slides/diversidad-vegetal",
+    "@slides/git-bootcamp",
+  ],
 };
 
 // Turbopack runs the MDX plugins in Rust, so they are named by string with

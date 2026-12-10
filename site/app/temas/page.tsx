@@ -17,8 +17,8 @@ export default function Themes() {
         <section className="index-intro">
           <h1>Temas</h1>
           <p>
-            Cada presentación elige uno con <code>{'<Deck theme="nube" />'}</code>. La primera vista es una diapositiva normal y la
-            segunda, una diapositiva oscura del mismo tema.
+            Cada presentación elige uno con <code>{'<Deck theme="nube" />'}</code>. La primera vista es una
+            diapositiva normal y la segunda, una diapositiva oscura del mismo tema.
           </p>
         </section>
         <ul className="cards themes">

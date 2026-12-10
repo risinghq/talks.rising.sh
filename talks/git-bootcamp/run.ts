@@ -52,7 +52,11 @@ function openSession(): Session {
 }
 
 function bash(s: Session, script: string): Buffer {
-  return execFileSync("bash", ["-c", script], { cwd: s.cwd, env: s.env as NodeJS.ProcessEnv, maxBuffer: 1 << 24 });
+  return execFileSync("bash", ["-c", script], {
+    cwd: s.cwd,
+    env: s.env as NodeJS.ProcessEnv,
+    maxBuffer: 1 << 24,
+  });
 }
 
 // One command per line. A line ending in a backslash continues on the next.
@@ -85,11 +89,15 @@ function runSteps(s: Session, steps: Step[], where: string): string {
   const raw = bash(s, script).toString("utf8");
   s.cwd = readFileSync(state, "utf8").trim();
 
-  const results = raw.split(START).slice(1).map((chunk) => {
-    const m = chunk.match(/^([\s\S]*)\x1f(\d+)\n$/);
-    if (!m) throw new Error(`${where}: could not read the command output`);
-    return { output: m[1], status: Number(m[2]) };
-  });
+  const results = raw
+    .split(START)
+    .slice(1)
+    .map((chunk) => {
+      // oxlint-disable-next-line no-control-regex -- \x1f is the marker byte in END
+      const m = chunk.match(/^([\s\S]*)\x1f(\d+)\n$/);
+      if (!m) throw new Error(`${where}: could not read the command output`);
+      return { output: m[1], status: Number(m[2]) };
+    });
 
   const lines: string[] = [];
   let k = 0;
@@ -105,7 +113,12 @@ function runSteps(s: Session, steps: Step[], where: string): string {
     }
     // Bash's PS2 prompt marks a continued line, and the console grammar
     // highlights a line as a command only after a prompt.
-    lines.push(`$ ${st.text.split("\n").map((l) => l.trim()).join("\n> ")}`);
+    lines.push(
+      `$ ${st.text
+        .split("\n")
+        .map((l) => l.trim())
+        .join("\n> ")}`,
+    );
     const shown = output.replaceAll(s.home, "~").replace(/\n$/, "");
     if (shown) lines.push(shown);
   }
@@ -140,7 +153,11 @@ export default function remarkRun() {
         session ??= openSession();
         const where = `${file.path}:${node.position?.start.line}`;
         if (kind === "run") {
-          parent.children[index] = { type: "code", lang: "console", value: runSteps(session, parseSteps(node.value), where) };
+          parent.children[index] = {
+            type: "code",
+            lang: "console",
+            value: runSteps(session, parseSteps(node.value), where),
+          };
         } else if (kind === "graph") {
           parent.children[index] = jsx("Graph", { log: graphLog(session) });
         } else {
