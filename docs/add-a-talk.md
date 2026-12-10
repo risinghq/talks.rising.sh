@@ -46,9 +46,8 @@ Lo que digo en voz alta.
 <Picture src={diagram} alt="La arquitectura final" />
 ```
 
-A slide that opens with a `#` heading is a cover, and the first cover's heading
-names the deck. Every other slide opens with a `##` heading, unless one of these
-fills it:
+A slide that opens with a `#` heading is a cover. Every other slide opens with a
+`##` heading, unless one of these fills it:
 
 | Component | Slide                                 |
 | --------- | ------------------------------------- |

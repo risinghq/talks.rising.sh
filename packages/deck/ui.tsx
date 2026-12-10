@@ -19,7 +19,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-export function Foot({ left, right }: { left: ReactNode; right?: ReactNode }) {
+export function Foot({ left, right }: { left?: ReactNode; right?: ReactNode }) {
   return (
     <div className="foot">
       <span>{left}</span>
