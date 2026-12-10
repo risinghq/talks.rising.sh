@@ -2,7 +2,6 @@
 
 import type { MDXComponents, MDXContent } from "mdx/types";
 import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
-import { R } from "./motion";
 import { Eyebrow, Foot, type Slide } from "./ui";
 
 type Outline = { title: ReactNode; slide: number }[];
@@ -16,18 +15,10 @@ export function Title({
   children,
 }: SlideProps & { title: ReactNode; subtitle?: ReactNode }) {
   return (
-    <div className="m-title">
-      <R as="h1">{title}</R>
-      {subtitle && (
-        <R i={1} as="p" className="m-lead">
-          {subtitle}
-        </R>
-      )}
-      {children && (
-        <R i={2} className="m-meta">
-          {children}
-        </R>
-      )}
+    <div className="m-title stack">
+      <h1>{title}</h1>
+      {subtitle && <p className="m-lead">{subtitle}</p>}
+      {children && <div className="m-meta">{children}</div>}
     </div>
   );
 }
@@ -36,10 +27,8 @@ export function Agenda({ title, outline = [] }: SlideProps & { title: ReactNode 
   return (
     <>
       <Eyebrow>Agenda</Eyebrow>
-      <R i={1} as="h2" className="m-head">
-        {title}
-      </R>
-      <R i={2} as="div" className="m-agenda">
+      <h2 className="m-head">{title}</h2>
+      <div className="m-agenda">
         <ol>
           {outline.map((s) => (
             <li key={s.slide}>
@@ -47,27 +36,25 @@ export function Agenda({ title, outline = [] }: SlideProps & { title: ReactNode 
             </li>
           ))}
         </ol>
-      </R>
+      </div>
     </>
   );
 }
 
 export function Section({ children }: SlideProps) {
   return (
-    <div className="m-section">
-      <R className="m-rule" />
-      <R i={1} as="h1">
-        {children}
-      </R>
+    <div className="m-section stack">
+      <div className="m-rule" />
+      <h1>{children}</h1>
     </div>
   );
 }
 
 export function Focus({ children }: SlideProps) {
   return (
-    <R i={1} className="m-focus">
+    <div className="m-focus">
       <p>{children}</p>
-    </R>
+    </div>
   );
 }
 
@@ -80,14 +67,8 @@ export function Content({
   return (
     <>
       <Eyebrow>{title}</Eyebrow>
-      {subtitle && (
-        <R i={1} as="h2" className="m-head">
-          {subtitle}
-        </R>
-      )}
-      <R i={2} className="m-body">
-        {children}
-      </R>
+      {subtitle && <h2 className="m-head">{subtitle}</h2>}
+      <div className="m-body stack">{children}</div>
       <Foot left={title} right={n} />
     </>
   );
@@ -95,9 +76,9 @@ export function Content({
 
 export function Picture({ src, alt = "" }: SlideProps & { src: { src: string }; alt?: string }) {
   return (
-    <R className="m-picture">
+    <div className="m-picture">
       <img src={src.src} alt={alt} />
-    </R>
+    </div>
   );
 }
 
@@ -169,11 +150,6 @@ export function markdownSlides(content: MDXContent, components: MDXComponents = 
   return slides.map((g, k) => {
     const body = g.filter((el) => el.type !== Notes);
     const notes = g.filter((el) => el.type === Notes).map(childrenOf);
-    const reveal = body.map((el, i) => (
-      <R key={i} i={i}>
-        {el}
-      </R>
-    ));
     const kind = body[0]?.type === "h1" ? "cover" : body[0]?.type === Section ? "section" : "content";
     return {
       id: String(k),
@@ -183,10 +159,10 @@ export function markdownSlides(content: MDXContent, components: MDXComponents = 
         kind === "section" ? (
           body
         ) : kind === "cover" ? (
-          <div className="m-title m-cover">{reveal}</div>
+          <div className="m-title m-cover stack">{body}</div>
         ) : (
           <>
-            <div className="m-body m-md">{reveal}</div>
+            <div className="m-body m-md stack">{body}</div>
             <Foot left={title} right={n} />
           </>
         ),

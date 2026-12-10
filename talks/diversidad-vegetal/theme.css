@@ -51,6 +51,25 @@
   padding: 40px 56px 30px;
   gap: 18px;
 }
+/* The table reveals its headings and then its rows, not itself as a whole. */
+.cmp-slide > .cmp {
+  animation: none;
+}
+.cmp-band,
+.cmp-head:not(.cmp-label) {
+  animation: reveal 0.7s var(--ease) backwards;
+  animation-delay: calc(80ms + var(--i) * 70ms);
+}
+.cmp-row > * {
+  animation: rise 0.5s var(--ease) backwards;
+  animation-delay: calc(450ms + var(--r) * 60ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
 .cmp-top {
   display: flex;
   align-items: baseline;

@@ -1,8 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
-import { EASE, Eyebrow, Foot, R, type Slide } from "@slides/deck";
+import { Eyebrow, Foot, type Slide } from "@slides/deck";
+import type { CSSProperties } from "react";
 import type { Table, Topic } from "./topics/types";
+
+// `--i` orders the headings' reveal and `--r` the rows', both in theme.css.
+const turn = (vars: { "--i"?: number; "--r"?: number }) => vars as CSSProperties;
 
 function Rich({ text }: { text: string }) {
   return <>{text.split("**").map((part, k) => (k % 2 ? <strong key={k}>{part}</strong> : part))}</>;
@@ -21,33 +24,26 @@ function Grid({ table }: { table: Table }) {
     >
       <div className="cmp-corner" />
       {bands.map((b, k) => (
-        <R
+        <div
           key={b.name}
-          i={1 + k}
           className={`cmp-band band-${k % 2}`}
-          style={{ gridColumn: `span ${b.span}` }}
+          style={{ gridColumn: `span ${b.span}`, ...turn({ "--i": 1 + k }) }}
         >
           {b.name} {b.sub && <em>({b.sub})</em>}
-        </R>
+        </div>
       ))}
       <div className="cmp-head cmp-label">Característica</div>
       {cols.map((g, c) => (
-        <R key={g.name} i={2 + c} className="cmp-head">
+        <div key={g.name} className="cmp-head" style={turn({ "--i": 2 + c })}>
           <img src={g.img.src} alt={g.name} />
           <span>
             <b>{g.name}</b>
             <small>{g.example}</small>
           </span>
-        </R>
+        </div>
       ))}
       {rows.map((row, r) => (
-        <motion.div
-          key={row.label}
-          className="cmp-row"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE, delay: 0.45 + r * 0.06 }}
-        >
+        <div key={row.label} className="cmp-row" style={turn({ "--r": r })}>
           <div className="cmp-label">{row.label}</div>
           {row.cells.map(([text, span], k) => (
             <div
@@ -60,7 +56,7 @@ function Grid({ table }: { table: Table }) {
               </span>
             </div>
           ))}
-        </motion.div>
+        </div>
       ))}
     </div>
   );
@@ -73,11 +69,9 @@ export function topicSlides(topic: Topic): Slide[] {
     notes: table.notes,
     render: () => (
       <>
-        <div className="cmp-top">
+        <div className="cmp-top stack">
           <Eyebrow>Cuadro comparativo · {topic.name}</Eyebrow>
-          <R i={1} as="h2" className="cmp-title">
-            {table.title}
-          </R>
+          <h2 className="cmp-title">{table.title}</h2>
         </div>
         <Grid table={table} />
         <Foot
