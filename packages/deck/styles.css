@@ -99,7 +99,8 @@ body {
 }
 .screen {
   position: absolute;
-  inset: 1vh 1vw;
+  /* The bottom band holds .hud, which must not cover the slide. */
+  inset: 1vh 1vw 36px;
 }
 .stage {
   width: 1600px;
