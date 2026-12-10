@@ -1,4 +1,6 @@
 @import "./themes.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
 @font-face {
   font-family: "Crafter Sans";
@@ -22,13 +24,19 @@
 :root {
   --display: "Crafter Sans", ui-sans-serif, system-ui, sans-serif;
   --text: "Crafter Sans Text", ui-sans-serif, system-ui, sans-serif;
-  --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
   /* Slide spacing. A heading must sit further from its body than body blocks
      sit from each other, and a label closer to its heading than either. */
   --gap-label: 18px;
   --gap-block: 26px;
   --gap-heading: 48px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* No code ligatures: a student must see `--`, `->` and `!=` as typed.
+   Important, because every `font` shorthand turns them back on. */
+* {
+  font-variant-ligatures: no-contextual !important;
 }
 
 /* A slide's blocks fade up in reading order. A `.stack` holds several blocks,
