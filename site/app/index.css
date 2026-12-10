@@ -19,14 +19,14 @@
 
 .index-intro { margin: 96px 0 56px; max-width: 720px; }
 .index-intro h1 { font-size: clamp(44px, 7vw, 72px); line-height: 1; }
-.index-intro p { margin: 20px 0 0; font-size: 20px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.index-intro p { margin: 28px 0 0; font-size: 20px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
 .card, .theme-card { display: flex; flex-direction: column; gap: 16px; height: 100%; padding: 12px 12px 20px; border-radius: 12px; background: var(--surface); text-decoration: none; }
 .card { transition: background-color .15s; }
 .card:hover { background: var(--line); }
 .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.card-text { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; }
+.card-text { display: flex; flex-direction: column; gap: 12px; padding: 0 8px; }
 .card-text b { font: 500 26px/1.1 var(--display); letter-spacing: -.02em; }
 .card-text span { font-size: 16px; line-height: 1.45; color: var(--muted); }
 .card-text code { color: var(--muted); }
