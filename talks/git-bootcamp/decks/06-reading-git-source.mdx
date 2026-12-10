@@ -16,12 +16,9 @@ search you can repeat live in that clone.
 Git is C with good names and long comments. You do not need to understand all
 of it. You need the function that answers your question.
 
-```sh
-cd ~/git-source
-git log -1 --format='%h %s'
-```
-
-```
+```console
+$ cd ~/git-source
+$ git log -1 --format='%h %s'
 67ad421 Git 2.53
 ```
 
@@ -31,11 +28,8 @@ git log -1 --format='%h %s'
 
 Each command is a `cmd_NAME` function in `builtin/`.
 
-```sh
-git grep -n '^int cmd_reset' builtin/
-```
-
-```
+```console
+$ git grep -n '^int cmd_reset' builtin/
 builtin/reset.c:336:int cmd_reset(int argc,
 ```
 
@@ -58,11 +52,8 @@ does `git hash-object` work outside a repository? Then try it.
 
 ## Watch what git runs
 
-```sh
-GIT_TRACE=1 git version
-```
-
-```
+```console
+$ GIT_TRACE=1 git version
 21:07:34.330052 git.c:502               trace: built-in: git version
 ```
 

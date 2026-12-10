@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { Line } from "@slides/deck/terminal";
 import type { Code, Root, RootContent } from "mdast";
 import { visit } from "unist-util-visit";
 import { place } from "./lanes.ts";
@@ -79,10 +80,6 @@ function parseSteps(body: string): Step[] {
   }
   return steps;
 }
-
-// One line of a terminal block: a command, its output, a comment, or the
-// place of omitted output. `lane` is set on a marked line.
-export type Line = { text: string; kind: "cmd" | "out" | "note" | "gap"; lane?: number };
 
 function runSteps(s: Session, steps: Step[], where: string): Line[] {
   const state = join(s.home, ".state", "cwd");

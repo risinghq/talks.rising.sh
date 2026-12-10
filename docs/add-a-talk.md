@@ -71,6 +71,17 @@ MDX reads the Markdown as plain text.
 
 Put images in `talks/<name>/img/` and import them at the top of the file.
 
+Show a command and its output as text in a `console` block, not as two blocks or
+a screenshot. A line that starts with `$ ` or `PS> ` is a command and the rest is
+output.
+
+````mdx
+```console
+$ git log -1 --format='%h %s'
+67ad421 Git 2.53
+```
+````
+
 ## Make the deck
 
 `talks/<name>/talk-deck.tsx` turns the file into a deck and picks its theme:

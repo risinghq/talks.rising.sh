@@ -124,6 +124,27 @@
 .m-body pre code {
   font: inherit;
 }
+/* A command and its output (terminal.tsx): white as the other code blocks, and
+   tighter, since a transcript has more lines. */
+.term {
+  background: #fff;
+  color: var(--ink);
+}
+.scheme-dark .term {
+  background: var(--surface);
+}
+.m-body pre.term {
+  line-height: 1.4;
+  padding-block: 14px;
+}
+.term span {
+  display: block;
+}
+.term .out,
+.term .note,
+.term .gap {
+  color: var(--muted);
+}
 
 /* As wide as its content: stretched columns drift apart when the text is short. */
 .m-body table {

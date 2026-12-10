@@ -2,6 +2,7 @@
 
 import type { MDXComponents, MDXContent } from "mdx/types";
 import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Terminal } from "./terminal";
 import { Eyebrow, Foot, type Slide } from "./ui";
 
 type Outline = { title: ReactNode; slide: number }[];
@@ -124,7 +125,7 @@ function splitSlides(content: MDXContent, components: MDXComponents): ReactEleme
 // slide shows its label above and its number in the footer.
 export function markdownSlides(content: MDXContent, options: Options = {}): Slide[] {
   const { components, layouts = {}, compact, morph = [] } = options;
-  const builtin = { Section, Focus, Picture, Agenda, Callout, Columns, Col, Figure, Notes, Label };
+  const builtin = { Section, Focus, Picture, Agenda, Callout, Columns, Col, Figure, Terminal, Notes, Label };
   const slides = splitSlides(content, { hr: Break, ...builtin, ...components, ...layouts }).map((g) => ({
     body: g.filter((el) => el.type !== Notes && el.type !== Label),
     notes: g.filter((el) => el.type === Notes).map(childrenOf),
