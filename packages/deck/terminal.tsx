@@ -1,8 +1,8 @@
-// The commands of an `sh run` block and what they printed (run.ts). Commands
-// are dark, output is grey, and a marked line takes the color of the lane of
-// the commit it names.
+// A command and its output in one box: commands are dark, output is grey.
+// Slides reach it through a ```console fence (console.ts) or a talk's own
+// plugin, which may also mark a line in the color of a lane.
 
-import type { Line } from "./run";
+export type Line = { text: string; kind: "cmd" | "out" | "note" | "gap"; lane?: number };
 
 export function Terminal({ lines }: { lines: string }) {
   return (

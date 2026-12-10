@@ -1,5 +1,4 @@
 import awsCli from "./img/awscli.png";
-import awsCred from "./img/aws-cred.png";
 import awsEcr from "./img/aws-ecr.png";
 import awsIam from "./img/aws-iam.png";
 import iam1 from "./img/iam/1.png";
@@ -23,7 +22,6 @@ import docker from "./img/docker.png";
 import finalArchitecture from "./img/final-architecture.png";
 import flowDiagram from "./img/flow-diagram.png";
 import local from "./img/local.png";
-import server from "./img/server.png";
 import version from "./img/version.png";
 
 # Cómo hacer deploy en la nube… ☁️
@@ -191,11 +189,17 @@ Esto crea la base de datos inicial que Django necesita para usuarios, sesiones y
 
 Ejecutamos el servidor de desarrollo. No se usa en producción, pero permite probar la aplicación localmente:
 
-```bash
-uv run python manage.py runserver
-```
+```console
+PS> uv run python manage.py runserver
+Watching for file changes with StatReloader
+Performing system checks...
 
-<Figure src={server} alt="La terminal muestra el servidor de desarrollo de Django en marcha" />
+System check identified no issues (0 silenced).
+October 23, 2025 - 12:21:21
+Django version 5.2.7, using settings 'proyecto1.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+```
 
 </Col>
 <Col>
@@ -507,13 +511,16 @@ aws configure
 
 Te pedirá tu **AWS Access Key ID** y tu **AWS Secret Access Key**, obtenidas en el paso anterior. Como región, escribe "us-east-2".
 
-4. Verifica que la configuración es correcta:
+4. Verifica que la configuración es correcta. El comando muestra tu ID de usuario, cuenta y ARN:
 
-```bash
-aws sts get-caller-identity # Muestra tu ID de usuario, cuenta y ARN
+```console
+PS> aws sts get-caller-identity
+{
+    "UserId": "…",
+    "Account": "…",
+    "Arn": "…"
+}
 ```
-
-<Figure src={awsCred} alt="La salida de aws sts get-caller-identity" />
 
 ---
 

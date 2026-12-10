@@ -7,6 +7,7 @@
     "./mdx": "./mdx.tsx",
     "./mdx.css": "./mdx.css",
     "./styles.css": "./styles.css",
+    "./terminal": "./terminal.tsx",
     "./themes": "./themes.ts"
   },
   "dependencies": {

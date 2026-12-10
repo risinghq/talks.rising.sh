@@ -1,4 +1,4 @@
-/* The commit graph (graph.tsx), the terminal blocks (terminal.tsx) and the
+/* The commit graph (graph.tsx), the marked lines of its terminal blocks and the
    object hex dump (bytes.tsx). Lane 0, the checked-out branch, takes the
    deck's accent. */
 .graph,
@@ -7,26 +7,8 @@
   --lane-2: #1f9d6a;
   --lane-3: #9a4fd1;
 }
-/* White, as the other code blocks of these decks. */
-/* Tighter than other code: a transcript shares its slide with a graph. */
-.term {
-  background: #fff;
-  color: var(--ink);
-}
 .m-body:has(> .graph) {
   gap: 16px;
-}
-.m-body pre.term {
-  line-height: 1.4;
-  padding-block: 14px;
-}
-.term span {
-  display: block;
-}
-.term .out,
-.term .note,
-.term .gap {
-  color: var(--muted);
 }
 /* A marked line bleeds to the edges of the box, whose padding is 22px. */
 .term .mark {

@@ -10,7 +10,6 @@ import UndoAndRescue from "./decks/04-undo-and-rescue.mdx";
 import ResearchGroup from "./decks/05-git-in-a-research-group.mdx";
 import ReadingSource from "./decks/06-reading-git-source.mdx";
 import { Graph } from "./graph";
-import { Terminal } from "./terminal";
 
 const content = {
   "01-everyday-git": EverydayGit,
@@ -26,6 +25,6 @@ const content = {
 export function GitDeck({ slug }: { slug: string }) {
   const mdx = content[slug as keyof typeof content];
   if (!mdx) return null;
-  const slides = markdownSlides(mdx, { components: { Graph, Bytes, Terminal }, morph: [Graph] });
+  const slides = markdownSlides(mdx, { components: { Graph, Bytes }, morph: [Graph] });
   return <Deck slides={slides} theme="arcilla" lang="en" />;
 }
