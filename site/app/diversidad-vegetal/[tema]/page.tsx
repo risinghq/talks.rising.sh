@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { TopicDeck, topicBySlug, topics } from "@slides/diversidad-vegetal";
+import { TopicDeck, topicBySlug, topics } from "@talks/diversidad-vegetal";
 
 type Props = { params: Promise<{ tema: string }> };
 

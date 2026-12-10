@@ -1,8 +1,9 @@
 # Add a talk
 
-A talk is a Bun workspace in `talks/`, a page in `site/app/`, and a card on the
-home page. [`talks/deploy-django/`](../talks/deploy-django) is the model to
-copy.
+A talk is a folder in `talks/`, a page in `site/app/`, and a card on the home
+page. [`talks/deploy-django/`](../talks/deploy-django) is the model to copy.
+The folder has no `package.json`; a library that a talk needs goes in the root
+one, through `bun add <library>`.
 
 ## Write the slides
 
@@ -101,20 +102,15 @@ export function TalkDeck() {
 [Themes](themes.md) lists the theme names. `lang="en"` switches the deck's
 own labels, such as the `PDF` button and the presenter window, to English.
 Export `TalkDeck` from
-`talks/<name>/index.ts`, and name the package `@slides/<name>` in its
-`package.json`.
+`talks/<name>/index.ts`.
 
 ## Give it a page
 
-1. Add `"@slides/<name>": "workspace:*"` to the dependencies in
-   [`site/package.json`](../site/package.json), then run `bun install`.
-2. Add `@slides/<name>` to `transpilePackages` in
-   [`site/next.config.ts`](../site/next.config.ts).
-3. Create `site/app/<name>/page.tsx`:
+1. Create `site/app/<name>/page.tsx`:
 
    ```tsx
    import type { Metadata } from "next";
-   import { TalkDeck } from "@slides/<name>";
+   import { TalkDeck } from "@talks/<name>";
    import "@slides/deck/mdx.css";
 
    export const metadata: Metadata = { title: "…", description: "…" };
@@ -124,7 +120,7 @@ Export `TalkDeck` from
    }
    ```
 
-4. Add the talk to [`site/app/talks.ts`](../site/app/talks.ts). Its `theme`
+2. Add the talk to [`site/app/talks.ts`](../site/app/talks.ts). Its `theme`
    colors the card's preview, so use the deck's theme.
 
 `mise run dev` shows it at http://localhost:3000/<name>/.

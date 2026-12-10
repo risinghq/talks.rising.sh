@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TalkDeck } from "@slides/deploy-django";
+import { TalkDeck } from "@talks/deploy-django";
 import "@slides/deck/mdx.css";
 
 export const metadata: Metadata = {

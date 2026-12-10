@@ -17,7 +17,7 @@ mise tasks --all  # every task, including the ones a talk adds
 | Folder                               | Holds                                                                   |
 | ------------------------------------ | ----------------------------------------------------------------------- |
 | [`packages/deck/`](../packages/deck) | The deck engine: navigation, notes, print, slide components and themes. |
-| [`talks/`](../talks)                 | One Bun workspace per talk, with its slides and images.                 |
+| [`talks/`](../talks)                 | One folder per talk, with its slides and images.                        |
 | [`site/`](../site)                   | The Next.js site that gives each talk a page and lists them all.        |
 | [`worker/`](../worker)               | The Cloudflare Worker that serves the built site.                       |
 

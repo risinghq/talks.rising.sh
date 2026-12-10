@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { deckBySlug, decks, GitDeck } from "@slides/git-bootcamp";
+import { deckBySlug, decks, GitDeck } from "@talks/git-bootcamp";
 
 type Props = { params: Promise<{ modulo: string }> };
 
