@@ -25,6 +25,7 @@
     "packages/deck": {
       "name": "@slides/deck",
       "dependencies": {
+        "@fontsource/jetbrains-mono": "^5.3.1",
         "motion": "15.0.2",
       },
       "peerDependencies": {
@@ -149,6 +150,8 @@
     "@fallow-cli/win32-arm64-msvc": ["@fallow-cli/win32-arm64-msvc@3.56.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-rLQm+naJ45KVTP7WAZrdXgtlYw2rdr2AIPLIyeb0SsnQr1mXS6XlFEXq8TLT2qmtkYSHRXmFTAoz+VCPUZzuww=="],
 
     "@fallow-cli/win32-x64-msvc": ["@fallow-cli/win32-x64-msvc@3.56.0", "", { "os": "win32", "cpu": "x64" }, "sha512-YFrIRcb1gceI7JrYYj8kHYtylmyLET3aDBMAUm4ph34a9Z8nWwaprP6/Nt1x7ducTVYqV0UbiCyHB4pE5u7xhw=="],
+
+    "@fontsource/jetbrains-mono": ["@fontsource/jetbrains-mono@5.3.1", "", {}, "sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

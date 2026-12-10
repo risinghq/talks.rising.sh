@@ -100,7 +100,7 @@
 }
 
 .m-body :not(pre) > code {
-  font: 400 0.84em var(--mono);
+  font: 400 0.9em var(--mono);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;

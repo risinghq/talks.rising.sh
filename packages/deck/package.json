@@ -10,6 +10,7 @@
     "./themes": "./themes.ts"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "motion": "15.0.2"
   },
   "peerDependencies": {

@@ -20,11 +20,7 @@
   color: inherit;
 }
 .index code {
-  font:
-    400 0.9em/1 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
+  font: 400 0.9em/1 var(--mono);
 }
 
 /* Every item is text at one size and line height, so centering lines up their
