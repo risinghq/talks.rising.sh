@@ -25,7 +25,7 @@
     "packages/deck": {
       "name": "@slides/deck",
       "dependencies": {
-        "@fontsource/jetbrains-mono": "^5.3.1",
+        "@fontsource/geist-mono": "^5.3.1",
         "motion": "15.0.2",
       },
       "peerDependencies": {
@@ -151,7 +151,7 @@
 
     "@fallow-cli/win32-x64-msvc": ["@fallow-cli/win32-x64-msvc@3.56.0", "", { "os": "win32", "cpu": "x64" }, "sha512-YFrIRcb1gceI7JrYYj8kHYtylmyLET3aDBMAUm4ph34a9Z8nWwaprP6/Nt1x7ducTVYqV0UbiCyHB4pE5u7xhw=="],
 
-    "@fontsource/jetbrains-mono": ["@fontsource/jetbrains-mono@5.3.1", "", {}, "sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ=="],
+    "@fontsource/geist-mono": ["@fontsource/geist-mono@5.3.1", "", {}, "sha512-Zln23k+Zpo++dJfjTYZ0rJ9fBmWoNBP2b2F60kkeViwTzx1J0EmpEvSMpP4IBrpxJvNTnp3AVCCjgZA4hffS5g=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

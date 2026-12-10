@@ -1,6 +1,6 @@
 @import "./themes.css";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
 
 @font-face {
   font-family: "Crafter Sans";
@@ -24,7 +24,7 @@
 :root {
   --display: "Crafter Sans", ui-sans-serif, system-ui, sans-serif;
   --text: "Crafter Sans Text", ui-sans-serif, system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --mono: "Geist Mono", ui-monospace, monospace;
   /* Slide spacing. A heading must sit further from its body than body blocks
      sit from each other, and a label closer to its heading than either. */
   --gap-label: 18px;
