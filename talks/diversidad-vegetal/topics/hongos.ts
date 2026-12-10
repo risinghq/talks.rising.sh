@@ -47,7 +47,12 @@ export const hongos: Topic = {
       rows: [
         {
           label: "Nutrición y pared",
-          cells: [["**Heterótrofos** por **absorción**: saprófitos, parásitos o simbiontes. Pared celular de **quitina**. Reserva: **glucógeno**.", 6]],
+          cells: [
+            [
+              "**Heterótrofos** por **absorción**: saprófitos, parásitos o simbiontes. Pared celular de **quitina**. Reserva: **glucógeno**.",
+              6,
+            ],
+          ],
         },
         {
           label: "Talo",
@@ -88,7 +93,8 @@ export const hongos: Topic = {
           ],
         },
       ],
-      notes: "Todos son heterótrofos por absorción con pared de quitina. Las hifas cenocíticas separan a Rhizopus; las fíbulas y el dolíporo, a los basidiomicetos. Saccharomyces es unicelular.",
+      notes:
+        "Todos son heterótrofos por absorción con pared de quitina. Las hifas cenocíticas separan a Rhizopus; las fíbulas y el dolíporo, a los basidiomicetos. Saccharomyces es unicelular.",
     },
     {
       id: "reproductivos",
@@ -101,7 +107,10 @@ export const hongos: Topic = {
           cells: [
             ["**Esporangiosporas** en un **esporangio** con **columela**, sobre el esporangióforo.", 1],
             ["**Gemación**: la yema crece y se separa.", 1],
-            ["**Conidios** en cadena sobre el **conidióforo**: en **pincel** (Penicillium) o sobre una **vesícula** (Aspergillus).", 1],
+            [
+              "**Conidios** en cadena sobre el **conidióforo**: en **pincel** (Penicillium) o sobre una **vesícula** (Aspergillus).",
+              1,
+            ],
             ["**Fragmentación** del micelio. Las esporas sexuales son la vía principal.", 3],
           ],
         },
@@ -144,7 +153,8 @@ export const hongos: Topic = {
           ],
         },
       ],
-      notes: "Espora sexual: cigospora en Mucoromycota, ascosporas endógenas en el asca en Ascomycota, basidiosporas exógenas en el basidio en Basidiomycota. La fase dicariótica es larga solo en Basidiomycota.",
+      notes:
+        "Espora sexual: cigospora en Mucoromycota, ascosporas endógenas en el asca en Ascomycota, basidiosporas exógenas en el basidio en Basidiomycota. La fase dicariótica es larga solo en Basidiomycota.",
     },
     {
       id: "liquenes",
@@ -233,7 +243,8 @@ export const hongos: Topic = {
           ],
         },
       ],
-      notes: "El liquen es una simbiosis entre un micobionte y un fotobionte. El biotipo (gelatinoso, crustáceo, folioso, fruticuloso) depende del talo. Soredios e isidios llevan a los dos simbiontes juntos.",
+      notes:
+        "El liquen es una simbiosis entre un micobionte y un fotobionte. El biotipo (gelatinoso, crustáceo, folioso, fruticuloso) depende del talo. Soredios e isidios llevan a los dos simbiontes juntos.",
       foot: "Solo el micobionte se reproduce sexualmente",
     },
   ],

@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 110,
+  // Reformatting a slide source can change what the slide shows.
+  "ignorePatterns": ["bun.lock", "**/*.mdx", "talks/deploy-django/proyecto1"]
+}

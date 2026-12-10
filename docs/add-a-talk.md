@@ -30,22 +30,22 @@ Markdown, lists and code blocks go here.
 The components come from
 [`packages/deck/mdx.tsx`](../packages/deck/mdx.tsx):
 
-| Component | Slide |
-| --- | --- |
-| `Title` | The cover: `title`, an optional `subtitle`, and children as a meta line. |
-| `Agenda` | A list of every `Section` in the deck, each one a link to its slide. |
-| `Section` | A section break with a large heading. |
-| `Focus` | One sentence on a dark slide. |
-| `Content` | A heading, an optional `subtitle` and Markdown. |
-| `Picture` | One image that fills the slide. |
+| Component | Slide                                                                    |
+| --------- | ------------------------------------------------------------------------ |
+| `Title`   | The cover: `title`, an optional `subtitle`, and children as a meta line. |
+| `Agenda`  | A list of every `Section` in the deck, each one a link to its slide.     |
+| `Section` | A section break with a large heading.                                    |
+| `Focus`   | One sentence on a dark slide.                                            |
+| `Content` | A heading, an optional `subtitle` and Markdown.                          |
+| `Picture` | One image that fills the slide.                                          |
 
 These go inside a `Content` slide:
 
-| Component | Use |
-| --- | --- |
+| Component            | Use                                                        |
+| -------------------- | ---------------------------------------------------------- |
 | `Columns` with `Col` | Side-by-side columns. `split="2fr 3fr"` sets their widths. |
-| `Callout` | A boxed note with an optional `title`. |
-| `Figure` | An image with an optional `width`, such as `"60%"`. |
+| `Callout`            | A boxed note with an optional `title`.                     |
+| `Figure`             | An image with an optional `width`, such as `"60%"`.        |
 
 Every slide takes a `notes` prop, which `N` and the presenter window show.
 Leave a blank line between a component's tags and the Markdown inside it, or

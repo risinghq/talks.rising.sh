@@ -14,6 +14,13 @@
     "allowJs": false,
     "types": ["mdx"]
   },
-  "include": ["packages/deck", "talks/deploy-django", "talks/diversidad-vegetal", "talks/git-bootcamp", "site", "scripts"],
+  "include": [
+    "packages/deck",
+    "talks/deploy-django",
+    "talks/diversidad-vegetal",
+    "talks/git-bootcamp",
+    "site",
+    "scripts"
+  ],
   "exclude": ["**/node_modules", "site/.next", "site/out"]
 }

@@ -68,17 +68,28 @@ export function Graph({ log }: { log: string }) {
   const lane = lanes(commits);
   const n = commits.length;
   const laneOf = (c: Commit) => lane.get(c.id) ?? 0;
-  const refsIn = (inLane0: boolean) => Math.max(0, ...commits.filter((c) => (laneOf(c) === 0) === inLane0).map((c) => c.refs.length));
+  const refsIn = (inLane0: boolean) =>
+    Math.max(0, ...commits.filter((c) => (laneOf(c) === 0) === inLane0).map((c) => c.refs.length));
   const below = refsIn(false);
   const row = ID + 28 + below * LABEL + R + 24;
   const top = R + 24 + refsIn(true) * LABEL;
   const lastLane = Math.max(0, ...lane.values());
-  const pos = new Map(commits.map((c, k) => [c.id, { x: PAD + (n - 1 - k) * COL, y: top + laneOf(c) * row }]));
+  const pos = new Map(
+    commits.map((c, k) => [c.id, { x: PAD + (n - 1 - k) * COL, y: top + laneOf(c) * row }]),
+  );
   const width = PAD * 2 + (n - 1) * COL;
   const height = top + lastLane * row + ID + 12 + (lastLane > 0 ? below * LABEL : 0);
 
   return (
-    <svg className="graph" width={width} height={height} preserveAspectRatio="xMinYMid meet" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="commit graph">
+    <svg
+      className="graph"
+      width={width}
+      height={height}
+      preserveAspectRatio="xMinYMid meet"
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="commit graph"
+    >
       {commits.flatMap((c) =>
         c.parents.flatMap((p) => {
           const a = pos.get(c.id);

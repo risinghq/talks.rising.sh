@@ -12,7 +12,14 @@ export default function Home() {
         </section>
         <ul className="cards">
           {topics.map((t) => (
-            <Card key={t.slug} href={`/diversidad-vegetal/${t.slug}/`} palette={`theme-papel theme-${t.slug}`} tag={t.clase} name={t.name} summary={t.summary} />
+            <Card
+              key={t.slug}
+              href={`/diversidad-vegetal/${t.slug}/`}
+              palette={`theme-papel theme-${t.slug}`}
+              tag={t.clase}
+              name={t.name}
+              summary={t.summary}
+            />
           ))}
         </ul>
       </div>

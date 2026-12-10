@@ -2,14 +2,14 @@
 
 Every deck uses these keys:
 
-| Key | Action |
-| --- | --- |
-| → ↓ Space PageDown Enter | Next slide |
-| ← ↑ PageUp Backspace | Previous slide |
-| Home End | First or last slide |
-| N | Show or hide the speaker notes under the slide |
-| P | Open the presenter window |
-| F | Full screen |
+| Key                      | Action                                         |
+| ------------------------ | ---------------------------------------------- |
+| → ↓ Space PageDown Enter | Next slide                                     |
+| ← ↑ PageUp Backspace     | Previous slide                                 |
+| Home End                 | First or last slide                            |
+| N                        | Show or hide the speaker notes under the slide |
+| P                        | Open the presenter window                      |
+| F                        | Full screen                                    |
 
 A click on the right half of the slide moves forward, and a click on the left
 half moves back.

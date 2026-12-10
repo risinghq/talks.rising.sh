@@ -15,7 +15,9 @@ export function useNav(count: number) {
   const [state, setState] = useState<[number, number] | null>(null);
   const [index, dir] = state ?? [0, 0];
   const current = useRef(index);
-  current.current = index;
+  useEffect(() => {
+    current.current = index;
+  }, [index]);
   const channel = useRef<BroadcastChannel | null>(null);
 
   const show = useCallback(
@@ -42,11 +44,12 @@ export function useNav(count: number) {
   // shows with no transition. A typed hash or an agenda link moves the deck;
   // replaceState below fires no hashchange, so this does not loop.
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- the hash exists only in the browser
     setState([fromHash(count), 0]);
     const onHash = () => go(fromHash(count));
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
-  }, [count, go, show]);
+  }, [count, go]);
 
   useEffect(() => {
     if (state) history.replaceState(null, "", `${location.search}#${state[0] + 1}`);
@@ -55,10 +58,10 @@ export function useNav(count: number) {
   useEffect(() => {
     const ch = new BroadcastChannel(`deck:${location.pathname}`);
     channel.current = ch;
-    ch.onmessage = (e: MessageEvent<Message>) => {
+    ch.addEventListener("message", (e: MessageEvent<Message>) => {
       if (e.data.type === "go") show(e.data.index);
       else ch.postMessage({ type: "go", index: current.current } satisfies Message);
-    };
+    });
     ch.postMessage({ type: "hello" } satisfies Message);
     return () => ch.close();
   }, [show]);

@@ -36,7 +36,7 @@ await page.emulateMedia({ media: "print" });
 
 let slides = 0;
 const problems: string[] = [];
-for (const file of globSync("**/index.html", { cwd: out }).sort()) {
+for (const file of globSync("**/index.html", { cwd: out }).toSorted()) {
   const route = `/${file.slice(0, -"index.html".length)}`;
   await page.goto(origin + route, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -49,9 +49,14 @@ for (const file of globSync("**/index.html", { cwd: out }).sort()) {
         if (el.closest(".grain, .foot")) continue;
         const r = el.getBoundingClientRect();
         const name = `${el.tagName.toLowerCase()} "${el.textContent?.trim().slice(0, 40)}"`;
-        if (r.height && r.bottom > floor + 1) return `${name} ends ${Math.round(r.bottom - floor)}px below the content area`;
-        if (r.width && r.right > box.right + 1) return `${name} ends ${Math.round(r.right - box.right)}px past the right edge`;
-        if (el.tagName === "PRE" && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1))
+        if (r.height && r.bottom > floor + 1)
+          return `${name} ends ${Math.round(r.bottom - floor)}px below the content area`;
+        if (r.width && r.right > box.right + 1)
+          return `${name} ends ${Math.round(r.right - box.right)}px past the right edge`;
+        if (
+          el.tagName === "PRE" &&
+          (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+        )
           return `${name} is cut off`;
       }
       return "";

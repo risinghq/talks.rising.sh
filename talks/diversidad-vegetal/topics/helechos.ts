@@ -20,7 +20,11 @@ const groups = (rep: boolean): Group[] => [
   { name: "Equisetidae", example: "Equisetum", img: rep ? equisetumRep : equisetum },
   { name: "Ophioglossidae", example: "Ophioglossum", img: rep ? ophioglossumRep : ophioglossum },
   { name: "Marattiidae", example: "Marattia", img: rep ? marattiaRep : marattia },
-  { name: "Polypodiidae", example: "Polypodium, Adiantum, Nephrolepis, Azolla, Cyathea", img: rep ? polypodiumRep : polypodium },
+  {
+    name: "Polypodiidae",
+    example: "Polypodium, Adiantum, Nephrolepis, Azolla, Cyathea",
+    img: rep ? polypodiumRep : polypodium,
+  },
 ];
 
 export const helechos: Topic = {
@@ -37,13 +41,21 @@ export const helechos: Topic = {
       rows: [
         {
           label: "Fase dominante",
-          cells: [["**Esporofito** (2n) independiente, con **raíz**, **tallo** y **hojas** verdaderas y **tejido vascular**. El gametofito (**prótalo**) vive libre, sin tejido conductor.", 5]],
+          cells: [
+            [
+              "**Esporofito** (2n) independiente, con **raíz**, **tallo** y **hojas** verdaderas y **tejido vascular**. El gametofito (**prótalo**) vive libre, sin tejido conductor.",
+              5,
+            ],
+          ],
         },
         {
           label: "Tallo",
           cells: [
             ["Ramificación **dicotómica**. Selaginella: **rizóforo**. Isoetes: cormo corto.", 1],
-            ["**Nudos** y **entrenudos**, con estrías y epidermis **silicificada**. Ramas **verticiladas**.", 1],
+            [
+              "**Nudos** y **entrenudos**, con estrías y epidermis **silicificada**. Ramas **verticiladas**.",
+              1,
+            ],
             ["**Rizoma** corto y carnoso.", 1],
             ["**Rizoma** robusto y carnoso, con **escamas**.", 1],
             ["**Rizoma**. Cyathea: tallo **arborescente**.", 1],
@@ -53,7 +65,10 @@ export const helechos: Topic = {
           label: "Hojas",
           cells: [
             ["**Micrófilos**, con una sola vena. Selaginella: en 4 hileras, con **lígula**.", 1],
-            ["**Micrófilos** escamosos **verticilados**, soldados en una **ocrea**. Fotosintetiza el **tallo**.", 1],
+            [
+              "**Micrófilos** escamosos **verticilados**, soldados en una **ocrea**. Fotosintetiza el **tallo**.",
+              1,
+            ],
             ["Una hoja por año: **segmento estéril** y **espiga fértil**. Vernación **no circinada**.", 1],
             ["**Megáfilos** grandes, con **estípulas** en la base. Vernación **circinada**.", 1],
             ["**Frondes** (megáfilos) pinnadas. Vernación **circinada** (báculo).", 1],
@@ -72,7 +87,10 @@ export const helechos: Topic = {
         {
           label: "Gametofito",
           cells: [
-            ["Lycopodium: **subterráneo**, sin clorofila, longevo. Selaginella e Isoetes: **endospórico**.", 1],
+            [
+              "Lycopodium: **subterráneo**, sin clorofila, longevo. Selaginella e Isoetes: **endospórico**.",
+              1,
+            ],
             ["**Verde**, lobulado, sobre el suelo.", 1],
             ["**Subterráneo**, sin clorofila, **micorrízico**.", 1],
             ["**Verde**, cordiforme, grande y longevo.", 1],
@@ -80,7 +98,8 @@ export const helechos: Topic = {
           ],
         },
       ],
-      notes: "Las licófitas tienen micrófilos; los helechos, megáfilos (Equisetum los reduce a escamas). La vernación circinada aparece en Marattiidae y Polypodiidae. El prótalo es libre y sin tejido conductor.",
+      notes:
+        "Las licófitas tienen micrófilos; los helechos, megáfilos (Equisetum los reduce a escamas). La vernación circinada aparece en Marattiidae y Polypodiidae. El prótalo es libre y sin tejido conductor.",
     },
     {
       id: "reproductivos",
@@ -92,7 +111,10 @@ export const helechos: Topic = {
           label: "Esporangio",
           cells: [
             ["**Eusporangio**: pared de varias capas, nace de **varias células**, muchas esporas.", 4],
-            ["**Leptosporangio**: pared de **una capa**, nace de **una célula**, con pedicelo y **anillo**.", 1],
+            [
+              "**Leptosporangio**: pared de **una capa**, nace de **una célula**, con pedicelo y **anillo**.",
+              1,
+            ],
           ],
         },
         {
@@ -137,7 +159,8 @@ export const helechos: Topic = {
           cells: [["Los anterozoides **nadan** hasta el arquegonio: la fecundación **requiere agua**.", 5]],
         },
       ],
-      notes: "El esporangio separa a Polypodiidae (leptosporangio con anillo) del resto (eusporangio). La heterosporia aparece en Selaginella, Isoetes y Azolla. Todos necesitan agua para la fecundación.",
+      notes:
+        "El esporangio separa a Polypodiidae (leptosporangio con anillo) del resto (eusporangio). La heterosporia aparece en Selaginella, Isoetes y Azolla. Todos necesitan agua para la fecundación.",
     },
   ],
 };
