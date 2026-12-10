@@ -79,6 +79,21 @@
 .slide > .foot {
   --i: 6;
 }
+/* Within a topic the new blocks only fade in. The label and number stay, and so
+   does a block that moves from the previous slide. */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.layer:is(.topic, .morph) .slide > :not(.grain, .stack),
+.layer:is(.topic, .morph) .slide .stack > * {
+  animation: fade 0.35s var(--ease) backwards;
+}
+.layer:is(.topic, .morph) .slide > :is(.eyebrow, .foot),
+.layer.morph .slide .stack > svg[data-scene] {
+  animation: none;
+}
 * {
   box-sizing: border-box;
 }

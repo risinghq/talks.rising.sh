@@ -6,7 +6,7 @@ import { EASE } from "./motion";
 import { useNav } from "./nav";
 import { Stage } from "./stage";
 import { type Theme, themeClass } from "./themes";
-import type { Slide } from "./ui";
+import { type Slide, transition } from "./ui";
 
 const text = {
   es: {
@@ -53,8 +53,10 @@ function openPresenter() {
 // The view the room sees. Printing lays out every slide as one page; see the
 // print rules in styles.css.
 function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
-  const { index, dir, go } = useNav(slides.length);
+  const { index, dir, from, go } = useNav(slides.length);
   const [notes, setNotes] = useState(false);
+  const kind = dir ? transition(slides[from], slides[index]) : "section";
+  const move = { dir, kind };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -82,25 +84,34 @@ function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
         }}
       >
         <Stage className="screen">
-          <AnimatePresence initial={false} custom={dir} mode="popLayout">
+          <AnimatePresence initial={false} custom={move} mode="popLayout">
             <motion.div
               key={slide.id}
-              className="layer"
-              custom={dir}
+              className={`layer ${kind}`}
+              custom={move}
+              // Only a new section moves the slide as a whole. Within a topic
+              // the old slide goes at once and styles.css fades the new blocks
+              // in, so what both slides share never flickers.
               variants={{
-                enter: (d: number) => ({ opacity: 0, x: d * 60, filter: "blur(6px)" }),
-                center: (d: number) => ({
+                enter: (m: typeof move) =>
+                  m.kind === "section"
+                    ? { opacity: 0, x: m.dir * 60, filter: "blur(6px)" }
+                    : { opacity: 1, x: 0, filter: "blur(0px)" },
+                center: (m: typeof move) => ({
                   opacity: 1,
                   x: 0,
                   filter: "blur(0px)",
-                  transition: { duration: d ? 0.55 : 0, ease: EASE },
+                  transition: { duration: m.dir ? 0.55 : 0, ease: EASE },
                 }),
-                exit: (d: number) => ({
-                  opacity: 0,
-                  x: d * -60,
-                  filter: "blur(6px)",
-                  transition: { duration: d ? 0.55 : 0, ease: EASE },
-                }),
+                exit: (m: typeof move) =>
+                  m.kind === "section"
+                    ? {
+                        opacity: 0,
+                        x: m.dir * -60,
+                        filter: "blur(6px)",
+                        transition: { duration: m.dir ? 0.55 : 0, ease: EASE },
+                      }
+                    : { opacity: 0, transition: { duration: 0 } },
               }}
               initial="enter"
               animate="center"
