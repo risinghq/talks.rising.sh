@@ -12,8 +12,9 @@ const fromHash = (count: number) => {
 
 export function useNav(count: number) {
   // Null until the hash is read, so the address keeps its slide until then.
-  const [state, setState] = useState<[number, number] | null>(null);
-  const [index, dir] = state ?? [0, 0];
+  // The slide, the direction of the last move and the slide it left.
+  const [state, setState] = useState<[number, number, number] | null>(null);
+  const [index, dir, from] = state ?? [0, 0, 0];
   const current = useRef(index);
   useEffect(() => {
     current.current = index;
@@ -23,9 +24,9 @@ export function useNav(count: number) {
   const show = useCallback(
     (next: number) =>
       setState((s) => {
-        const [cur, d] = s ?? [0, 0];
+        const [cur, d, left] = s ?? [0, 0, 0];
         const n = Math.max(0, Math.min(count - 1, next));
-        return n === cur ? [cur, d] : [n, n > cur ? 1 : -1];
+        return n === cur ? [cur, d, left] : [n, n > cur ? 1 : -1, cur];
       }),
     [count],
   );
@@ -45,7 +46,7 @@ export function useNav(count: number) {
   // replaceState below fires no hashchange, so this does not loop.
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- the hash exists only in the browser
-    setState([fromHash(count), 0]);
+    setState([fromHash(count), 0, 0]);
     const onHash = () => go(fromHash(count));
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
@@ -80,5 +81,5 @@ export function useNav(count: number) {
     return () => removeEventListener("keydown", onKey);
   }, [count, go]);
 
-  return { index, dir, go };
+  return { index, dir, from, go };
 }

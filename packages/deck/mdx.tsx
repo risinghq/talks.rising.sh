@@ -99,6 +99,9 @@ type Options = {
   layouts?: MDXComponents;
   // Smaller type, for slides that hold more text and code.
   compact?: boolean;
+  // Components that draw with `useCarry`, so two slides of one topic that both
+  // hold one move it instead of redrawing it.
+  morph?: unknown[];
 };
 
 const childrenOf = (el: ReactElement) => (el.props as { children?: ReactNode }).children;
@@ -120,7 +123,7 @@ function splitSlides(content: MDXContent, components: MDXComponents): ReactEleme
 // heading is a cover. A slide that holds one layout is that layout. Every other
 // slide shows its label above and its number in the footer.
 export function markdownSlides(content: MDXContent, options: Options = {}): Slide[] {
-  const { components, layouts = {}, compact } = options;
+  const { components, layouts = {}, compact, morph = [] } = options;
   const builtin = { Section, Focus, Picture, Agenda, Callout, Columns, Col, Figure, Notes, Label };
   const slides = splitSlides(content, { hr: Break, ...builtin, ...components, ...layouts }).map((g) => ({
     body: g.filter((el) => el.type !== Notes && el.type !== Label),
@@ -135,14 +138,19 @@ export function markdownSlides(content: MDXContent, options: Options = {}): Slid
   const bodyClass = compact ? "m-body m-md m-compact stack" : "m-body m-md stack";
 
   let current: ReactNode = null;
+  let group = 0;
   return slides.map(({ body, notes, label }, k) => {
     const first = body[0]?.type;
     if (first === Section) current = null;
     if (label) current = childrenOf(label);
+    if (first === Section || label) group += 1;
     const topic = current;
     const blocks = body.map((el) => (el.type === Agenda ? cloneElement(el, { outline } as object) : el));
+    const whole = (body.length === 1 && full.has(first)) || first === "h1";
     return {
       id: String(k),
+      group: whole ? undefined : group,
+      morph: body.some((el) => morph.includes(el.type)),
       dark: first === Focus,
       notes: notes.length > 0 ? notes.map((c, i) => <Fragment key={i}>{c}</Fragment>) : "",
       render: (n: string) =>

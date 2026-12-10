@@ -8,6 +8,8 @@
   flex: 0 1 auto;
   min-height: 0;
   max-width: 100%;
+  /* A commit on its way from the previous slide starts outside the box. */
+  overflow: visible;
 }
 .graph .edge {
   fill: none;
