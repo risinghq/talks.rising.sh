@@ -7,6 +7,7 @@ tasks from the repository root.
 mise run dev      # the site with hot reload, at http://localhost:3000
 mise run check    # typecheck, dead code and formatting
 mise run build    # the static site, into site/out
+mise run check:layout  # build, then fail on any slide that overflows
 mise tasks --all  # every task, including the ones a talk adds
 ```
 

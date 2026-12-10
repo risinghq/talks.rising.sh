@@ -11,7 +11,8 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "lint:dead": "fallow audit"
+    "lint:dead": "fallow audit",
+    "check:layout": "node scripts/check-layout.ts"
   },
   "devDependencies": {
     "@types/mdx": "^2.0.14",
@@ -19,6 +20,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "fallow": "^3.56.0",
+    "playwright": "^1.65.2",
     "typescript": "^7.0.2"
-  }
+  },
+  "type": "module"
 }

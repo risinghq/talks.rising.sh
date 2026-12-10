@@ -26,6 +26,11 @@ description = "Build the static site into site/out"
 depends = ["install"]
 run = "bun run --cwd site build"
 
+[tasks."check:layout"]
+description = "Build the site and check that no slide overflows"
+depends = ["build"]
+run = ["bunx playwright install chromium", "bun run check:layout"]
+
 [tasks.deploy]
 description = "Build the site and upload it to the Worker"
 depends = ["build"]
