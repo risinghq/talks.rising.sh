@@ -1,4 +1,3 @@
-import { Agenda, Callout, Col, Columns, Content, Figure, Focus, Picture, Section, Title } from "@slides/deck/mdx";
 import awsCli from "./img/awscli.png";
 import awsCred from "./img/aws-cred.png";
 import awsEcr from "./img/aws-ecr.png";
@@ -27,11 +26,23 @@ import local from "./img/local.png";
 import server from "./img/server.png";
 import version from "./img/version.png";
 
-<Title title="Cómo hacer deploy en la nube… ☁️" subtitle="Stack: AWS (EC2, Cloudwatch) + Django + Docker + Terraform + nginx" />
+# Cómo hacer deploy en la nube… ☁️
 
-<Agenda title="La agenda para hoy incluye:" />
+Stack: AWS (EC2, Cloudwatch) + Django + Docker + Terraform + nginx
 
-<Content title="Introducción" subtitle="El resultado final">
+---
+
+<Label>Agenda</Label>
+
+## La agenda para hoy incluye:
+
+<Agenda />
+
+---
+
+<Label>Introducción</Label>
+
+## El resultado final
 
 Vamos a trabajar con dos proyectos basados en Django. Como asumiré que ya manejan este framework, podremos concentrarnos directamente en los aspectos del deploy (o _despliegue_). Gran parte de lo que veremos hoy también es aplicable a otros frameworks como React, Next.js o Astro.
 
@@ -47,9 +58,9 @@ El workshop está diseñado para que no tenga costo alguno. A menos que necesite
 
 </Callout>
 
-</Content>
+---
 
-<Content title="Introducción" subtitle="Preparación del entorno de trabajo">
+## Preparación del entorno de trabajo
 
 <Columns>
 <Col>
@@ -81,17 +92,17 @@ gh --version
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Introducción" subtitle="¿Ves los números de versión?">
+## ¿Ves los números de versión?
 
 <Figure src={version} alt="La terminal muestra la versión de uv, AWS CLI y GitHub CLI" />
 
 Si aparecen números de versión, ¡genial! Esa herramienta está lista. Si en cambio ves un error o el comando no existe, necesitas instalarla. Si ya tienes todo configurado, salta a la siguiente sección.
 
-</Content>
+---
 
-<Content title="Introducción" subtitle="¿Te faltan herramientas?">
+## ¿Te faltan herramientas?
 
 Tienes dos opciones (te recomiendo la primera):
 
@@ -107,11 +118,15 @@ Tienes dos opciones (te recomiendo la primera):
 
 </Callout>
 
-</Content>
+---
 
 <Section>Proyecto #0: Django (boilerplate)</Section>
 
-<Content title="Django" subtitle="Configuración inicial">
+---
+
+<Label>Django</Label>
+
+## Configuración inicial
 
 <Columns>
 <Col>
@@ -147,9 +162,9 @@ Así desarrollo y producción usan la misma base.
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Django" subtitle="Crear el proyecto y migrar">
+## Crear el proyecto y migrar
 
 3. Crear el proyecto Django:
 
@@ -167,9 +182,9 @@ uv run python manage.py migrate
 
 Esto crea la base de datos inicial que Django necesita para usuarios, sesiones y otros componentes internos. Forma parte de la plantilla de Django; no vamos a tocar bases de datos todavía.
 
-</Content>
+---
 
-<Content title="Django" subtitle="Ejecutar localmente">
+## Ejecutar localmente
 
 <Columns>
 <Col>
@@ -194,11 +209,15 @@ Sube `pyproject.toml` y `uv.lock` al repositorio: con ellos, `uv sync` instala l
 </Col>
 </Columns>
 
-</Content>
+---
 
 <Section>Herramienta #1: Docker</Section>
 
-<Content title="Docker" subtitle="¿Por qué usarlo?">
+---
+
+<Label>Docker</Label>
+
+## ¿Por qué usarlo?
 
 <Columns>
 <Col>
@@ -230,9 +249,9 @@ No necesitas instalar Docker en tu máquina: consume bastantes recursos y las im
 
 </Callout>
 
-</Content>
+---
 
-<Content title="Docker" subtitle="Conceptos básicos">
+## Conceptos básicos
 
 **Imagen**: paquete inmutable con tu aplicación, sus dependencias, la configuración y el sistema operativo base. Se construye una vez con `docker build`.
 
@@ -242,9 +261,9 @@ No necesitas instalar Docker en tu máquina: consume bastantes recursos y las im
 
 <Figure src={docker} alt="Un Dockerfile se construye en una imagen, y la imagen se ejecuta como contenedores" />
 
-</Content>
+---
 
-<Content title="Docker" subtitle="El Dockerfile">
+## El Dockerfile
 
 <Columns split="5fr 2fr">
 <Col>
@@ -281,9 +300,9 @@ Crea también un archivo `.dockerignore` con la línea `.venv`, para que `COPY .
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Docker" subtitle="Comandos del Dockerfile">
+## Comandos del Dockerfile
 
 | Comando | Descripción |
 | --- | --- |
@@ -295,9 +314,9 @@ Crea también un archivo `.dockerignore` con la línea `.venv`, para que `COPY .
 | `CMD` | Comando que se ejecuta al iniciar el contenedor. Solo puede haber uno |
 | `EXPOSE` | Documenta el puerto que usa la aplicación. No lo publica automáticamente |
 
-</Content>
+---
 
-<Content title="Docker" subtitle="Build vs runtime">
+## Build vs runtime
 
 <Columns>
 <Col>
@@ -322,9 +341,9 @@ Crea también un archivo `.dockerignore` con la línea `.venv`, para que `COPY .
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Docker" subtitle="Comandos">
+## Comandos
 
 <Columns>
 <Col>
@@ -356,11 +375,15 @@ docker kill <container_id>
 </Col>
 </Columns>
 
-</Content>
+---
 
 <Section>Herramienta #2: AWS CLI</Section>
 
-<Content title="AWS CLI" subtitle="AWS ECR">
+---
+
+<Label>AWS CLI</Label>
+
+## AWS ECR
 
 Ahora que tenemos la imagen Docker en nuestro equipo, hay que subirla a la nube para que el servidor pueda descargarla y ejecutarla. En AWS, esto se hace con el **Elastic Container Registry (ECR)**.
 
@@ -391,9 +414,9 @@ Un registro en ECR se crea a mano desde la consola de AWS o con código:
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Instalar AWS CLI">
+## Instalar AWS CLI
 
 Hoy lo haremos con código. Primero, instala [AWS CLI](https://awscli.amazonaws.com/AWSCLIV2.msi) en tu PC y verifica la instalación:
 
@@ -403,9 +426,9 @@ aws --version
 
 <Figure src={awsCli} alt="El instalador de AWS CLI" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Iniciar sesión">
+## Iniciar sesión
 
 Antes de subir la imagen a ECR, iniciamos sesión en AWS desde la terminal.
 
@@ -418,63 +441,63 @@ Las credenciales son privadas y no deben compartirse con nadie. Elimínalas al t
 
 </Callout>
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: la consola de IAM">
+## Crear credenciales: la consola de IAM
 
 <Figure src={awsIam} alt="La consola de IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 1 de 8">
+## Crear credenciales: paso 1 de 8
 
 <Figure src={iam1} alt="Paso 1 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 2 de 8">
+## Crear credenciales: paso 2 de 8
 
 <Figure src={iam2} alt="Paso 2 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 3 de 8">
+## Crear credenciales: paso 3 de 8
 
 <Figure src={iam3} alt="Paso 3 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 4 de 8">
+## Crear credenciales: paso 4 de 8
 
 <Figure src={iam4} alt="Paso 4 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 5 de 8">
+## Crear credenciales: paso 5 de 8
 
 <Figure src={iam5} alt="Paso 5 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 6 de 8">
+## Crear credenciales: paso 6 de 8
 
 <Figure src={iam6} alt="Paso 6 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 7 de 8">
+## Crear credenciales: paso 7 de 8
 
 <Figure src={iam7} alt="Paso 7 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear credenciales: paso 8 de 8">
+## Crear credenciales: paso 8 de 8
 
 <Figure src={iam8} alt="Paso 8 de la creación de credenciales en IAM" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Configurar las credenciales">
+## Configurar las credenciales
 
 3. Configura tus credenciales de AWS en la terminal:
 
@@ -492,9 +515,9 @@ aws sts get-caller-identity # Muestra tu ID de usuario, cuenta y ARN
 
 <Figure src={awsCred} alt="La salida de aws sts get-caller-identity" />
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Crear un repositorio en ECR">
+## Crear un repositorio en ECR
 
 Con la cuenta configurada, creamos un repositorio en ECR:
 
@@ -519,9 +542,9 @@ Devuelve un objeto JSON con el repositorio creado:
 }
 ```
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Guardar la URI del repositorio">
+## Guardar la URI del repositorio
 
 <Callout title="Importante">
 
@@ -536,9 +559,9 @@ $env:TF_VAR_ecr_repo_url=$env:ECR_REPO_URI
 
 `ECR_REPO_URI` sirve para los comandos de Docker que siguen. `TF_VAR_ecr_repo_url` le pasa el mismo valor a Terraform, que lo usará al crear el servidor.
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Subir nuestra imagen Docker a ECR">
+## Subir nuestra imagen Docker a ECR
 
 Inicia sesión en el repositorio de ECR:
 
@@ -560,21 +583,27 @@ docker push "$($env:ECR_REPO_URI):latest"
 
 Puede tomar un par de minutos. Puedes ir por un café o tomar un descanso.
 
-</Content>
+---
 
-<Content title="AWS CLI" subtitle="Verificar en la consola">
+## Verificar en la consola
 
 Busca la imagen en el repositorio desde la [consola de ECR](https://us-east-2.console.aws.amazon.com/ecr/home?region=us-east-2#):
 
 <Figure src={awsEcr} alt="La imagen proyecto1-ec2 en la consola de ECR" />
 
-</Content>
+---
 
 <Focus>A continuación, configuraremos un servidor en AWS, descargaremos la imagen y verificaremos que el proyecto Django se ejecute al acceder a la dirección IP del servidor… Pero antes…</Focus>
 
+---
+
 <Section>Herramienta #3: Terraform</Section>
 
-<Content title="Terraform" subtitle="¿Por qué lo vamos a usar?">
+---
+
+<Label>Terraform</Label>
+
+## ¿Por qué lo vamos a usar?
 
 Imagina que configuraste tu aplicación Django _manualmente_ en AWS:
 
@@ -594,9 +623,9 @@ Lo más probable es que hayas olvidado qué hiciste en el paso 23. Tu compañero
 
 </Callout>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="La solución es Infraestructura como Código (IaC)">
+## La solución es Infraestructura como Código (IaC)
 
 Terraform define y gestiona tu infraestructura con archivos **.tf**. Un ejemplo mínimo:
 
@@ -616,9 +645,9 @@ resource "aws_instance" "web" {
 
 Descárgalo desde la [guía de instalación de Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli#install-terraform).
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Tu flujo de trabajo al final del workshop">
+## Tu flujo de trabajo al final del workshop
 
 <Columns>
 <Col>
@@ -638,9 +667,9 @@ Descárgalo desde la [guía de instalación de Terraform](https://developer.hash
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Componentes de AWS">
+## Componentes de AWS
 
 Desplegar significa crear la infraestructura donde vivirá tu aplicación. Piénsalo como construir un edificio: no puedes construir sin terreno, y en AWS pasa lo mismo.
 
@@ -667,11 +696,13 @@ Desplegar significa crear la infraestructura donde vivirá tu aplicación. Pién
 
 Terraform crea todo esto automáticamente, en el orden correcto.
 
-</Content>
+---
 
 <Focus>Suficiente para empezar a ver código…</Focus>
 
-<Content title="Terraform" subtitle="AWS: VPC [1]">
+---
+
+## AWS: VPC [1]
 
 <Columns>
 <Col>
@@ -704,9 +735,9 @@ El segundo bloque define nuestra **red privada** (VPC).
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: Internet Gateway [3]">
+## AWS: Internet Gateway [3]
 
 <Columns>
 <Col>
@@ -731,9 +762,9 @@ Ojito a `aws_vpc.default.id`. Terraform entiende las dependencias: no puedes cre
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: Subnets [2]">
+## AWS: Subnets [2]
 
 Creamos dos subnets públicas en zonas de disponibilidad distintas, para alta disponibilidad:
 
@@ -778,9 +809,9 @@ RDS requiere al menos dos subnets en zonas de disponibilidad diferentes. `map_pu
 
 </Callout>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: Route Tables [4]">
+## AWS: Route Tables [4]
 
 <Columns>
 <Col>
@@ -828,9 +859,9 @@ Ambas subnets deben estar asociadas a la tabla de rutas para tener acceso a inte
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: Security Groups [5] (ingress)">
+## AWS: Security Groups [5] (ingress)
 
 <Columns>
 <Col>
@@ -859,9 +890,9 @@ También se puede añadir una regla que permita conectarnos a la instancia por S
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: Security Groups [5] (egress)">
+## AWS: Security Groups [5] (egress)
 
 <Columns split="3fr 2fr">
 <Col>
@@ -889,9 +920,9 @@ Aquí `ingress` y `egress` aparecen por separado para mayor claridad. En la prá
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: EC2 Instance [6] (roles IAM)">
+## AWS: EC2 Instance [6] (roles IAM)
 
 <Columns>
 <Col>
@@ -921,9 +952,9 @@ resource "aws_iam_role" "ec2_ecr" {
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: EC2 Instance [6] (políticas y perfil)">
+## AWS: EC2 Instance [6] (políticas y perfil)
 
 Adjuntamos al rol una política de solo lectura en ECR y creamos el perfil de instancia que EC2 usará al iniciarse:
 
@@ -943,9 +974,9 @@ resource "aws_iam_instance_profile" "ec2_profile" {
 
 `aws_iam_instance_profile` permite que la instancia EC2 use el rol del paso anterior.
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: EC2 Instance [6] (creación, parte 1)">
+## AWS: EC2 Instance [6] (creación, parte 1)
 
 <Columns split="2fr 1fr">
 <Col>
@@ -977,9 +1008,9 @@ La instancia usa el rol IAM configurado para obtener acceso de solo lectura a EC
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS: EC2 Instance [6] (creación, parte 2)">
+## AWS: EC2 Instance [6] (creación, parte 2)
 
 Este script (`user_data`) se ejecuta UNA VEZ, cuando la instancia inicia. `${var.ecr_repo_url}` es la URL completa del repositorio ECR que guardaste antes.
 
@@ -1000,13 +1031,17 @@ docker run -d -p 80:80 --restart unless-stopped \
   ${var.ecr_repo_url}:latest
 ```
 
-</Content>
+---
 
 <Focus>_¿Y si no uso Terraform?_ AWS tiene muchos componentes. Con Terraform o desde la consola, debes crear cada uno: red, VPC, gateway, subredes, grupos de seguridad, servidor y roles de IAM. Investiga cada parte para entender su función.</Focus>
 
+---
+
 <Focus>_Recomendación_: no memorices el proceso. Los archivos .tf estarán en el repositorio 🐧</Focus>
 
-<Content title="Terraform" subtitle="AWS: en resumen…">
+---
+
+## AWS: en resumen…
 
 Acabas de definir la infraestructura AWS para desplegar tu aplicación Django en un contenedor:
 
@@ -1016,11 +1051,13 @@ Acabas de definir la infraestructura AWS para desplegar tu aplicación Django en
 
 **Servidor**: una `t3.micro` con Amazon Linux 2023 (`ami-0c101f26f147fa7fd`). Su `user_data` instala Docker, se autentica en ECR con el rol IAM y levanta el contenedor Django.
 
-</Content>
+---
 
 <Focus>_Tangente_: la seguridad es importante.</Focus>
 
-<Content title="Terraform" subtitle="Variables de entorno y secretos">
+---
+
+## Variables de entorno y secretos
 
 <Columns>
 <Col>
@@ -1048,9 +1085,9 @@ resource "aws_db_instance" "mydb" {
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Variables sensibles en Terraform">
+## Variables sensibles en Terraform
 
 <Columns>
 <Col>
@@ -1082,9 +1119,9 @@ password = var.password
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Usando variables de entorno">
+## Usando variables de entorno
 
 <Columns>
 <Col>
@@ -1114,9 +1151,9 @@ Así los valores no están en el código, pero tampoco es del todo seguro: queda
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Usando archivos .tfvars locales">
+## Usando archivos .tfvars locales
 
 <Columns>
 <Col>
@@ -1146,11 +1183,13 @@ Pero en un equipo, cada miembro gestiona su propio archivo y debe mantenerlo fue
 </Col>
 </Columns>
 
-</Content>
+---
 
 <Focus>Todo eso se ve complicado. ¿AWS ofrece alguna forma de gestionar los secretos?</Focus>
 
-<Content title="Terraform" subtitle="AWS KMS (cifrado)">
+---
+
+## AWS KMS (cifrado)
 
 Para entornos empresariales, se recomienda **AWS Key Management Service (KMS)** para cifrar secretos y datos sensibles. KMS gestiona las claves de cifrado de forma centralizada y segura en AWS. Cuesta alrededor de $1 USD al mes por clave.
 
@@ -1162,9 +1201,9 @@ Abre la [consola de KMS](https://us-east-2.console.aws.amazon.com/kms/home?regio
 
 <Figure src={kms1} alt="La configuración de una clave simétrica en KMS" />
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS KMS: nombre y permisos">
+## AWS KMS: nombre y permisos
 
 <Columns>
 <Col>
@@ -1183,17 +1222,17 @@ En los permisos, selecciona el mismo usuario que creamos en la sección de AWS C
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS KMS: el ID de la clave">
+## AWS KMS: el ID de la clave
 
 Guarda el ID de la clave generada por KMS. Lo necesitarás en los siguientes pasos.
 
 <Figure src={kms4} alt="La clave creada en KMS con su ID" />
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS KMS: cifrar las credenciales">
+## AWS KMS: cifrar las credenciales
 
 <Columns>
 <Col>
@@ -1226,9 +1265,9 @@ El comando genera el archivo cifrado `db-creds.yml.enc`. Puedes compartirlo de f
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS KMS: integración con Terraform">
+## AWS KMS: integración con Terraform
 
 <Columns>
 <Col>
@@ -1273,9 +1312,9 @@ No podrás editar a mano `db-creds.yml.enc`. Hay herramientas que lo permiten (b
 
 </Callout>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS Secrets Manager">
+## AWS Secrets Manager
 
 <Columns split="3fr 2fr">
 <Col>
@@ -1310,9 +1349,9 @@ Como tipo de secreto, escoge "Other type of secret" y escribe:
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="AWS Secrets Manager: crear el secreto">
+## AWS Secrets Manager: crear el secreto
 
 <Columns>
 <Col>
@@ -1329,9 +1368,9 @@ Como tipo de secreto, escoge "Other type of secret" y escribe:
 
 Asigna un nombre para identificar tu secreto. En este ejemplo, "db-creds".
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Flujo de trabajo">
+## Flujo de trabajo
 
 Ya sabemos manejar secretos y cómo interactúan AWS y Terraform. Creemos la infraestructura.
 
@@ -1374,9 +1413,9 @@ No hace falta copiar los comandos de las diapositivas anteriores: tendrás un re
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Verificar los recursos">
+## Verificar los recursos
 
 Revisa en la consola de AWS que cada componente se creó correctamente. Algunos lugares para revisar:
 
@@ -1384,9 +1423,9 @@ Revisa en la consola de AWS que cada componente se creó correctamente. Algunos 
 - [Subnets](https://us-east-2.console.aws.amazon.com/vpcconsole/home?region=us-east-2#subnets:)
 - [Instancias EC2](https://us-east-2.console.aws.amazon.com/ec2/home?region=us-east-2#Instances:instanceState=running)
 
-</Content>
+---
 
-<Content title="Terraform" subtitle="Información útil después del deploy">
+## Información útil después del deploy
 
 <Columns split="4fr 3fr">
 <Col>
@@ -1422,15 +1461,23 @@ Copia la URL y ábrela en tu navegador.
 </Col>
 </Columns>
 
-</Content>
+---
 
 <Focus>Listo, ya tenemos acceso al servidor Django desplegado desde AWS 🎉</Focus>
 
+---
+
 <Focus>Mmmm… veo un error al acceder 🤔</Focus>
+
+---
 
 <Focus>Demo: ver pantalla</Focus>
 
-<Content title="Django" subtitle="DisallowedHost">
+---
+
+<Label>Django</Label>
+
+## DisallowedHost
 
 Este error es una medida de seguridad de Django: por defecto, solo acepta peticiones desde localhost. Al acceder desde una IP pública, Django la rechaza.
 
@@ -1450,11 +1497,15 @@ Después del cambio, reconstruye la imagen de Docker, súbela a ECR y vuelve a e
 
 </Callout>
 
-</Content>
+---
 
 <Section>Herramienta #4: AWS RDS</Section>
 
-<Content title="AWS RDS" subtitle="De SQLite a PostgreSQL">
+---
+
+<Label>AWS RDS</Label>
+
+## De SQLite a PostgreSQL
 
 <Columns>
 <Col>
@@ -1476,17 +1527,17 @@ Hasta ahora, Django ha usado SQLite, una base de datos en un solo archivo. Sirve
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="El plan">
+## El plan
 
 1. Crear `database.tf` para definir una instancia PostgreSQL en RDS.
 2. Actualizar `settings.py` para que Django se conecte a RDS.
 3. Pasar las credenciales de la base de datos al contenedor Docker de forma segura.
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Terraform (subnet)">
+## Terraform (subnet)
 
 <Columns>
 <Col>
@@ -1511,9 +1562,9 @@ Cada subnet está en una zona distinta (`a` y `b`). Si una zona falla, RDS puede
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Terraform (security group)">
+## Terraform (security group)
 
 <Columns split="3fr 2fr">
 <Col>
@@ -1553,9 +1604,9 @@ En producción, reemplaza `0.0.0.0/0` por la IP del servidor EC2.
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Terraform (instancia de la base de datos)">
+## Terraform (instancia de la base de datos)
 
 Definimos la instancia de PostgreSQL con `aws_db_instance`:
 
@@ -1576,9 +1627,9 @@ Algunos detalles que vale la pena mencionar:
 - `publicly_accessible = true` permite ejecutar migraciones desde tu ordenador; en producción debe ser `false`.
 - `db_password` debe manejarse como _secret_ (ver la sección de secretos de Terraform).
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Conexión con Django">
+## Conexión con Django
 
 <Columns>
 <Col>
@@ -1608,9 +1659,9 @@ DATABASES = {
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Actualizar el script de inicio de EC2">
+## Actualizar el script de inicio de EC2
 
 Modificamos el `user_data` de `main.tf` (el script de inicio de la instancia EC2) para pasar las variables de entorno al contenedor. Terraform obtiene los valores de la instancia RDS recién creada:
 
@@ -1631,9 +1682,9 @@ EOF
 
 `aws_db_instance.default.address` es el endpoint de la base de datos; Terraform lo obtiene al crear la instancia.
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Aplicar cambios">
+## Aplicar cambios
 
 1. **Reconstruye y sube la imagen Docker** con el `settings.py` actualizado:
 
@@ -1652,9 +1703,9 @@ terraform apply --auto-approve
 
 AWS tarda varios minutos en crear la base de datos. Buen momento para un descanso o un poco de aire fresco.
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Migrar la base de datos">
+## Migrar la base de datos
 
 3. **Ejecuta las migraciones de Django.** La base de datos RDS está vacía; nos conectamos desde nuestra máquina para crear las tablas iniciales.
 
@@ -1667,9 +1718,9 @@ output "db_endpoint" {
 }
 ```
 
-</Content>
+---
 
-<Content title="AWS RDS" subtitle="Migrar desde tu máquina">
+## Migrar desde tu máquina
 
 Configura tu entorno local con **todas** las credenciales:
 
@@ -1690,15 +1741,23 @@ uv run python manage.py createsuperuser
 
 En http://XX.XXX.XX.XXX/admin/login/ verás el inicio de sesión de Django. Entra con el usuario y la contraseña que acabas de crear.
 
-</Content>
+---
 
 <Focus>Demo: ver pantalla</Focus>
 
+---
+
 <Focus>Lo logramos: ya podemos acceder e iniciar sesión en nuestro sitio Django 🎉</Focus>
+
+---
 
 <Section>Herramienta #5: Amazon Cloudwatch</Section>
 
-<Content title="Cloudwatch" subtitle="¿Por qué centralizar los logs?">
+---
+
+<Label>Cloudwatch</Label>
+
+## ¿Por qué centralizar los logs?
 
 <Columns>
 <Col>
@@ -1719,9 +1778,9 @@ Por defecto, los logs de la aplicación (stdout y stderr) se guardan dentro del 
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Cloudwatch" subtitle="1. Configurar Docker">
+## 1. Configurar Docker
 
 Docker envía los logs directamente a CloudWatch con el log driver `awslogs`.
 
@@ -1736,9 +1795,9 @@ docker run -d -p 80:8080 --restart unless-stopped \
   # ... resto de variables -e ...
 ```
 
-</Content>
+---
 
-<Content title="Cloudwatch" subtitle="2. Permisos IAM">
+## 2. Permisos IAM
 
 <Columns split="3fr 2fr">
 <Col>
@@ -1770,9 +1829,9 @@ El servidor necesita permiso para escribir en CloudWatch. Creamos una política 
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="Cloudwatch" subtitle="Visualizar en la consola de AWS">
+## Visualizar en la consola de AWS
 
 <Columns>
 <Col>
@@ -1793,11 +1852,15 @@ Desde ahí puedes buscar errores, filtrar por fecha y configurar alarmas.
 </Col>
 </Columns>
 
-</Content>
+---
 
 <Focus>Cloudwatch puede enviar alertas por SMS, email o incluso Slack/WhatsApp (requiere configuración extra) 🏄</Focus>
 
-<Content title="Terraform" subtitle="Destrucción de recursos">
+---
+
+<Label>Terraform</Label>
+
+## Destrucción de recursos
 
 Cuando termines el proyecto, ejecuta:
 
@@ -1815,19 +1878,23 @@ Terraform elimina los recursos en orden inverso: primero la instancia EC2, luego
 
 </Callout>
 
-</Content>
+---
 
 <Section>Herramienta #6: nginx</Section>
 
-<Content title="nginx" subtitle="Proxy inverso">
+---
+
+<Label>nginx</Label>
+
+## Proxy inverso
 
 No conviene exponer Gunicorn directamente a internet. Gunicorn ejecuta Django, pero no está optimizado para tráfico HTTP, archivos estáticos ni SSL. Para eso usamos un _reverse proxy_ como nginx.
 
 <Figure src={diagram} alt="nginx recibe el tráfico, sirve los estáticos y reenvía el resto a Gunicorn" />
 
-</Content>
+---
 
-<Content title="nginx" subtitle="nginx y Gunicorn">
+## nginx y Gunicorn
 
 <Columns>
 <Col>
@@ -1850,9 +1917,9 @@ No conviene exponer Gunicorn directamente a internet. Gunicorn ejecuta Django, p
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="nginx" subtitle="1. Configurar STATIC_ROOT en Django">
+## 1. Configurar STATIC_ROOT en Django
 
 Para que nginx sirva los archivos estáticos, Django los agrupa en un directorio. En `proyecto1/settings.py`, define dónde `collectstatic` debe reunirlos:
 
@@ -1869,9 +1936,9 @@ uv run python manage.py collectstatic
 
 Esto genera la carpeta `staticfiles`.
 
-</Content>
+---
 
-<Content title="nginx" subtitle="2. Crear el archivo nginx.conf">
+## 2. Crear el archivo nginx.conf
 
 <Columns split="2fr 3fr">
 <Col>
@@ -1902,9 +1969,9 @@ server {
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="nginx" subtitle="3. Un entrypoint.sh que inicie ambos servicios">
+## 3. Un entrypoint.sh que inicie ambos servicios
 
 <Columns split="2fr 3fr">
 <Col>
@@ -1936,9 +2003,9 @@ exec gunicorn proyecto1.wsgi:application --bind 127.0.0.1:8000
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="nginx" subtitle="4. Actualizar el Dockerfile y 5. los puertos">
+## 4. Actualizar el Dockerfile y 5. los puertos
 
 <Columns>
 <Col>
@@ -1970,9 +2037,9 @@ docker run -d -p 80:80 --restart unless-stopped \
 </Col>
 </Columns>
 
-</Content>
+---
 
-<Content title="nginx" subtitle="Desplegar la nueva versión">
+## Desplegar la nueva versión
 
 Por último, reconstruye la imagen, súbela a ECR y aplica los cambios con Terraform:
 
@@ -1991,11 +2058,15 @@ docker push YOUR_ECR_REPO_URL:latest
 terraform apply --auto-approve
 ```
 
-</Content>
+---
 
 <Section>En conclusión… 😮‍💨</Section>
 
-<Content title="TLDR" subtitle="¿Qué aprendimos en estas dos horas?">
+---
+
+<Label>TLDR</Label>
+
+## ¿Qué aprendimos en estas dos horas?
 
 En este workshop desplegaste una aplicación Django en la nube ☁️:
 
@@ -2010,11 +2081,15 @@ Has desplegado un stack de producción real. Repetible, versionable y sin un sol
 
 </Callout>
 
-</Content>
+---
 
 <Picture src={finalArchitecture} alt="La arquitectura final: Docker, ECR, EC2, RDS, CloudWatch y nginx" />
 
-<Content title="Recursos adicionales" subtitle="La mejor forma de aprender es construyendo">
+---
+
+<Label>Recursos adicionales</Label>
+
+## La mejor forma de aprender es construyendo
 
 Documentación oficial:
 
@@ -2023,6 +2098,8 @@ Documentación oficial:
 - Terraform: [registry.terraform.io/providers/hashicorp/aws](https://registry.terraform.io/providers/hashicorp/aws)
 - AWS: [docs.aws.amazon.com](https://docs.aws.amazon.com)
 
-</Content>
+---
 
-<Title title="¡Gracias!" subtitle="¿Preguntas? Siéntete libre de preguntar" />
+# ¡Gracias!
+
+¿Preguntas? Siéntete libre de preguntar

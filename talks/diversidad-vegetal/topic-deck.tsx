@@ -1,17 +1,27 @@
 "use client";
 
 import { Deck } from "@slides/deck";
-import { topicBySlug } from "./topics";
-import { topicSlides } from "./table";
+import { markdownSlides } from "@slides/deck/mdx";
+import { Compare } from "./table";
+import briofitos from "./topics/briofitos.mdx";
+import helechos from "./topics/helechos.mdx";
+import hongos from "./topics/hongos.mdx";
+
+const decks = Object.fromEntries(
+  Object.entries({ briofitos, helechos, hongos }).map(([slug, mdx]) => [
+    slug,
+    markdownSlides(mdx, { layouts: { Compare } }),
+  ]),
+);
 
 // Slides hold render functions, which cannot cross from a server page, so the
 // client looks the topic up by slug.
 export function TopicDeck({ slug }: { slug: string }) {
-  const topic = topicBySlug(slug);
-  if (!topic) return null;
+  const slides = decks[slug];
+  if (!slides) return null;
   return (
     <div className={`theme-${slug}`}>
-      <Deck slides={topicSlides(topic)} />
+      <Deck slides={slides} />
     </div>
   );
 }

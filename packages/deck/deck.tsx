@@ -30,7 +30,7 @@ const text = {
 type Lang = keyof typeof text;
 type Strings = (typeof text)[Lang];
 
-const slideClass = (s: Slide) => ["slide", s.dark && "dark", s.className].filter(Boolean).join(" ");
+const slideClass = (s: Slide) => (s.dark ? "slide dark" : "slide");
 const pageNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 function SlideView({ slides, index }: { slides: Slide[]; index: number }) {

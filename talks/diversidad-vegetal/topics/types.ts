@@ -11,7 +11,6 @@ export type Table = {
   bands: Band[];
   cols: Group[];
   rows: Row[];
-  notes: string;
   foot?: string;
   // A palette from talks/diversidad-vegetal/theme.css that replaces the topic's palette on this slide.
   tone?: string;

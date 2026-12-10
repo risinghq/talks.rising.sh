@@ -5,43 +5,23 @@ import { Children, cloneElement, Fragment, isValidElement, type ReactElement, ty
 import { Eyebrow, Foot, type Slide } from "./ui";
 
 type Outline = { title: ReactNode; slide: number }[];
-// The deck passes `n` and `outline` to every slide element; an MDX file never sets them.
-type Injected = { n?: string; outline?: Outline };
-type SlideProps = Injected & { notes?: string; children?: ReactNode };
 
-export function Title({
-  title,
-  subtitle,
-  children,
-}: SlideProps & { title: ReactNode; subtitle?: ReactNode }) {
+// The titles of the deck's sections. The deck passes `outline`; an MDX file never sets it.
+export function Agenda({ outline = [] }: { outline?: Outline }) {
   return (
-    <div className="m-title stack">
-      <h1>{title}</h1>
-      {subtitle && <p className="m-lead">{subtitle}</p>}
-      {children && <div className="m-meta">{children}</div>}
+    <div className="m-agenda">
+      <ol>
+        {outline.map((s) => (
+          <li key={s.slide}>
+            <a href={`#${s.slide}`}>{s.title}</a>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
-export function Agenda({ title, outline = [] }: SlideProps & { title: ReactNode }) {
-  return (
-    <>
-      <Eyebrow>Agenda</Eyebrow>
-      <h2 className="m-head">{title}</h2>
-      <div className="m-agenda">
-        <ol>
-          {outline.map((s) => (
-            <li key={s.slide}>
-              <a href={`#${s.slide}`}>{s.title}</a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </>
-  );
-}
-
-export function Section({ children }: SlideProps) {
+export function Section({ children }: { children: ReactNode }) {
   return (
     <div className="m-section stack">
       <div className="m-rule" />
@@ -50,7 +30,7 @@ export function Section({ children }: SlideProps) {
   );
 }
 
-export function Focus({ children }: SlideProps) {
+export function Focus({ children }: { children: ReactNode }) {
   return (
     <div className="m-focus">
       <p>{children}</p>
@@ -58,23 +38,7 @@ export function Focus({ children }: SlideProps) {
   );
 }
 
-export function Content({
-  title,
-  subtitle,
-  children,
-  n,
-}: SlideProps & { title: ReactNode; subtitle?: ReactNode }) {
-  return (
-    <>
-      <Eyebrow>{title}</Eyebrow>
-      {subtitle && <h2 className="m-head">{subtitle}</h2>}
-      <div className="m-body stack">{children}</div>
-      <Foot left={title} right={n} />
-    </>
-  );
-}
-
-export function Picture({ src, alt = "" }: SlideProps & { src: { src: string }; alt?: string }) {
+export function Picture({ src, alt = "" }: { src: { src: string }; alt?: string }) {
   return (
     <div className="m-picture">
       <img src={src.src} alt={alt} />
@@ -115,76 +79,87 @@ export function Figure({ src, alt = "", width }: { src: { src: string }; alt?: s
   );
 }
 
-// `---` in a Markdown deck. It separates slides and never renders.
+// `---` separates slides and never renders.
 function Break() {
   return null;
 }
 
-// Speaker notes in a Markdown deck. The notes overlay and the presenter window
-// show them; the slide does not.
+// Speaker notes. The notes overlay and the presenter window show them; the
+// slide does not.
 export const Notes: (props: { children: ReactNode }) => null = () => null;
+
+// The topic of this slide and of those after it, up to the next <Label> or
+// <Section>. It shows above the slide and in the footer.
+export const Label: (props: { children: ReactNode }) => null = () => null;
+
+type Options = {
+  // The talk's own components.
+  components?: MDXComponents;
+  // Those of them that fill a whole slide when they are all it holds.
+  layouts?: MDXComponents;
+  // Smaller type, for slides that hold more text and code.
+  compact?: boolean;
+};
 
 const childrenOf = (el: ReactElement) => (el.props as { children?: ReactNode }).children;
 
-// A deck written as Markdown, with `---` between slides. A slide that opens
-// with a `#` heading is a cover and its heading names the deck; a slide that
-// holds only <Section> is a dark section title. Every other slide shows the
-// deck's name and its number in the footer. `components` adds the talk's own
-// components to the ones above.
-export function markdownSlides(content: MDXContent, components: MDXComponents = {}): Slide[] {
-  const root = content({
-    components: { hr: Break, Notes, Section, Columns, Col, Callout, ...components },
-  }) as ReactElement<{
-    children?: ReactNode;
-  }>;
+// An MDX file compiles to one fragment of its top-level elements, and its
+// content uses no hooks, so calling it outside render yields those elements.
+function splitSlides(content: MDXContent, components: MDXComponents): ReactElement[][] {
+  const root = content({ components }) as ReactElement<{ children?: ReactNode }>;
   const groups: ReactElement[][] = [[]];
   for (const el of Children.toArray(root.props.children)) {
     if (!isValidElement(el)) continue;
     if (el.type === Break) groups.push([]);
     else groups[groups.length - 1].push(el);
   }
-  const slides = groups.filter((g) => g.length > 0);
-  const cover = slides.find((g) => g[0].type === "h1")?.[0];
-  const title = cover ? childrenOf(cover) : "";
+  return groups.filter((g) => g.length > 0);
+}
 
-  return slides.map((g, k) => {
-    const body = g.filter((el) => el.type !== Notes);
-    const notes = g.filter((el) => el.type === Notes).map(childrenOf);
-    const kind = body[0]?.type === "h1" ? "cover" : body[0]?.type === Section ? "section" : "content";
+// A deck is Markdown with `---` between slides. A slide that opens with a `#`
+// heading is a cover, and the first cover's heading names the deck. A slide
+// that holds one layout is that layout. Every other slide shows its label, or
+// the deck's name, and its number in the footer.
+export function markdownSlides(content: MDXContent, options: Options = {}): Slide[] {
+  const { components, layouts = {}, compact } = options;
+  const builtin = { Section, Focus, Picture, Agenda, Callout, Columns, Col, Figure, Notes, Label };
+  const slides = splitSlides(content, { hr: Break, ...builtin, ...components, ...layouts }).map((g) => ({
+    body: g.filter((el) => el.type !== Notes && el.type !== Label),
+    notes: g.filter((el) => el.type === Notes).map(childrenOf),
+    label: g.find((el) => el.type === Label),
+  }));
+
+  const full = new Set<unknown>([Section, Focus, Picture, ...Object.values(layouts)]);
+  const cover = slides.find((s) => s.body[0]?.type === "h1")?.body[0];
+  const title = cover ? childrenOf(cover) : "";
+  const outline: Outline = slides.flatMap((s, k) =>
+    s.body[0]?.type === Section ? [{ title: childrenOf(s.body[0]), slide: k + 1 }] : [],
+  );
+  const bodyClass = compact ? "m-body m-md m-compact stack" : "m-body m-md stack";
+
+  let current: ReactNode = null;
+  return slides.map(({ body, notes, label }, k) => {
+    const first = body[0]?.type;
+    if (first === Section) current = null;
+    if (label) current = childrenOf(label);
+    const topic = current;
+    const blocks = body.map((el) => (el.type === Agenda ? cloneElement(el, { outline } as object) : el));
     return {
       id: String(k),
-      dark: kind === "section",
+      dark: first === Focus,
       notes: notes.length > 0 ? notes.map((c, i) => <Fragment key={i}>{c}</Fragment>) : "",
       render: (n: string) =>
-        kind === "section" ? (
-          body
-        ) : kind === "cover" ? (
-          <div className="m-title m-cover stack">{body}</div>
+        body.length === 1 && full.has(first) ? (
+          blocks
+        ) : first === "h1" ? (
+          <div className="m-title m-cover stack">{blocks}</div>
         ) : (
           <>
-            <div className="m-body m-md stack">{body}</div>
-            <Foot left={title} right={n} />
+            {topic && <Eyebrow>{topic}</Eyebrow>}
+            <div className={bodyClass}>{blocks}</div>
+            <Foot left={topic ?? title} right={n} />
           </>
         ),
     };
   });
-}
-
-const darkSlides = new Set<unknown>([Focus]);
-
-// An MDX file compiles to one fragment of its top-level elements, and its
-// content uses no hooks, so calling it outside render yields those elements:
-// each one is a slide.
-export function mdxSlides(content: MDXContent): Slide[] {
-  const root = content({}) as ReactElement<{ children?: ReactNode }>;
-  const elements = Children.toArray(root.props.children).filter(isValidElement<SlideProps>);
-  const outline: Outline = elements.flatMap((el, k) =>
-    el.type === Section ? [{ title: el.props.children, slide: k + 1 }] : [],
-  );
-  return elements.map((el, k) => ({
-    id: String(k),
-    dark: darkSlides.has(el.type),
-    notes: el.props.notes ?? "",
-    render: (n: string) => cloneElement(el, { n, outline } satisfies Injected),
-  }));
 }

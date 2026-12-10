@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow, Foot, type Slide } from "@slides/deck";
+import { Eyebrow, Foot } from "@slides/deck";
 import type { CSSProperties } from "react";
 import type { Table, Topic } from "./topics/types";
 
@@ -17,6 +17,7 @@ function Grid({ table }: { table: Table }) {
     <div
       className="cmp"
       data-n={cols.length}
+      data-tone={table.tone}
       style={{
         gridTemplateColumns: `var(--label-w) repeat(${cols.length}, minmax(0, 1fr))`,
         gridTemplateRows: `auto auto repeat(${rows.length}, 1fr)`,
@@ -62,23 +63,21 @@ function Grid({ table }: { table: Table }) {
   );
 }
 
-export function topicSlides(topic: Topic): Slide[] {
-  return topic.tables.map((table) => ({
-    id: table.id,
-    className: `cmp-slide${table.tone ? ` tone-${table.tone}` : ""}`,
-    notes: table.notes,
-    render: () => (
-      <>
-        <div className="cmp-top stack">
-          <Eyebrow>Cuadro comparativo · {topic.name}</Eyebrow>
-          <h2 className="cmp-title">{table.title}</h2>
-        </div>
-        <Grid table={table} />
-        <Foot
-          left={table.foot ?? "Celdas unidas: rasgo compartido"}
-          right={`Diversidad Vegetal · ${topic.clase}`}
-        />
-      </>
-    ),
-  }));
+// A slide that compares one of the topic's tables, by its id.
+export function Compare({ topic, table: id }: { topic: Topic; table: string }) {
+  const table = topic.tables.find((t) => t.id === id);
+  if (!table) throw new Error(`${topic.slug} has no table "${id}"`);
+  return (
+    <>
+      <div className="cmp-top stack">
+        <Eyebrow>Cuadro comparativo · {topic.name}</Eyebrow>
+        <h2 className="cmp-title">{table.title}</h2>
+      </div>
+      <Grid table={table} />
+      <Foot
+        left={table.foot ?? "Celdas unidas: rasgo compartido"}
+        right={`Diversidad Vegetal · ${topic.clase}`}
+      />
+    </>
+  );
 }

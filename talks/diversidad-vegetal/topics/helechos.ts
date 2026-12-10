@@ -98,8 +98,6 @@ export const helechos: Topic = {
           ],
         },
       ],
-      notes:
-        "Las licófitas tienen micrófilos; los helechos, megáfilos (Equisetum los reduce a escamas). La vernación circinada aparece en Marattiidae y Polypodiidae. El prótalo es libre y sin tejido conductor.",
     },
     {
       id: "reproductivos",
@@ -159,8 +157,6 @@ export const helechos: Topic = {
           cells: [["Los anterozoides **nadan** hasta el arquegonio: la fecundación **requiere agua**.", 5]],
         },
       ],
-      notes:
-        "El esporangio separa a Polypodiidae (leptosporangio con anillo) del resto (eusporangio). La heterosporia aparece en Selaginella, Isoetes y Azolla. Todos necesitan agua para la fecundación.",
     },
   ],
 };

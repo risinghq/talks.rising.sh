@@ -160,8 +160,6 @@ export const briofitos: Topic = {
       bands,
       cols: groups(false),
       rows: vegetativos,
-      notes:
-        "Gametofito: talo, eje foliado dorsiventral o caulidio radial. Rasgos clave: oleocuerpos y rizoides unicelulares en hepáticas; costa, rizoides pluricelulares e hidroides en musgos.",
     },
     {
       id: "reproductivos",
@@ -169,8 +167,6 @@ export const briofitos: Topic = {
       bands,
       cols: groups(true),
       rows: reproductivos,
-      notes:
-        "Esporofito: en hepáticas la seta crece después de madurar la cápsula y hay eláteres; en musgos la seta crece antes, la cápsula tiene opérculo y peristoma.",
     },
   ],
 };

@@ -6,22 +6,9 @@ a course on git for researchers. There is one deck per module, in
 
 ## Writing a deck
 
-A deck is Markdown. A line with `---` starts a new slide. The first slide is
-the cover when it opens with a `#` heading. A slide that opens with
-`<Section>` is a dark section divider. Every other slide opens with a `##`
-heading.
-
-The components need no import:
-
-| Component               | Use                                                        |
-| ----------------------- | ---------------------------------------------------------- |
-| `<Notes>`               | Speaker notes. `N` and the presenter window show them.     |
-| `<Section>`             | The title of a section divider.                            |
-| `<Columns>` and `<Col>` | Side-by-side columns. `split="2fr 3fr"` sets their widths. |
-| `<Callout title="...">` | A boxed remark.                                            |
-
-Leave a blank line after an opening tag and before a closing tag, so the
-Markdown inside is parsed.
+Decks use the format
+[Add a talk](../../docs/add-a-talk.md#write-the-slides) describes. This talk
+adds the blocks below.
 
 ## Commands that run at build time
 
