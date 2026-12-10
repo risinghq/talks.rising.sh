@@ -131,13 +131,16 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  padding: 0 18px 12px 0;
+  padding: 0 48px 12px 0;
   border-bottom: 2px solid var(--ink);
 }
 .m-body td {
-  padding: 11px 18px 11px 0;
+  padding: 11px 48px 11px 0;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
+}
+.m-body tr > :last-child {
+  padding-right: 0;
 }
 
 .m-callout {
@@ -150,8 +153,9 @@
   border-radius: 0 10px 10px 0;
   font-size: 25px;
 }
-/* A box needs more room than the gap between two paragraphs. */
-.m-body > .m-callout:not(:first-child) {
+/* A box or a table needs more room than the gap between two paragraphs. */
+.m-body > * + table,
+.m-body > * + .m-callout {
   margin-top: 12px;
 }
 .m-callout > b {
@@ -256,10 +260,6 @@
 .m-md pre {
   font-size: 22px;
 }
-/* A table in the slide column is as wide as its content; one inside Columns fills its column. */
-.m-md > table {
-  align-self: flex-start;
-}
 .m-md table {
   font-size: 26px;
 }
@@ -281,9 +281,6 @@
 }
 .m-compact pre {
   font-size: 19px;
-}
-.m-compact > table {
-  align-self: stretch;
 }
 .m-compact table {
   font-size: 24px;
