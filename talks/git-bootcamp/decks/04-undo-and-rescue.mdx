@@ -161,7 +161,7 @@ printf 'bins = 120\n' >> fit.py
 git stash push -q -m "half done: more bins"
 git status --short
 git stash list
-git cat-file -p stash@{0}
+git cat-file -p stash@{0} | grep -E '^(tree|parent)'
 git stash pop -q
 git status --short
 ```

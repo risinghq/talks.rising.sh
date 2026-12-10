@@ -8,6 +8,11 @@
   --display: "Crafter Sans", ui-sans-serif, system-ui, sans-serif;
   --text: "Crafter Sans Text", ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+  /* Slide spacing. A heading must sit further from its body than body blocks
+     sit from each other, and a label closer to its heading than either. */
+  --gap-label: 18px;
+  --gap-block: 26px;
+  --gap-heading: 48px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--text); color: var(--ink); -webkit-font-smoothing: antialiased; }
