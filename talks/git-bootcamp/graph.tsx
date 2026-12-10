@@ -9,57 +9,13 @@
 
 import { type Carry, useCarry } from "@slides/deck";
 import { useRef } from "react";
+import { type Commit, place } from "./lanes";
 
-type Commit = { id: string; parents: string[]; refs: string[] };
-
-function parse(log: string): Commit[] {
-  return log
-    .trim()
-    .split("\n")
-    .filter((line) => line.trim())
-    .map((line) => {
-      const [ids, refs = ""] = line.split("|");
-      const [id, ...parents] = ids.trim().split(/\s+/);
-      const names = refs
-        .split(",")
-        .map((r) => r.trim().replace("->", "→"))
-        .filter(Boolean);
-      return { id, parents, refs: names };
-    });
-}
-
-// Each commit takes the lane a child reserved for it, or the first free lane.
-// A commit reserves its own lane for its first parent and a free lane for each
-// other parent, as `git log --graph` does. A parent two children reserve
-// keeps the lower lane. Lane 0 starts reserved for HEAD, so
-// the checked-out branch is the straight line whatever order the log has.
-function lanes(commits: Commit[]): Map<string, number> {
-  const lane = new Map<string, number>();
-  const head = commits.find((c) => c.refs.some((r) => r === "HEAD" || r.startsWith("HEAD →")));
-  const waiting: (string | undefined)[] = head ? [head.id] : [];
-  const free = () => {
-    const k = waiting.indexOf(undefined);
-    return k === -1 ? waiting.length : k;
-  };
-  for (const c of commits) {
-    let k = waiting.indexOf(c.id);
-    if (k === -1) k = free();
-    for (let j = 0; j < waiting.length; j++) if (waiting[j] === c.id) waiting[j] = undefined;
-    lane.set(c.id, k);
-    c.parents.forEach((p, n) => {
-      const j = waiting.indexOf(p);
-      if (n === 0 && (j === -1 || j > k)) {
-        if (j !== -1) waiting[j] = undefined;
-        waiting[k] = p;
-      } else if (j === -1) waiting[free()] = p;
-    });
-  }
-  return lane;
-}
-
-// Sizes in stage pixels. The id sits under its node. Refs of lane 0 stack
-// above the node and refs of the other lanes stack under the id, so a label
-// never lands on the lane above.
+// Sizes in drawing units, which SCALE turns into stage pixels: one size on
+// every slide, so a graph never shrinks to make room for text. The id sits
+// under its node. Refs of lane 0 stack above the node and refs of the other
+// lanes stack under the id, so a label never lands on the lane above.
+const SCALE = 0.85;
 const COL = 190;
 const R = 22;
 const ID = R + 32;
@@ -72,35 +28,14 @@ type Label = Point & { text: string };
 // What one graph draws: commits by hash, refs by name, and child-parent edges.
 type Scene = { dots: Record<string, Dot>; labels: Record<string, Label>; links: [string, string][] };
 
-// A commit's column is its distance from the first commit. A commit's parents
-// never change, so a later slide never moves it sideways, and two commits made
-// from one base share a column.
-function columns(commits: Commit[]): Map<string, number> {
-  const column = new Map<string, number>();
-  for (const c of commits.toReversed())
-    column.set(c.id, Math.max(0, ...c.parents.map((p) => (column.get(p) ?? -1) + 1)));
-  return column;
-}
-
 function layout(log: string) {
-  const commits = parse(log);
-  const lane = lanes(commits);
-  const column = columns(commits);
-  // Two commits of one lane and column would cover each other.
-  const taken = new Set<string>();
-  for (const c of commits.toReversed()) {
-    let k = lane.get(c.id) ?? 0;
-    while (taken.has(`${k},${column.get(c.id)}`)) k++;
-    lane.set(c.id, k);
-    taken.add(`${k},${column.get(c.id)}`);
-  }
-
+  const { commits, lane, column } = place(log);
   const laneOf = (c: Commit) => lane.get(c.id) ?? 0;
   const refsIn = (inLane0: boolean) =>
     Math.max(0, ...commits.filter((c) => (laneOf(c) === 0) === inLane0).map((c) => c.refs.length));
   const below = refsIn(false);
-  const row = ID + 28 + below * LABEL + R + 24;
-  const top = R + 24 + refsIn(true) * LABEL;
+  const row = ID + below * LABEL + R + 16;
+  const top = R + 8 + refsIn(true) * LABEL;
   const lastLane = Math.max(0, ...lane.values());
 
   const scene: Scene = { dots: {}, labels: {}, links: [] };
@@ -120,7 +55,7 @@ function layout(log: string) {
   return {
     scene,
     width: PAD * 2 + Math.max(0, ...column.values()) * COL,
-    height: top + lastLane * row + ID + 12 + (lastLane > 0 ? below * LABEL : 0),
+    height: top + lastLane * row + ID + 8 + (lastLane > 0 ? below * LABEL : 0),
   };
 }
 
@@ -185,9 +120,10 @@ export function Graph({ log }: { log: string }) {
     <svg
       ref={ref}
       className="graph"
+      data-focus
       data-scene={JSON.stringify(scene)}
-      width={width}
-      height={height}
+      width={width * SCALE}
+      height={height * SCALE}
       preserveAspectRatio="xMinYMid meet"
       viewBox={`0 0 ${width} ${height}`}
       role="img"

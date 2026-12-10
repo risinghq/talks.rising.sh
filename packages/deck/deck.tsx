@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { type MouseEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useFocus } from "./focus";
 import { EASE } from "./motion";
 import { useNav } from "./nav";
 import { Stage } from "./stage";
@@ -12,7 +13,7 @@ const text = {
   es: {
     notes: "Notas",
     next: "sigue",
-    keys: "N notas · P presentador · F pantalla completa",
+    keys: "N notas · P presentador · F pantalla completa · Z ampliar diagrama",
     end: "Fin de la presentación",
     none: "Esta diapositiva no tiene notas.",
     restart: "Reiniciar el cronómetro",
@@ -20,7 +21,7 @@ const text = {
   en: {
     notes: "Notes",
     next: "next",
-    keys: "N notes · P presenter · F full screen",
+    keys: "N notes · P presenter · F full screen · Z zoom diagram",
     end: "End of the deck",
     none: "This slide has no notes.",
     restart: "Restart the timer",
@@ -33,15 +34,24 @@ type Strings = (typeof text)[Lang];
 const slideClass = (s: Slide) => (s.dark ? "slide dark" : "slide");
 const pageNumber = (index: number) => String(index + 1).padStart(2, "0");
 
-function SlideView({ slides, index }: { slides: Slide[]; index: number }) {
+type SlideViewProps = { slides: Slide[]; index: number; focus?: boolean };
+
+function SlideView({ slides, index, focus = false }: SlideViewProps) {
   const s = slides[index];
+  const ref = useRef<HTMLElement>(null);
+  useFocus(ref, focus);
   return (
-    <section className={slideClass(s)}>
+    <section ref={ref} className={focus ? `${slideClass(s)} focused` : slideClass(s)}>
       <div className="grain" />
       {s.render(pageNumber(index))}
     </section>
   );
 }
+
+// Whether a click is for the slide's diagram: it opens the focus, and while the
+// focus is on, any click ends it.
+const forDiagram = (e: MouseEvent, focus: boolean) =>
+  focus || (e.target as Element).closest("[data-focus]") !== null;
 
 // The page URL does not change while a deck is open.
 const noChanges = () => () => {};
@@ -53,7 +63,7 @@ function openPresenter() {
 // The view the room sees. Printing lays out every slide as one page; see the
 // print rules in styles.css.
 function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
-  const { index, dir, from, go } = useNav(slides.length);
+  const { index, dir, from, focus, go, toggleFocus } = useNav(slides.length);
   const [notes, setNotes] = useState(false);
   const kind = dir ? transition(slides[from], slides[index]) : "section";
   const move = { dir, kind };
@@ -80,7 +90,8 @@ function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
         className="viewport"
         onClick={(e) => {
           if ((e.target as Element).closest("a, button")) return;
-          go(e.clientX > innerWidth / 2 ? index + 1 : index - 1);
+          if (forDiagram(e, focus)) toggleFocus();
+          else go(e.clientX > innerWidth / 2 ? index + 1 : index - 1);
         }}
       >
         <Stage className="screen">
@@ -117,7 +128,7 @@ function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
               animate="center"
               exit="exit"
             >
-              <SlideView slides={slides} index={index} />
+              <SlideView slides={slides} index={index} focus={focus} />
             </motion.div>
           </AnimatePresence>
           <motion.div
@@ -182,7 +193,7 @@ const clock = (ms: number) => {
 // The speaker's window: this slide, the next one, the notes and a timer. It
 // follows the audience window over the channel in nav.ts.
 function Presenter({ slides, t }: { slides: Slide[]; t: Strings }) {
-  const { index } = useNav(slides.length);
+  const { index, focus, toggleFocus } = useNav(slides.length);
   const [start, setStart] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
 
@@ -203,8 +214,8 @@ function Presenter({ slides, t }: { slides: Slide[]; t: Strings }) {
         </button>
         <span>{new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
       </header>
-      <Stage className="current">
-        <SlideView key={index} slides={slides} index={index} />
+      <Stage className="current" onClick={(e) => forDiagram(e, focus) && toggleFocus()}>
+        <SlideView key={index} slides={slides} index={index} focus={focus} />
       </Stage>
       <div className="side">
         <Stage className="next">

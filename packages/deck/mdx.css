@@ -106,8 +106,13 @@
   border-radius: 6px;
   padding: 0.05em 0.3em;
 }
+/* A code box is as wide as its content, from a minimum that keeps short ones
+   from looking like labels. */
 .m-body pre {
   flex-shrink: 0;
+  align-self: flex-start;
+  min-width: min(900px, 100%);
+  max-width: 100%;
   font: 400 19px/1.5 var(--mono);
   padding: 16px 22px;
   border-radius: 10px;

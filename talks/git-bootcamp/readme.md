@@ -36,6 +36,25 @@ The session has a fixed author, date, timezone and locale, so a build gives
 the same hashes every time. The default branch is `main`.
 [`run.ts`](run.ts) implements these blocks.
 
+### The lines a slide is about
+
+Commands are dark and output is grey. Two options on the info string point at
+the output that the slide's title is about. Each takes a regular expression
+that is tested against one line at a time:
+
+````md
+```sh run mark="^parent " omit="^(author|committer) "
+git cat-file -p HEAD
+```
+````
+
+- `mark` highlights the matching lines. A line that names a commit takes the
+  color of that commit's branch in the graph.
+- `omit` replaces the matching output lines with `…`. Use it to make room, not
+  to hide output the slide needs.
+
+An expression that matches nothing fails the build.
+
 ### Commit graphs
 
 An empty `sh graph` block draws the commit graph of the session's current
@@ -49,6 +68,10 @@ repository at that point of the deck:
 
 The graph runs left to right, oldest first, and the branch that `HEAD` points
 to runs straight along the top.
+
+A graph written right after a `sh run` block draws the state those commands
+left, and the slide shows it above them. A click on a graph, or `Z`, makes it
+fill the slide; another click or any move brings the slide back.
 
 ### Object bytes
 

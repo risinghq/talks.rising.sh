@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Code, Root, RootContent } from "mdast";
 import { visit } from "unist-util-visit";
+import { place } from "./lanes.ts";
 
 // Fixed identity, dates and settings make the hashes the same on every
 // machine that has the same git version.
@@ -79,7 +80,11 @@ function parseSteps(body: string): Step[] {
   return steps;
 }
 
-function runSteps(s: Session, steps: Step[], where: string): string {
+// One line of a terminal block: a command, its output, a comment, or the
+// place of omitted output. `lane` is set on a marked line.
+export type Line = { text: string; kind: "cmd" | "out" | "note" | "gap"; lane?: number };
+
+function runSteps(s: Session, steps: Step[], where: string): Line[] {
   const state = join(s.home, ".state", "cwd");
   const script = steps
     .filter((st) => !st.text.startsWith("#"))
@@ -99,11 +104,11 @@ function runSteps(s: Session, steps: Step[], where: string): string {
       return { output: m[1], status: Number(m[2]) };
     });
 
-  const lines: string[] = [];
+  const lines: Line[] = [];
   let k = 0;
   for (const st of steps) {
     if (st.text.startsWith("#")) {
-      lines.push(st.text);
+      lines.push({ text: st.text, kind: "note" });
       continue;
     }
     const { output, status } = results[k++];
@@ -111,22 +116,53 @@ function runSteps(s: Session, steps: Step[], where: string): string {
       const want = st.fails ? "fail" : "succeed";
       throw new Error(`${where}: expected "${st.text}" to ${want}, it exited ${status}:\n${output}`);
     }
-    // Bash's PS2 prompt marks a continued line, and the console grammar
-    // highlights a line as a command only after a prompt.
-    lines.push(
-      `$ ${st.text
-        .split("\n")
-        .map((l) => l.trim())
-        .join("\n> ")}`,
-    );
+    // Bash's PS2 prompt marks a continued line.
+    st.text.split("\n").forEach((l, n) => {
+      lines.push({ text: `${n === 0 ? "$" : ">"} ${l.trim()}`, kind: "cmd" });
+    });
     const shown = output.replaceAll(s.home, "~").replace(/\n$/, "");
-    if (shown) lines.push(shown);
+    if (shown) for (const text of shown.split("\n")) lines.push({ text, kind: "out" });
   }
-  return lines.join("\n");
+  return lines;
 }
 
 const graphLog = (s: Session) =>
   bash(s, "git log --all --topo-order --format='%h %p|%D'").toString("utf8").trim();
+
+// `omit` drops output lines, leaving one gap line for each run of them. `mark`
+// picks the lines the slide is about; one that names a commit takes the color
+// of that commit's lane in the graph, and any other takes lane 0.
+function select(s: Session, lines: Line[], { omit, mark }: Options, where: string): Line[] {
+  const kept: Line[] = [];
+  for (const line of lines) {
+    if (!(line.kind === "out" && omit?.test(line.text))) kept.push(line);
+    else if (kept.at(-1)?.kind !== "gap") kept.push({ text: "…", kind: "gap" });
+  }
+  if (omit && !kept.some((l) => l.kind === "gap"))
+    throw new Error(`${where}: omit=${omit.source} matches no output`);
+  if (!mark) return kept;
+  const marked = kept.filter((l) => l.kind !== "gap" && mark.test(l.text));
+  if (marked.length === 0) throw new Error(`${where}: mark=${mark.source} matches no line`);
+  const { lane } = place(graphLog(s));
+  for (const line of marked) {
+    const hashes = line.text.match(/\b[0-9a-f]{7,40}\b/g) ?? [];
+    const named = [...lane.keys()].find((id) => hashes.some((h) => h.startsWith(id)));
+    line.lane = named === undefined ? 0 : lane.get(named);
+  }
+  return kept;
+}
+
+type Options = { omit?: RegExp; mark?: RegExp };
+
+// The info string after `sh`: the kind of block, then for `run` any
+// `mark="…"` and `omit="…"` regular expressions.
+function parseMeta(meta: string) {
+  const [kind] = meta.split(/\s+/, 1);
+  const options: Options = {};
+  for (const [, key, source] of meta.matchAll(/(mark|omit)="([^"]*)"/g))
+    options[key as keyof Options] = new RegExp(source);
+  return { kind, options };
+}
 
 // The bytes git hashes for an object: "<type> <size>\0" and the content.
 function objectHex(s: Session, rev: string): string {
@@ -144,22 +180,30 @@ const jsx = (name: string, attrs: Record<string, string>): RootContent =>
   }) as unknown as RootContent;
 
 export default function remarkRun() {
-  return (tree: Root, file: { path?: string }) => {
+  return (tree: Root, file: { path?: string; value?: unknown }) => {
+    const source = String(file.value);
     let session: Session | undefined;
     try {
       visit(tree, "code", (node: Code, index, parent) => {
-        const kind = node.lang === "sh" ? node.meta?.trim() : undefined;
-        if (!parent || index === undefined || !kind || !["run", "graph", "bytes"].includes(kind)) return;
+        if (node.lang !== "sh" || !node.meta || !parent || index === undefined) return;
+        // `node.meta` has lost its backslashes to Markdown escaping, and the
+        // regular expressions need them, so read the fence line as written.
+        const fence = source.slice(node.position?.start.offset).split("\n", 1)[0];
+        const { kind, options } = parseMeta(fence.replace(/^\W*sh\s+/, ""));
+        if (!["run", "graph", "bytes"].includes(kind)) return;
         session ??= openSession();
         const where = `${file.path}:${node.position?.start.line}`;
         if (kind === "run") {
-          parent.children[index] = {
-            type: "code",
-            lang: "console",
-            value: runSteps(session, parseSteps(node.value), where),
-          };
+          const lines = select(session, runSteps(session, parseSteps(node.value), where), options, where);
+          parent.children[index] = jsx("Terminal", { lines: JSON.stringify(lines) });
         } else if (kind === "graph") {
-          parent.children[index] = jsx("Graph", { log: graphLog(session) });
+          const graph = jsx("Graph", { log: graphLog(session) });
+          // A graph that follows its commands is shown above them: the picture
+          // first, in the same place on every slide, then how it was made.
+          const before = parent.children[index - 1];
+          if (before?.type === "mdxJsxFlowElement" && before.name === "Terminal")
+            parent.children.splice(index - 1, 2, graph, before);
+          else parent.children[index] = graph;
         } else {
           const rev = node.value.trim();
           parent.children[index] = jsx("Bytes", { hex: objectHex(session, rev), label: rev });

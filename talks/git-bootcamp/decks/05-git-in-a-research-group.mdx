@@ -30,7 +30,7 @@ it in a new commit does not help. The old commits still point to it.
 
 ## A repository with a heavy file
 
-```sh run
+```sh run mark="^size: "
 git init -q spectra
 cd spectra
 printf 'import numpy\n' > fit.py
@@ -49,7 +49,7 @@ git count-objects -v | head -2
 
 ## Find what weighs the most
 
-```sh run
+```sh run mark="^blob .*raw\.dat$"
 git rev-list --objects --all \
   | git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' \
   | sort -k2 -n | tail -3
@@ -107,7 +107,7 @@ Move code that more than one notebook uses into a Python module.
 
 ## Tag the version of a paper
 
-```sh run
+```sh run mark="^(object|tag) "
 git tag -a paper-prd-2026 -m "Version used in the paper submitted to PRD"
 git cat-file -p paper-prd-2026
 ```
@@ -119,7 +119,7 @@ An annotated tag is an object with an author, a date and a message.
 
 ## Write the version into every result
 
-```sh run
+```sh run mark="^paper-prd-2026"
 git describe --tags --dirty --always
 printf 'bins = 80\n' >> fit.py
 git describe --tags --dirty --always
