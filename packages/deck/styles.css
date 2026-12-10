@@ -28,6 +28,48 @@
   --gap-label: 18px;
   --gap-block: 26px;
   --gap-heading: 48px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A slide's blocks fade up in reading order. A `.stack` holds several blocks,
+   which reveal one by one instead of the stack as a whole. `--i` is a block's
+   turn. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(8px);
+  }
+}
+.slide > :not(.grain, .stack),
+.slide .stack > * {
+  animation: reveal 0.7s var(--ease) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 70ms);
+}
+.slide > :nth-child(-n + 2),
+.stack > :first-child {
+  --i: 0;
+}
+.slide > :nth-child(3),
+.stack > :nth-child(2) {
+  --i: 1;
+}
+.slide > :nth-child(4),
+.stack > :nth-child(3) {
+  --i: 2;
+}
+.stack > :nth-child(4) {
+  --i: 3;
+}
+.stack > :nth-child(5) {
+  --i: 4;
+}
+.stack > :nth-child(6) {
+  --i: 5;
+}
+.stack > :nth-child(n + 7),
+.slide > .foot {
+  --i: 6;
 }
 * {
   box-sizing: border-box;

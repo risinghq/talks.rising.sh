@@ -260,8 +260,8 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
-/* The block that holds the heading adds what the gap lacks. */
-.m-md > :has(> h2) {
+/* A heading adds what the gap lacks. */
+.m-md > h2 {
   margin-bottom: calc(var(--gap-heading) - var(--gap-block));
 }
 .m-md h3 {
@@ -270,6 +270,10 @@
 }
 .m-md pre {
   font-size: 22px;
+}
+/* A table in the slide column is as wide as its content; one inside Columns fills its column. */
+.m-md > table {
+  align-self: flex-start;
 }
 .m-md table {
   font-size: 26px;

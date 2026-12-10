@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { R } from "./motion";
 
 export type Slide = {
   id: string;
@@ -14,18 +13,18 @@ export type Slide = {
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <R className="eyebrow">
+    <div className="eyebrow">
       <i />
       {children}
-    </R>
+    </div>
   );
 }
 
 export function Foot({ left, right }: { left: ReactNode; right?: ReactNode }) {
   return (
-    <R className="foot" i={6}>
+    <div className="foot">
       <span>{left}</span>
       <span>{right}</span>
-    </R>
+    </div>
   );
 }
