@@ -118,8 +118,8 @@ function splitSlides(content: MDXContent, components: MDXComponents): ReactEleme
 
 // A deck is Markdown with `---` between slides. A slide that opens with a `#`
 // heading is a cover, and the first cover's heading names the deck. A slide
-// that holds one layout is that layout. Every other slide shows its label, or
-// the deck's name, and its number in the footer.
+// that holds one layout is that layout. Every other slide shows its label above
+// and the deck's name and its number in the footer.
 export function markdownSlides(content: MDXContent, options: Options = {}): Slide[] {
   const { components, layouts = {}, compact } = options;
   const builtin = { Section, Focus, Picture, Agenda, Callout, Columns, Col, Figure, Notes, Label };
@@ -157,7 +157,7 @@ export function markdownSlides(content: MDXContent, options: Options = {}): Slid
           <>
             {topic && <Eyebrow>{topic}</Eyebrow>}
             <div className={bodyClass}>{blocks}</div>
-            <Foot left={topic ?? title} right={n} />
+            <Foot left={title} right={n} />
           </>
         ),
     };

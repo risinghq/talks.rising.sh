@@ -143,12 +143,16 @@
 .m-callout {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px 24px;
+  gap: 14px;
+  padding: 20px 24px;
   border-left: 6px solid var(--accent);
   background: var(--surface);
   border-radius: 0 10px 10px 0;
   font-size: 25px;
+}
+/* A box needs more room than the gap between two paragraphs. */
+.m-body > .m-callout:not(:first-child) {
+  margin-top: 16px;
 }
 .m-callout > b {
   font: 500 18px/1 var(--text);
