@@ -34,7 +34,7 @@
   --backdrop: #dde6e0;
   --line: #c8d4cc;
 }
-.tone-liquen {
+.slide:has([data-tone="liquen"]) {
   --band0: #3e4f4c;
   --band1: #6a7d4a;
   --head: #dfe3cf;
@@ -47,12 +47,12 @@
   --line: #d0d3c4;
 }
 
-.cmp-slide {
+.slide:has(.cmp) {
   padding: 40px 56px 30px;
   gap: 18px;
 }
 /* The table reveals its headings and then its rows, not itself as a whole. */
-.cmp-slide > .cmp {
+.slide > .cmp {
   animation: none;
 }
 .cmp-band,

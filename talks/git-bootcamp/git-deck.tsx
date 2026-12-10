@@ -25,5 +25,5 @@ const content = {
 export function GitDeck({ slug }: { slug: string }) {
   const mdx = content[slug as keyof typeof content];
   if (!mdx) return null;
-  return <Deck slides={markdownSlides(mdx, { Graph, Bytes })} theme="arcilla" lang="en" />;
+  return <Deck slides={markdownSlides(mdx, { components: { Graph, Bytes } })} theme="arcilla" lang="en" />;
 }

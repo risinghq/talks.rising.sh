@@ -14,18 +14,6 @@
   justify-content: center;
   gap: var(--gap-heading);
 }
-.m-lead {
-  margin: 0;
-  font: 400 34px/1.35 var(--text);
-  color: var(--muted);
-  max-width: 1180px;
-  text-wrap: balance;
-}
-.m-meta {
-  font-size: 24px;
-  color: var(--muted);
-}
-
 .m-section {
   flex: 1;
   display: flex;
@@ -68,13 +56,6 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-}
-
-.m-head {
-  font-size: 58px;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin-top: var(--gap-label);
 }
 
 .m-body {
@@ -211,7 +192,8 @@
 }
 
 .m-agenda ol {
-  margin: var(--gap-heading) 0 0;
+  display: block;
+  margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: item;
@@ -242,7 +224,6 @@
   color: var(--accent);
 }
 
-/* Slides written as Markdown between `---` lines (markdownSlides). */
 .m-cover p {
   margin: 0;
   font: 400 36px/1.35 var(--text);
@@ -281,4 +262,29 @@
 .m-md em {
   font-style: normal;
   color: var(--accent);
+}
+.eyebrow + .m-body.m-md {
+  margin-top: var(--gap-label);
+}
+
+/* The `compact` deck option: smaller type for text and code heavy slides. */
+.m-body.m-md.m-compact {
+  --gap-block: 20px;
+  font-size: 27px;
+}
+.m-compact h2 {
+  font-size: 58px;
+}
+.m-compact pre {
+  font-size: 19px;
+}
+.m-compact > table {
+  align-self: stretch;
+}
+.m-compact table {
+  font-size: 24px;
+}
+.m-compact em {
+  font-style: italic;
+  color: inherit;
 }

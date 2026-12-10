@@ -2,8 +2,12 @@
 
 Comparison tables for the UNMSM course, one deck per topic.
 
-Each topic is a data file in [`topics/`](topics), listed in
-[`topics/index.ts`](topics/index.ts). A row holds one cell per column, written
-as `[text, span]`. A span wider than 1 merges columns that share the trait, and
-`**word**` marks a key term. A table with a `tone` takes that palette from
-[`theme.css`](theme.css). [`table.tsx`](table.tsx) turns a topic into slides.
+Each topic has two files in [`topics/`](topics). The `.ts` file holds the
+tables and is listed in [`topics/index.ts`](topics/index.ts). The `.mdx` file
+is its deck, in the format
+[Add a talk](../../docs/add-a-talk.md#write-the-slides) describes: each slide is
+a `<Compare>` of one table, by its `id`, and its notes.
+
+A row holds one cell per column, written as `[text, span]`. A span wider than 1
+merges columns that share the trait, and `**word**` marks a key term. A table
+with a `tone` takes that palette from [`theme.css`](theme.css).

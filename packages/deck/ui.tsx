@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 export type Slide = {
   id: string;
   dark?: boolean;
-  className?: string;
   notes: ReactNode;
   speaker?: string;
   render: (n: string) => ReactNode;

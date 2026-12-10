@@ -1,10 +1,10 @@
 "use client";
 
 import { Deck } from "@slides/deck";
-import { mdxSlides } from "@slides/deck/mdx";
+import { markdownSlides } from "@slides/deck/mdx";
 import Talk from "./slides.mdx";
 
-const slides = mdxSlides(Talk);
+const slides = markdownSlides(Talk, { compact: true });
 
 export function TalkDeck() {
   return <Deck slides={slides} theme="indigo" />;

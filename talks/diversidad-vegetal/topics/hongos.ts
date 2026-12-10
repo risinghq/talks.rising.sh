@@ -93,8 +93,6 @@ export const hongos: Topic = {
           ],
         },
       ],
-      notes:
-        "Todos son heterótrofos por absorción con pared de quitina. Las hifas cenocíticas separan a Rhizopus; las fíbulas y el dolíporo, a los basidiomicetos. Saccharomyces es unicelular.",
     },
     {
       id: "reproductivos",
@@ -153,8 +151,6 @@ export const hongos: Topic = {
           ],
         },
       ],
-      notes:
-        "Espora sexual: cigospora en Mucoromycota, ascosporas endógenas en el asca en Ascomycota, basidiosporas exógenas en el basidio en Basidiomycota. La fase dicariótica es larga solo en Basidiomycota.",
     },
     {
       id: "liquenes",
@@ -243,8 +239,6 @@ export const hongos: Topic = {
           ],
         },
       ],
-      notes:
-        "El liquen es una simbiosis entre un micobionte y un fotobionte. El biotipo (gelatinoso, crustáceo, folioso, fruticuloso) depende del talo. Soredios e isidios llevan a los dos simbiontes juntos.",
       foot: "Solo el micobionte se reproduce sexualmente",
     },
   ],
