@@ -25,7 +25,7 @@ function Branch({ node, depth }: { node: Node; depth: number }) {
     <div className="syn-node">
       <Box node={node} depth={depth} />
       {node.kids && (
-        <div className="syn-kids">
+        <div className="syn-kids" {...(depth === 0 && { "data-focus": "", "data-focus-margin": 24 })}>
           {node.kids.map((kid) => (
             <div key={kid.name} className="syn-kid">
               <Branch node={kid} depth={depth + 1} />
