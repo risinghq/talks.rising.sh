@@ -47,7 +47,7 @@ export function Synoptic({ topic, tree: id }: { topic: Topic; tree: string }) {
         <Eyebrow>Cuadro sinóptico · {topic.name}</Eyebrow>
         <h2 className="cmp-title">{tree.title}</h2>
       </div>
-      <div className="syn">
+      <div className="syn" data-focus>
         <Branch node={tree.root} depth={0} />
       </div>
       <Foot

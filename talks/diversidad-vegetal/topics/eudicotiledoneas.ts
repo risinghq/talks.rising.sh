@@ -119,31 +119,19 @@ const brassicaceaeData: Family = {
 
 const leaf = (name: string, note: string): Node => ({ name, note });
 
-const detail = (f: Family): Node => ({
-  name: f.name,
-  img: f.img,
-  kids: [
-    leaf("Hábito y hojas", f.habito),
-    leaf("Flor", f.flor),
-    leaf("Androceo", f.androceo),
-    leaf("Gineceo", f.gineceo),
-    leaf("Fruto", f.fruto),
-    leaf("Valor económico", f.uso),
-  ],
-});
+const characters = (f: Family, full: boolean): Node[] => [
+  leaf("Hábito y hojas", f.habito),
+  leaf("Flor", f.flor),
+  leaf("Androceo", f.androceo),
+  ...(full ? [leaf("Gineceo", f.gineceo), leaf("Fruto", f.fruto)] : []),
+  leaf("Valor económico", f.uso),
+];
+
+const detail = (f: Family): Node => ({ name: f.name, img: f.img, kids: characters(f, true) });
 
 const fabaceae = [caesalpinaceaeData, papilionaceaeData, mimosaceaeData];
 
-const subfamily = (f: Family): Node => ({
-  name: f.name,
-  img: f.img,
-  kids: [
-    leaf("Hábito y hojas", f.habito),
-    leaf("Flor", f.flor),
-    leaf("Androceo", f.androceo),
-    leaf("Valor económico", f.uso),
-  ],
-});
+const subfamily = (f: Family): Node => ({ name: f.name, img: f.img, kids: characters(f, false) });
 
 const root = (kids: Node[]): Node => ({ name: "Eudicotiledóneas", kids });
 

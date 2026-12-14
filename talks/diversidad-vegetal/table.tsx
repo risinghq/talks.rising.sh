@@ -16,6 +16,7 @@ function Grid({ table }: { table: Table }) {
   return (
     <div
       className="cmp"
+      data-focus
       data-n={cols.length}
       data-tone={table.tone}
       style={{
