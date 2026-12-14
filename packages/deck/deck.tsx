@@ -60,6 +60,11 @@ function openPresenter() {
   open(`${location.pathname}?presenter${location.hash}`, "presenter", "popup,width=1400,height=860");
 }
 
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+
 // The view the room sees. Printing lays out every slide as one page; see the
 // print rules in styles.css.
 function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
@@ -74,7 +79,7 @@ function Audience({ slides, t }: { slides: Slide[]; t: Strings }) {
       const key = e.key.toLowerCase();
       if (key === "n") setNotes((v) => !v);
       else if (key === "p") openPresenter();
-      else if (key === "f") document.documentElement.requestFullscreen?.();
+      else if (key === "f") toggleFullscreen();
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
