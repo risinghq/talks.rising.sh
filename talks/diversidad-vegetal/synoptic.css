@@ -101,6 +101,13 @@
 .syn-box.leaf {
   flex: 1;
 }
+/* One width per level, so the leaf columns of every branch start at one edge. */
+.syn-box.d1:not(.leaf) {
+  width: 230px;
+}
+.syn-box.d2:not(.leaf) {
+  width: 200px;
+}
 .syn-box img {
   width: 44px;
   height: 44px;
@@ -123,7 +130,7 @@
   font-size: 22px;
 }
 .syn-box small {
-  font: 400 15px/1.25 var(--text);
+  font: 400 17px/1.25 var(--text);
   text-wrap: pretty;
 }
 .syn-box strong {
@@ -138,8 +145,8 @@
 }
 .syn-box.leaf b {
   flex: none;
-  width: 150px;
-  font-size: 14px;
+  width: 160px;
+  font-size: 15px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--head-ink);

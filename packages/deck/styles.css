@@ -102,7 +102,7 @@
     opacity 0.35s var(--ease),
     transform 0.5s var(--ease);
 }
-.slide.focused > :not(.grain, :has([data-focus])),
+.slide.focused > :not(.grain, [data-focus], :has([data-focus])),
 .slide.focused .stack > :not([data-focus], :has([data-focus])) {
   opacity: 0;
 }
