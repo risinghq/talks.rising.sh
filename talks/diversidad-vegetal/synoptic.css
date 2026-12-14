@@ -75,6 +75,19 @@
   display: none;
 }
 
+/* Zoom (Z) enlarges the branches, so the root box steps aside. The deck
+   animates only a slide's direct children; these sit deeper. */
+.syn-kids,
+.syn-box.d0,
+.syn > .syn-node > .syn-kids::before {
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.5s var(--ease);
+}
+.slide.focused .syn-box.d0,
+.slide.focused .syn > .syn-node > .syn-kids::before {
+  opacity: 0;
+}
 .syn-box {
   display: flex;
   align-items: center;
