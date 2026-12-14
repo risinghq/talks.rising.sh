@@ -1,0 +1,147 @@
+/* A synoptic chart: each node sits left of its children, joined by a bracket.
+   Its slide reuses the comparison table's title block, in theme.css. */
+.slide:has(.syn) {
+  padding: 40px 56px 30px;
+  gap: 18px;
+}
+.syn {
+  --gap: 28px;
+  flex: 1;
+  display: flex;
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+}
+.syn > .syn-node {
+  flex: 1;
+  min-width: 0;
+}
+.syn-node {
+  display: flex;
+  align-items: center;
+}
+.syn-kids {
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  margin-left: var(--gap);
+  position: relative;
+}
+.syn-kids::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--gap) * -1);
+  top: 50%;
+  width: var(--gap);
+  border-top: 2px solid var(--accent);
+}
+.syn-kid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 3px 0 3px var(--gap);
+  min-height: 0;
+}
+.syn-kid > .syn-node {
+  flex: 1;
+  min-width: 0;
+}
+.syn-kid::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--gap);
+  border-top: 2px solid var(--accent);
+}
+.syn-kid::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--accent);
+}
+.syn-kid:first-child::after {
+  top: 50%;
+}
+.syn-kid:last-child::after {
+  bottom: 50%;
+}
+.syn-kid:only-child::after {
+  display: none;
+}
+
+.syn-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  min-width: 0;
+  flex: none;
+  box-shadow: 0 0 0 1px var(--line);
+  background: #fff;
+  color: #3a3d35;
+  animation: rise 0.5s var(--ease) backwards;
+}
+.syn-box.d0 {
+  background: var(--band0);
+  color: #f5f2e8;
+  white-space: nowrap;
+}
+.syn-box.d1 {
+  background: var(--head);
+  color: var(--head-ink);
+  box-shadow: none;
+}
+.syn-box.leaf {
+  flex: 1;
+}
+.syn-box img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  box-shadow: 0 0 0 2px #fff;
+}
+.syn-box span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.syn-box b {
+  font: 500 17px/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.syn-box.d0 b {
+  font-size: 22px;
+}
+.syn-box small {
+  font: 400 15px/1.25 var(--text);
+  text-wrap: pretty;
+}
+.syn-box strong {
+  font-weight: 500;
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, var(--mark) 62%);
+}
+.syn-box.leaf span {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+.syn-box.leaf b {
+  flex: none;
+  width: 150px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--head-ink);
+}

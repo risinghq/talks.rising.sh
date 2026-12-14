@@ -11,3 +11,7 @@ a `<Compare>` of one table, by its `id`, and its notes.
 A row holds one cell per column, written as `[text, span]`. A span wider than 1
 merges columns that share the trait, and `**word**` marks a key term. A table
 with a `tone` takes that palette from [`theme.css`](theme.css).
+
+A topic can also hold `trees`. `<Synoptic topic={...} tree="id" />` draws one as
+a synoptic chart: a left-to-right tree of nodes, each with an optional note. Its
+styles are in [`synoptic.css`](synoptic.css).

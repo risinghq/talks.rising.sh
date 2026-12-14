@@ -7,7 +7,7 @@ import type { Table, Topic } from "./topics/types";
 // `--i` orders the headings' reveal and `--r` the rows', both in theme.css.
 const turn = (vars: { "--i"?: number; "--r"?: number }) => vars as CSSProperties;
 
-function Rich({ text }: { text: string }) {
+export function Rich({ text }: { text: string }) {
   return <>{text.split("**").map((part, k) => (k % 2 ? <strong key={k}>{part}</strong> : part))}</>;
 }
 

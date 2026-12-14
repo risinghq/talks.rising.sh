@@ -47,6 +47,33 @@
   --line: #d0d3c4;
 }
 
+.theme-monocotiledoneas {
+  --band0: #3b4a1f;
+  --band1: #6b7f2a;
+  --head: #e4e8bd;
+  --head-ink: #2f3a17;
+  --mark: #e8eda8;
+  --shared: #f8f9e8;
+  --accent: #8a9b2a;
+  --canvas: #f6f6ec;
+  --surface: #ecedd9;
+  --backdrop: #e1e2cb;
+  --line: #d3d5b8;
+}
+.theme-eudicotiledoneas {
+  --band0: #5a2a3a;
+  --band1: #8a3f52;
+  --head: #f0d4d9;
+  --head-ink: #4a2230;
+  --mark: #f6d5d0;
+  --shared: #fbf0f0;
+  --accent: #b5485f;
+  --canvas: #f8f3f2;
+  --surface: #f0e6e5;
+  --backdrop: #e6dad8;
+  --line: #dccbc8;
+}
+
 .slide:has(.cmp) {
   padding: 40px 56px 30px;
   gap: 18px;
