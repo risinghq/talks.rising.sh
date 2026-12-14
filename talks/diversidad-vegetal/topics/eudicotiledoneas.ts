@@ -9,7 +9,7 @@ import type { Node, Topic } from "./types";
 
 type Family = {
   name: string;
-  img: { src: string };
+  img?: { src: string };
   key: string;
   habito: string;
   flor: string;
@@ -79,7 +79,18 @@ const papilionaceaeData: Family = {
   androceo: "**10** estambres, **diadelfos** (9+1) o monadelfos.",
   gineceo: "",
   fruto: "",
-  uso: "—",
+  uso: "**Glycine max** (soya), **Phaseolus vulgaris** (frijol), **Pisum sativum** (arveja), **Vicia faba** (haba), **Arachis hypogaea** (maní), **Cicer arietinum** (garbanzo), **Medicago sativa** (alfalfa, forraje).",
+};
+
+const rosaceaeData: Family = {
+  name: "Rosaceae",
+  key: "**Hipanto** en copa; 5 pétalos y estambres **numerosos**; fruto variado",
+  habito: "Árboles, arbustos o hierbas, a veces con espinas o aguijones. Hojas alternas con **estípulas**.",
+  flor: "Actinomorfas, casi siempre bisexuales. 5 sépalos y 5 pétalos insertos en el borde del **hipanto**; a veces con **epicáliz**.",
+  androceo: "Estambres **numerosos**, libres, insertos en el hipanto.",
+  gineceo: "Los pistilos se ubican en el fondo del hipanto.",
+  fruto: "Muy variado: **drupa**, **pomo**, **aquenio**, folículo o agregado.",
+  uso: "**Malus** (manzano), **Prunus** (cerezo, ciruelo, durazno, almendro), **Fragaria** (fresa). Ornamental: **Rosa** (rosal).",
 };
 
 const mimosaceaeData: Family = {
@@ -140,7 +151,7 @@ export const eudicotiledoneas: Topic = {
   slug: "eudicotiledoneas",
   name: "Eudicotiledóneas",
   clase: "Clase 13",
-  summary: "Cuadro sinóptico de Euphorbiaceae, Malvaceae, Passifloraceae, Fabaceae y Brassicaceae.",
+  summary: "Cuadro sinóptico de Euphorbiaceae, Malvaceae, Passifloraceae, Fabaceae, Brassicaceae y Rosaceae.",
   tables: [],
   trees: [
     {
@@ -156,6 +167,7 @@ export const eudicotiledoneas: Topic = {
           kids: fabaceae.map((f) => ({ name: f.name, img: f.img, note: f.key })),
         },
         { name: brassicaceaeData.name, img: brassicaceae, note: brassicaceaeData.key },
+        { name: rosaceaeData.name, note: rosaceaeData.key },
       ]),
     },
     {
@@ -167,6 +179,12 @@ export const eudicotiledoneas: Topic = {
       id: "passifloraceae-brassicaceae",
       title: "Passifloraceae y Brassicaceae",
       root: root([detail(passifloraceaeData), detail(brassicaceaeData)]),
+    },
+    {
+      id: "rosaceae",
+      title: "Rosaceae",
+      foot: "Referencias botánicas; no figura en la clase",
+      root: root([detail(rosaceaeData)]),
     },
     {
       id: "fabaceae",

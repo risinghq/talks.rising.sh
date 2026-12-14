@@ -121,20 +121,21 @@ export const monocotiledoneas: Topic = {
       title: "Especies de valor económico",
       bands,
       cols: groups(true),
-      foot: "Especies citadas en la clase",
+      foot: "Especies de la clase y referencias botánicas",
       rows: [
         {
-          label: "Alimento",
+          label: "Alimento y especias",
           cells: [
             ["**Colocasia esculenta** “**vituca**”.", 1],
-            ["—", 2],
+            ["—", 1],
+            ["**Crocus sativus** “azafrán”: especia de sus estigmas secos.", 1],
           ],
         },
         {
           label: "Ornamentales",
           cells: [
             ["**Zantedeschia aethiopica** “flor de cartucho”. **Monstera deliciosa** “costilla de Adán”.", 1],
-            ["**Lilium candidum** “azucena”.", 1],
+            ["**Lilium candidum** “azucena”. **Tulipa** “tulipán”.", 1],
             ["**Iris** “lirio”, **Crocosmia**, **Tigridia**, **Freesia**, **Gladiolus**.", 1],
           ],
         },

@@ -39,12 +39,11 @@
   border-top: 2px solid var(--accent);
 }
 .syn-kid {
-  flex: 1;
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   position: relative;
   padding: 3px 0 3px var(--gap);
-  min-height: 0;
 }
 .syn-kid > .syn-node {
   flex: 1;
