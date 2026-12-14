@@ -50,7 +50,10 @@ export function Synoptic({ topic, tree: id }: { topic: Topic; tree: string }) {
       <div className="syn">
         <Branch node={tree.root} depth={0} />
       </div>
-      <Foot left={tree.foot ?? "Según la clase"} right={`Diversidad Vegetal · ${topic.clase}`} />
+      <Foot
+        left={tree.foot ?? "Clase y referencias botánicas"}
+        right={`Diversidad Vegetal · ${topic.clase}`}
+      />
     </>
   );
 }
