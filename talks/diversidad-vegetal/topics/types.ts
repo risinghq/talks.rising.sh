@@ -16,4 +16,16 @@ export type Table = {
   tone?: string;
 };
 
-export type Topic = { slug: string; name: string; clase: string; summary: string; tables: Table[] };
+// A synoptic chart reads left to right: a node holds its children as a bracket.
+// A leaf is a labelled trait, so its note carries the text. **x** marks a key term.
+export type Node = { name: string; note?: string; img?: { src: string }; kids?: Node[] };
+type Tree = { id: string; title: string; root: Node; foot?: string };
+
+export type Topic = {
+  slug: string;
+  name: string;
+  clase: string;
+  summary: string;
+  tables: Table[];
+  trees?: Tree[];
+};

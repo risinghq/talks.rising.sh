@@ -16,7 +16,7 @@ export const talks: Talk[] = [
     href: "/diversidad-vegetal/",
     tag: "UNMSM",
     name: "Diversidad Vegetal",
-    summary: "Cuadros comparativos de hongos y líquenes, briofitos y helechos.",
+    summary: "Cuadros comparativos de hongos, briofitos, helechos y angiospermas.",
     theme: "herbario",
   },
   {

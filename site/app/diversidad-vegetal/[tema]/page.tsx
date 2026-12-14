@@ -12,7 +12,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const topic = topicBySlug((await params).tema);
-  return { title: `Cuadro comparativo de ${topic?.name.toLowerCase()}`, description: topic?.summary };
+  return { title: `${topic?.name} · Diversidad Vegetal`, description: topic?.summary };
 }
 
 export default async function Page({ params }: Props) {

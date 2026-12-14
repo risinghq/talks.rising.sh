@@ -2,15 +2,18 @@
 
 import { Deck } from "@slides/deck";
 import { markdownSlides } from "@slides/deck/mdx";
+import { Synoptic } from "./synoptic";
 import { Compare } from "./table";
 import briofitos from "./topics/briofitos.mdx";
+import eudicotiledoneas from "./topics/eudicotiledoneas.mdx";
 import helechos from "./topics/helechos.mdx";
 import hongos from "./topics/hongos.mdx";
+import monocotiledoneas from "./topics/monocotiledoneas.mdx";
 
 const decks = Object.fromEntries(
-  Object.entries({ briofitos, helechos, hongos }).map(([slug, mdx]) => [
+  Object.entries({ briofitos, eudicotiledoneas, helechos, hongos, monocotiledoneas }).map(([slug, mdx]) => [
     slug,
-    markdownSlides(mdx, { layouts: { Compare } }),
+    markdownSlides(mdx, { layouts: { Compare, Synoptic } }),
   ]),
 );
 
