@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://talks.rising.sh"),
   title: "Presentaciones · rising.sh",
   description: "Charlas y talleres de rising.sh, como presentaciones web.",
+  // A relative canonical resolves against each page's own path.
+  alternates: { canonical: "./" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
