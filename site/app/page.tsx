@@ -18,6 +18,7 @@ export default function Home() {
         </ul>
         <footer className="index-foot">
           <span>Con flechas o clic se avanza. N muestra las notas y F pone pantalla completa.</span>
+          <a href="https://learn.rising.sh">Cursos gratis en learn.rising.sh (en inglés)</a>
           <a href="https://github.com/Railly/talks">Motor basado en Railly/talks</a>
         </footer>
       </div>
