@@ -23,13 +23,13 @@
   "devDependencies": {
     "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "fallow": "^3.56.0",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "playwright": "^1.65.2",
-    "typescript": "^7.0.2"
+    "fallow": "^3.59.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
   }
 }
